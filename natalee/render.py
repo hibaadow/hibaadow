@@ -75,13 +75,14 @@ def police_lights(cv, t, x, y, a=1.0):
 
 # ---------------------------------------------------------------- scenes
 def sc_hook(cv, t, lt, i):
-    bg(cv, RED, 40)
-    q = eout(prog(lt, 0.2, 0.9))
-    cv.text((540, 560 + am.slide(q, 30)), "THE DARK SIDE", "anton", 150, WHITE)
-    cv.text((540, 720 + am.slide(q, 30)), "OF SURROGACY", "anton", 150, RED)
-    cv.glow_ell(540, 640, 460, 160, RED, int(90 * q))
-    girl(cv, 540, 1380, s=0.75, look=0.0, bump=1.0)
-    return (540, 960, lerp(1.0, 1.05, prog(lt, 0, 3)))
+    cv.rect(0, 0, W, H, (18, 20, 34)); cv.rect(0, 1260, W, H, (40, 42, 52))
+    cv.rect(80, 300, 1000, 1000, (30, 50, 90)); cv.glow_ell(540, 650, 500, 300, (120, 160, 230), 40)   # terminal window
+    for k in range(5): cv.rect(80 + k * 230, 300, 92 + k * 230, 1000, (50, 54, 66))
+    plane(cv, lerp(1250, -150, prog(lt, 0.5, LINES[i]["dur"] + 1.5)), lerp(820, 520, prog(lt, 1.5, LINES[i]["dur"] + 1.5)), 0.7)
+    walk_girl(cv, lerp(150, 760, prog(lt, 0, LINES[i]["dur"])), 1260, 0.55, t, bag=True, look=0.6)
+    q = eout(prog(lt, 0.2, 0.8))
+    cv.text((540, 200 + slide(q, 30)), "ARUBA · 2005", "anton", 110, WHITE)
+    return (540, 960, lerp(1.0, 1.05, prog(lt, 0, 4)))
 
 
 def sc_broke(cv, t, lt, i):
@@ -423,6 +424,33 @@ def doc(cv, y, head, rows, hi=-1):
         cv.text((210, yy), r, "interx", 40, INK, anchor="lm")
 
 
+
+YM = [(58, 84, 128), (96, 74, 60), (52, 98, 90)]           # the three young men (casual colours)
+def young(cv, x, fy, s=0.55, k=0):
+    m35.suit_man(cv, x, fy, s=s, shades=False, color=YM[k % 3], rim=tuple(min(255, c + 40) for c in YM[k % 3]))
+
+def officer(cv, x, fy, s=0.55, badge=0.0):
+    m35.suit_man(cv, x, fy, s=s, shades=False, color=(24, 30, 60), badge_up=badge)
+
+def beth(cv, x, fy, s=0.55):
+    elise(cv, x, fy, s)
+
+def walk_girl(cv, x, fy, s, t, bag=False, look=0.0, back=False):
+    b = abs(math.sin(t * 8)) * 6 * s
+    girl(cv, x, fy - b, s=s, look=look, back=back)
+    if bag:
+        cv.rrect(x + 70 * s, fy - 230 * s, x + 190 * s, fy - 60 * s, 14 * s, (120, 70, 140)); cv.line([(x + 130 * s, fy - 230 * s), (x + 130 * s, fy - 300 * s)], (60, 60, 70), 6 * s)
+
+def car(cv, cx, y, col=(60, 64, 76), lights=True):
+    cv.rrect(cx - 220, y, cx + 220, y + 110, 40, col); cv.rrect(cx - 130, y - 60, cx + 110, y + 20, 40, col)
+    cv.rect(cx - 110, y - 45, cx - 15, y + 5, (140, 170, 200)); cv.rect(cx, y - 45, cx + 95, y + 5, (140, 170, 200))
+    for wx in (cx - 140, cx + 140): cv.circ(wx, y + 115, 42, (10, 10, 14))
+    if lights: cv.glow(cx - 220, y + 50, 120, (255, 240, 200), 60)
+
+def table(cv, y=1180):
+    cv.rect(200, y, 880, y + 30, (90, 80, 70)); cv.rect(230, y + 30, 250, y + 200, (70, 60, 52)); cv.rect(830, y + 30, 850, y + 200, (70, 60, 52))
+
+
 def sea(cv, t, y0=1000, night=True):
     cv.rect(0, 0, W, y0, (8, 12, 30) if night else (120, 190, 230))
     if night:
@@ -443,73 +471,81 @@ def plane(cv, x, y, s=1.0, col=(230, 232, 240)):
     cv.poly([(x - 200 * s, y), (x - 240 * s, y - 80 * s), (x - 190 * s, y - 80 * s), (x - 150 * s, y)], col)
 
 
-def sc_hook(cv, t, lt, i):
-    sea(cv, t, 1150)
-    plane(cv, lerp(-250, 1300, prog(lt, 0, LINES[i]["dur"] + 1)), 600, 0.8)
-    q = eout(prog(lt, 0.2, 0.8))
-    cv.text((540, 860 + slide(q, 30)), "ARUBA · 2005", "anton", 130, WHITE)
-    if t >= at(i, 3):
-        cv.text((540, 1010), "NEVER CAME HOME", "anton", 90, RED)
-    return (540, 960, lerp(1.0, 1.05, prog(lt, 0, 4)))
-
-
 def sc_who(cv, t, lt, i):
     bg(cv, (255, 180, 120), 30)
-    u = prog(lt, 0.1, 0.5); y = 360 + slide(u)
+    u = prog(lt, 0.1, 0.5); y = 300 + slide(u)
     card(cv, 170, y, 910, y + 330)
     cv.text((540, y + 90), "Natalee Holloway", "interx", 60, WHITE)
     cv.text((540, y + 170), "18 · Mountain Brook, Alabama", "inters", 38, GREY)
     if t >= at(i, 3):
         cv.text((540, y + 250), "Class of 2005 · college next", "inters", 36, (255, 200, 140))
-    girl(cv, 540, 1500, s=0.62)
-    cv.poly([(470, 760 + 0), (610, 760), (540, 735)], INK) if False else None
+    girl(cv, 540, 1300, s=0.62, arms_up=0.6 if t >= at(i, 3) else 0.0)
+    hy = 1300 - 650 * 0.62
+    cv.poly([(540 - 70, hy - 40), (540, hy - 70), (540 + 70, hy - 40), (540, hy - 10)], (20, 20, 26))     # grad cap
+    cv.line([(540 + 60, hy - 40), (560 + 60, hy + 20)], (255, 200, 60), 5)
     return (540, 960, 1.0)
 
 
 def sc_trip(cv, t, lt, i):
-    sea(cv, t, 1200, night=False)
-    cv.ell(540, 1210, 700, 90, (240, 220, 170))
-    plane(cv, lerp(1300, 540, ease(prog(lt, 0, 2.0))), 560, 0.9, (250, 250, 255))
+    sea(cv, t, 1000, night=False)
+    cv.rect(0, 1150, W, H, (240, 220, 170)); cv.ell(540, 1150, 800, 60, (240, 220, 170))
+    cv.circ(860, 260, 80, (255, 230, 120)); cv.glow(860, 260, 220, (255, 220, 120), 60)
+    plane(cv, lerp(1300, -300, prog(lt, 0, LINES[i]["dur"])), 420, 0.5, (250, 250, 255))
+    for k in range(6):
+        x = 120 + k * 170; ar = 0.5 + 0.5 * math.sin(t * 4 + k)
+        girl(cv, x, 1380 + (k % 2) * 30, s=0.36, arms_up=ar if t >= at(i, 2) else 0)
     u = prog(t, at(i, 2), at(i, 2) + 0.4)
     if u > 0:
-        cv.rrect(260, 840 + slide(u, 30), 820, 960 + slide(u, 30), 40, (30, 60, 90)); cv.text((540, 900 + slide(u, 30)), "100+ CLASSMATES", "anton", 70, WHITE)
+        cv.rrect(260, 600 + slide(u, 30), 820, 720 + slide(u, 30), 40, (30, 60, 90)); cv.text((540, 660 + slide(u, 30)), "100+ CLASSMATES", "anton", 70, WHITE)
     return (540, 960, 1.0)
 
 
 def sc_night(cv, t, lt, i):
-    cv.rect(0, 0, W, H, (12, 8, 22)); cv.rect(0, 1200, W, H, (24, 20, 30))
-    cv.rect(120, 520, 960, 1200, (34, 26, 48))
-    on = 0.6 + 0.4 * (int(t * 3) % 2)
-    cv.glow(540, 600, 360, (255, 80, 180), int(90 * on))
-    cv.text((540, 610), "NIGHTCLUB", "anton", 110, (255, 120, 200))
-    cv.text((540, 720), "May 30, 2005", "interx", 46, WHITE)
+    cv.rect(0, 0, W, H, (12, 8, 22)); cv.rect(0, 1240, W, H, (30, 26, 34))
+    cv.rect(60, 420, 620, 1240, (34, 26, 48)); cv.rect(250, 980, 430, 1240, (255, 150, 220) if int(t * 3) % 2 else (200, 100, 180))   # club + door
+    cv.glow(340, 520, 300, (255, 80, 180), 80); cv.text((340, 520), "NIGHTCLUB", "anton", 80, (255, 120, 200))
+    cv.text((540, 300), "May 30, 2005 · last night", "interx", 44, WHITE)
+    cx = 790
+    car(cv, cx, 1140)
+    gx = lerp(340, cx - 60, ease(prog(t, at(i, 2), at(i, 4))))
     if t >= at(i, 3):
-        u = ease(prog(t, at(i, 3), at(i, 3) + 1.2)); cx = lerp(1300, 600, u)
-        cv.rrect(cx - 220, 1230, cx + 220, 1340, 40, (60, 64, 76)); cv.rrect(cx - 130, 1170, cx + 110, 1250, 40, (60, 64, 76))
-        for wx in (cx - 140, cx + 140): cv.circ(wx, 1345, 42, (10, 10, 14))
-        cv.glow(cx - 220, 1280, 120, (255, 240, 200), 60)
+        for k, x in enumerate((cx - 200, cx + 40, cx + 220)):
+            young(cv, x, 1260 if k else 1255, 0.42, k)
+    if t < at(i, 4) + 0.5:
+        walk_girl(cv, gx, 1250, 0.45, t, look=0.8)
+    else:
+        cv.text((cx, 1000), "she got in", "inters", 34, (255, 200, 220))
     return (540, 960, 1.0)
 
 
 def sc_flight(cv, t, lt, i):
-    cv.rect(0, 0, W, H, (16, 18, 26))
-    card(cv, 120, 320, 960, 760, c=(10, 10, 14))
-    cv.text((540, 380), "DEPARTURES", "mono", 38, AMBER)
-    for k, (a, b) in enumerate((("AUA → BHM", "BOARDING"), ("PASSENGER", "N. HOLLOWAY"), ("STATUS", "NO SHOW"))):
-        cv.text((170, 470 + k * 90), a, "mono", 40, (220, 200, 120), anchor="lm")
-        col = RED if (k == 2 and int(t * 3) % 2) else (220, 200, 120)
-        cv.text((910, 470 + k * 90), b, "mono", 40, col, anchor="rm")
-    if t >= at(i, 4):
-        u = eout(prog(t, at(i, 4), at(i, 4) + 0.4))
-        cv.rrect(330, 1000 + slide(u), 750, 1220 + slide(u), 30, (120, 70, 140)); cv.rect(480, 960 + slide(u), 600, 1000 + slide(u), (90, 50, 110))
-        cv.rrect(560, 1100 + slide(u), 700, 1180 + slide(u), 10, (40, 60, 120)); cv.text((630, 1140 + slide(u)), "PASSPORT", "mono", 18, (220, 200, 120))
+    if t < at(i, 3):
+        cv.rect(0, 0, W, H, (24, 28, 40)); cv.rect(0, 1200, W, H, (46, 48, 58))
+        card(cv, 120, 260, 960, 560, c=(10, 10, 14))
+        cv.text((540, 310), "GATE 4 · AUA → HOME", "mono", 34, AMBER)
+        cv.text((170, 420), "N. HOLLOWAY", "mono", 40, (220, 200, 120), anchor="lm")
+        cv.text((910, 420), "NO SHOW", "mono", 40, RED if int(t * 3) % 2 else (220, 200, 120), anchor="rm")
+        for k in range(6):                                           # seats, one empty and lit
+            x = 140 + k * 160
+            cv.rrect(x - 60, 1050, x + 60, 1150, 16, (255, 200, 60) if k == 3 else (60, 64, 90))
+            if k != 3: girl(cv, x, 1200, s=0.3) if k % 2 else young(cv, x, 1200, 0.3, k)
+        cv.glow(620, 1100, 120, (255, 200, 60), 50)
+    else:
+        cv.rect(0, 0, W, H, (40, 34, 44)); cv.rect(0, 1150, W, H, (70, 60, 62))
+        cv.rect(120, 760, 700, 1000, (220, 214, 230)); cv.rect(120, 720, 700, 780, (190, 180, 200))   # bed
+        cv.rect(820, 300, 980, 700, (30, 50, 90))                                                  # window
+        u = eout(prog(t, at(i, 3), at(i, 3) + 0.4))
+        cv.rrect(330, 1000 - 0 * u, 650, 1180, 30, (120, 70, 140)); cv.rect(450, 960, 530, 1000, (90, 50, 110))
+        cv.rrect(700, 1120, 840, 1180, 10, (40, 60, 120)); cv.text((770, 1150), "PASSPORT", "mono", 18, (220, 200, 120))
+        cv.text((540, 400), "HER HOTEL ROOM", "anton", 90, WHITE)
     return (540, 960, 1.0)
 
 
 def sc_joran(cv, t, lt, i):
-    bg(cv, (120, 130, 160), 26)
-    victor(cv, 540, 1500, 0.75)
-    u = prog(lt, 0.2, 0.6); y = 340 + slide(u)
+    sea(cv, t, 1050, night=False)
+    cv.rect(0, 1150, W, H, (240, 220, 170))
+    young(cv, 540, 1350, 0.62, 0)
+    u = prog(lt, 0.2, 0.6); y = 300 + slide(u)
     card(cv, 170, y, 910, y + 220)
     cv.text((540, y + 85), "Joran van der Sloot", "interx", 56, WHITE)
     cv.text((540, y + 160), "17 · Dutch student · lived on Aruba", "inters", 34, GREY)
@@ -517,75 +553,98 @@ def sc_joran(cv, t, lt, i):
 
 
 def sc_story(cv, t, lt, i):
-    bg(cv, BLUE, 24)
-    n = 1 + int(3 * eout(prog(lt, 0.8, LINES[i]["dur"])))
+    cv.rect(0, 0, W, H, (26, 28, 34)); cv.glow(540, 300, 400, (255, 240, 200), 60)
+    cv.line([(540, 0), (540, 260)], (60, 60, 70), 4); cv.ell(540, 280, 70, 30, (230, 220, 190))   # lamp
+    officer(cv, 280, 1240, 0.5); young(cv, 800, 1240, 0.5, 0)
+    table(cv, 1100)
+    n = 1 + int(3 * eout(prog(lt, 0.6, LINES[i]["dur"])))
     for k in range(n):
-        y = 360 + k * 190
-        x0 = 150 + (k % 2) * 60
-        card(cv, x0, y, x0 + 720, y + 140, c=(40, 33, 52))
-        cv.text((x0 + 40, y + 70), f"Account #{k + 1}", "interx", 42, WHITE, anchor="lm")
-        for j in range(3): cv.rrect(x0 + 330 + j * 120, y + 55, x0 + 430 + j * 120, y + 85, 10, (70, 64, 84))
-        if k < n - 1: cv.line([(x0 + 30, y + 70), (x0 + 690, y + 70)], RED, 6)
-    cv.text((540, 1180), "STORY CHANGED", "anton", 70, AMBER)
+        y = 420 + k * 120
+        cv.rrect(560, y, 1000, y + 90, 30, (52, 44, 66)); cv.text((600, y + 45), f"Account #{k + 1}", "interx", 36, WHITE, anchor="lm")
+        if k < n - 1: cv.line([(580, y + 45), (980, y + 45)], RED, 6)
+    cv.text((300, 470), "POLICE", "anton", 60, (120, 140, 200))
     return (540, 960, 1.0)
 
 
 def sc_arrests(cv, t, lt, i):
-    cv.rect(0, 0, W, H, (8, 8, 16)); police_lights(cv, t, 540, 400, 0.5)
-    victor(cv, 540, 1600, 0.6)
-    stamp(cv, "ARRESTED", 540, 430, eout(prog(lt, 0.2, 0.5)))
+    cv.rect(0, 0, W, H, (8, 8, 16)); cv.rect(0, 1260, W, H, (26, 26, 34)); police_lights(cv, t, 820, 900, 0.6)
+    car(cv, 820, 1150, (230, 232, 240), lights=False)
+    if t < at(i, 3):
+        x = lerp(300, 560, prog(lt, 0, 2.5))
+        officer(cv, x - 110, 1270, 0.45); young(cv, x, 1270, 0.45, 0); officer(cv, x + 110, 1270, 0.45)
+    else:
+        young(cv, lerp(540, 150, prog(t, at(i, 3), at(i, 3) + 2.5)), 1270, 0.45, 0)
+    stamp(cv, "ARRESTED", 540, 380, eout(prog(lt, 0.2, 0.5)))
     if t >= at(i, 3):
-        stamp(cv, "RELEASED", 540, 680, eout(prog(t, at(i, 3), at(i, 3) + 0.3)), col=(255, 200, 60), rot=-5, size=110)
+        stamp(cv, "RELEASED", 540, 600, eout(prog(t, at(i, 3), at(i, 3) + 0.3)), col=(255, 200, 60), rot=-5, size=110)
     if t >= at(i, len(LINES[i]["chunks"]) - 1):
-        cv.text((540, 860), "lack of evidence", "interx", 46, WHITE)
+        cv.text((540, 760), "lack of evidence", "interx", 46, WHITE)
     return (540, 960, 1.0)
 
 
 def sc_search(cv, t, lt, i):
-    sea(cv, t, 900, night=False)
+    sea(cv, t, 800, night=False)
+    cv.rect(0, 1180, W, H, (240, 220, 170))
     for k in range(3):
         bx = (200 + k * 300 + t * 20) % 1200 - 60
-        cv.poly([(bx - 70, 1000 + k * 120), (bx + 70, 1000 + k * 120), (bx + 50, 1040 + k * 120), (bx - 50, 1040 + k * 120)], (230, 100, 50))
+        cv.poly([(bx - 70, 900 + k * 90), (bx + 70, 900 + k * 90), (bx + 50, 940 + k * 90), (bx - 50, 940 + k * 90)], (230, 100, 50))
+    for k in range(4):                                             # divers' heads
+        cv.circ(150 + k * 230 + math.sin(t + k) * 20, 1080 + (k % 2) * 30, 16, (20, 20, 26))
     if t >= at(i, 3):
-        u = prog(t, at(i, 3), at(i, 3) + 0.4); y = 300 + slide(u)
+        beth(cv, 760, 1420, 0.5)
+        cv.rect(560, 1060, 700, 1240, (250, 250, 250)); cv.text((630, 1090), "MISSING", "anton", 30, RED)
+        cv.circ(630, 1160, 34, (200, 190, 180))
+        u = prog(t, at(i, 3), at(i, 3) + 0.4); y = 280 + slide(u)
         card(cv, 200, y, 880, y + 200, c=(30, 26, 40))
         cv.text((540, y + 70), "Beth Holloway", "interx", 52, WHITE); cv.text((540, y + 140), "never stopped looking", "inters", 36, (255, 200, 140))
     return (540, 960, 1.0)
 
 
 def sc_extort(cv, t, lt, i):
-    bg(cv, GREEN, 24)
-    sx0, sy0, sx1, sy1 = phone(cv)
-    cv.text(((sx0 + sx1) / 2, sy0 + 90), "2010", "interx", 34, WHITE)
+    cv.rect(0, 0, W, H, (30, 26, 34)); cv.rect(0, 1150, W, H, (50, 44, 48))
+    beth(cv, 300, 1350, 0.55)
+    cv.rrect(560, 380, 980, 1150, 50, (16, 16, 22)); cv.rrect(580, 410, 960, 1120, 36, (28, 30, 40))
+    cv.text((770, 470), "2010", "interx", 34, WHITE)
     if t >= at(i, 2):
-        cv.rrect(sx0 + 30, sy0 + 200, sx1 - 70, sy0 + 420, 30, (52, 44, 66))
-        cv.text((sx0 + 60, sy0 + 260), "OFFER:", "mono", 30, GREY, anchor="lm")
-        cv.text((sx0 + 60, sy0 + 330), "where Natalee is", "interx", 40, WHITE, anchor="lm")
+        cv.rrect(600, 540, 940, 720, 30, (52, 44, 66))
+        cv.text((620, 590), "OFFER:", "mono", 26, GREY, anchor="lm"); cv.text((620, 660), "where Natalee is", "interx", 36, WHITE, anchor="lm")
     if t >= at(i, 4):
         v = 250000 if t > at(i, 4) + 0.6 else int(250000 * eout(prog(t, at(i, 4), at(i, 4) + 0.6)))
-        cv.text(((sx0 + sx1) / 2, sy0 + 560), f"${v:,}", "anton", 110, GREEN)
-    return (540, 900, 1.0)
+        cv.text((770, 860), f"${v:,}", "anton", 80, GREEN)
+    return (540, 960, 1.0)
 
 
 def sc_sting(cv, t, lt, i):
-    cv.rect(0, 0, W, H, (10, 14, 26))
-    stamp(cv, "FBI STING", 540, 460, eout(prog(lt, 0.2, 0.5)), col=(80, 160, 255), size=120)
+    cv.rect(0, 0, W, H, (14, 16, 24)); cv.rect(0, 1240, W, H, (30, 30, 36))
+    young(cv, 330, 1260, 0.55, 0); officer(cv, 750, 1260, 0.55)
+    q = ease(prog(t, at(i, 1), at(i, 2) + 0.5)); bx = lerp(680, 420, q)
+    cv.rrect(bx - 70, 980, bx + 70, 1070, 10, (40, 30, 24)); cv.rect(bx - 20, 965, bx + 20, 980, (40, 30, 24))
+    cv.circ(950, 200, 14, RED if int(t * 2) % 2 else (90, 20, 24)); cv.text((930, 200), "REC", "mono", 30, RED, anchor="rm")
+    stamp(cv, "FBI STING", 540, 380, eout(prog(lt, 0.2, 0.5)), col=(80, 160, 255), size=110)
     if t >= at(i, 2):
-        cv.text((540, 720), "$25,000 taken", "anton", 100, GREEN)
-    if t >= at(i, len(LINES[i]["chunks"]) - 1):
-        stamp(cv, "LOCATION: FALSE", 540, 960, eout(prog(t, at(i, len(LINES[i]["chunks"]) - 1), at(i, len(LINES[i]["chunks"]) - 1) + 0.3)), rot=-5, size=90, w=900)
+        cv.text((540, 600), "$25,000 taken", "anton", 90, GREEN)
+    nl = len(LINES[i]["chunks"]) - 1
+    if t >= at(i, nl):
+        stamp(cv, "LOCATION: FALSE", 540, 780, eout(prog(t, at(i, nl), at(i, nl) + 0.3)), rot=-5, size=80, w=900)
     return (540, 960, 1.0)
 
 
 def sc_lima(cv, t, lt, i):
-    cv.rect(0, 0, W, H, (8, 6, 12)); cv.glow_ell(540, 800, 500, 400, RED, 40)
-    u = prog(lt, 0.1, 0.5); y = 360 + slide(u)
+    cv.rect(0, 0, W, H, (8, 6, 16))
+    for k in range(9):                                             # city skyline
+        h = 200 + (k * 97) % 260; x = k * 125
+        cv.rect(x, 1180 - h, x + 110, 1180, (24, 22, 36))
+        for r in range(int(h / 60)):
+            cv.rect(x + 20, 1180 - h + 20 + r * 60, x + 40, 1180 - h + 40 + r * 60, (255, 214, 150) if (r + k) % 3 == 0 else (30, 28, 40))
+    cv.rect(0, 1180, W, H, (20, 18, 26)); police_lights(cv, t, 820, 1100, 0.5)
+    for k in range(2): cv.poly([(0, 1230 + k * 60), (W, 1200 + k * 60), (W, 1230 + k * 60), (0, 1260 + k * 60)], (250, 210, 40))   # tape
+    u = prog(lt, 0.1, 0.5); y = 260 + slide(u)
     card(cv, 200, y, 880, y + 160, c=(30, 24, 36)); cv.circ(270, y + 80, 26, RED); cv.circ(270, y + 80, 10, WHITE)
     cv.text((320, y + 80), "Lima, Peru · May 30, 2010", "interx", 42, WHITE, anchor="lm")
     if t >= at(i, 1):
-        cv.text((540, 800), "5 YEARS", "anton", 170, WHITE); cv.text((540, 950), "TO THE DAY", "anton", 110, RED)
+        cv.text((540, 560), "5 YEARS TO THE DAY", "anton", 90, RED)
     if t >= at(i, 4):
-        cv.text((540, 1120), "Stephany Flores, 21", "interx", 52, WHITE)
+        cv.text((540, 680), "Stephany Flores, 21", "interx", 50, WHITE)
     return (540, 960, 1.0)
 
 
@@ -610,9 +669,11 @@ def sc_dead(cv, t, lt, i):
 
 
 def sc_extradite(cv, t, lt, i):
-    bg(cv, BLUE, 28)
-    plane(cv, lerp(-250, 1300, prog(lt, 0, LINES[i]["dur"] + 0.5)), 520, 0.8)
-    u = prog(lt, 0.4, 0.8); y = 760 + slide(u)
+    cv.rect(0, 0, W, H, (30, 40, 70)); cv.rect(0, 1200, W, H, (60, 62, 70))
+    plane(cv, 640, 900, 1.0, (235, 236, 244))
+    x = lerp(100, 500, prog(lt, 0, LINES[i]["dur"]))
+    officer(cv, x - 110, 1330, 0.45); young(cv, x, 1330, 0.45, 0); officer(cv, x + 110, 1330, 0.45)
+    u = prog(lt, 0.4, 0.8); y = 260 + slide(u)
     card(cv, 170, y, 910, y + 220, c=(30, 26, 40))
     cv.text((540, y + 80), "2023 · Peru → Alabama", "interx", 52, WHITE)
     cv.text((540, y + 155), "federal charges: extortion", "inters", 38, (255, 200, 140))
@@ -621,11 +682,12 @@ def sc_extradite(cv, t, lt, i):
 
 def sc_confess(cv, t, lt, i):
     cv.rect(0, 0, W, H, (40, 28, 22)); cv.rect(0, 1150, W, H, (70, 48, 34))
-    cv.rect(140, 520, 940, 760, (96, 64, 42)); cv.rect(160, 500, 920, 530, (120, 82, 54))
-    cv.text((540, 640), "U.S. DISTRICT COURT · BIRMINGHAM", "mono", 28, (230, 210, 170))
-    victor(cv, 540, 1600, 0.55)
-    stamp(cv, "CONFESSION", 540, 930, eout(prog(t, at(i, 2), at(i, 2) + 0.3)), col=(240, 240, 250), rot=0, size=110)
-    cv.text((540, 420), "Oct 18, 2023 · guilty plea", "inters", 38, (230, 210, 170))
+    cv.rect(300, 420, 780, 640, (96, 64, 42)); cv.rect(320, 400, 760, 430, (120, 82, 54))
+    officer(cv, 540, 560, 0.25)                                      # judge behind the bench
+    cv.text((540, 600), "U.S. DISTRICT COURT", "mono", 24, (230, 210, 170))
+    young(cv, 330, 1300, 0.5, 0); beth(cv, 820, 1300, 0.45)
+    stamp(cv, "CONFESSION", 540, 820, eout(prog(t, at(i, 2), at(i, 2) + 0.3)), col=(240, 240, 250), rot=0, size=100)
+    cv.text((540, 300), "Birmingham · Oct 18, 2023 · guilty plea", "inters", 36, (230, 210, 170))
     return (540, 960, 1.0)
 
 
@@ -640,17 +702,20 @@ def sc_sentence(cv, t, lt, i):
 
 def sc_never(cv, t, lt, i):
     sea(cv, t, 1000)
+    cv.rect(0, 1250, W, H, (40, 36, 40))
+    beth(cv, 540, 1300, 0.45)
     q = eout(prog(lt, 0.2, 0.7))
-    cv.text((540, 600), "NEVER FOUND", "anton", 140 * (0.9 + 0.1 * q), WHITE)
+    cv.text((540, 560), "NEVER FOUND", "anton", 140 * (0.9 + 0.1 * q), WHITE)
     if t >= at(i, 3):
-        cv.text((540, 760), "never charged with her murder", "interx", 44, RED)
+        cv.text((540, 720), "never charged with her murder", "interx", 44, RED)
     return (540, 960, 1.0)
 
 
 def sc_dutch(cv, t, lt, i):
     bg(cv, (255, 150, 60), 26)
-    u = prog(lt, 0.1, 0.5); y = 360 + slide(u)
+    u = prog(lt, 0.1, 0.5); y = 260 + slide(u)
     doc(cv, y, "APRIL 2026 · CRIMINAL COMPLAINT", ["Filed by: Beth Holloway", "Country: Netherlands", "File sent: Aruba → Amsterdam"], hi=2 if t >= at(i, 4) else 1)
+    beth(cv, 540, 1330, 0.5)
     return (540, 960, 1.0)
 
 

@@ -23,7 +23,7 @@ RAW = [
     ("dutch",   "In April 2026, Beth filed a criminal complaint in the Netherlands, and Aruba handed the case file to prosecutors in Amsterdam.", {"April 2026,": "_", "criminal complaint": "*", "Amsterdam.": "_"}),
     ("end",     "Twenty-one years later, her family is still fighting for justice. Follow for more stories like this.", {"Twenty-one years later,": "_", "fighting for justice.": "*", "Follow": "_"}),
 ]
-SAY = {"2005": "two thousand and five", "2010": "twenty ten", "2012": "twenty twelve", "2023": "twenty twenty-three", "2026": "twenty twenty-six", "Joran": "Yoran", "Sloot": "Sloat", "Carlos'n": "Carlos and", "30th": "thirtieth"}
+SAY = {"Natalee": "Natalie", "2005": "two thousand and five", "2010": "twenty ten", "2012": "twenty twelve", "2023": "twenty twenty-three", "2026": "twenty twenty-six", "Joran": "Yoran", "Sloot": "Sloat", "Carlos'n": "Carlos and", "30th": "thirtieth"}
 
 
 def mark(cap, hl):

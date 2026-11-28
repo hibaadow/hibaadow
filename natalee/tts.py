@@ -13,11 +13,11 @@ from script import LINES
 SCR = os.environ["SCR"]
 OUT = f"{SCR}/vonatalee"
 os.makedirs(OUT, exist_ok=True)
-TARGET_WPM = 188
+TARGET_WPM = 200   # founder asked for a bit faster than the 188 default for this one
 SR = 24000
 kk = Kokoro(f"{SCR}/kokoro/kokoro-v1.0.onnx", f"{SCR}/kokoro/voices-v1.0.bin")
 VOICE = "am_puck"
-MOODS = {0: (0.96, 0), 15: (0.95, 0), 19: (0.96, 0)}   # slower on the hook, the confession and the ending
+MOODS = {}
 
 
 def trim(a, thr=0.008):
@@ -108,7 +108,7 @@ for i, ln in enumerate(LINES):
                  "chunks": [[round(S + c0, 3), round(S + c1, 3), cap] for c0, c1, cap in times],
                  "text": " ".join(sp for sp, _ in ch), "voice": "daniel" if len(ln) > 2 else "narr"})
     nxt = LINES[i + 1][0] if i + 1 < len(LINES) else None
-    S += dur + (0.5 if nxt in ("flight", "joran", "extort", "lima", "dead", "confess", "never", "end") else 0.25)
+    S += dur + (0.35 if nxt in ("flight", "joran", "extort", "lima", "dead", "confess", "never", "end") else 0.15)
 end = meta[-1]["start"] + meta[-1]["dur"] + 4.0
 json.dump({"lines": meta, "duration": round(end, 2)}, open(os.path.join(HERE, "timeline.json"), "w"), indent=1)
 print(f"narrator {sum(words(l[1]) for l in LINES) / sum(m['dur'] for m in meta) * 60:.0f} wpm; total {end:.1f}s")
