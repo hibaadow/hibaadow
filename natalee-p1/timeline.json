@@ -1,0 +1,325 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hookx",
+   "start": 0.5,
+   "dur": 5.731,
+   "chunks": [
+    [
+     0.5,
+     1.794,
+     "This man asked a _grieving_"
+    ],
+    [
+     1.794,
+     3.203,
+     "_mother_ for *two* *hundred* *and*"
+    ],
+    [
+     3.203,
+     4.525,
+     "*fifty* *thousand* *dollars,*"
+    ],
+    [
+     4.525,
+     5.615,
+     "to tell _her_ where _her_"
+    ],
+    [
+     5.615,
+     6.231,
+     "_daughter_ was."
+    ]
+   ],
+   "text": "This man asked a grieving mother for two hundred and fifty thousand dollars, to tell her where her daughter was.",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "flash",
+   "start": 6.311,
+   "dur": 4.064,
+   "chunks": [
+    [
+     6.311,
+     7.628,
+     "And to understand why she"
+    ],
+    [
+     7.628,
+     8.773,
+     "*said* *yes,* you need to"
+    ],
+    [
+     8.773,
+     10.375,
+     "know how her daughter _disappeared._"
+    ]
+   ],
+   "text": "And to understand why she said yes, you need to know how her daughter disappeared.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "who",
+   "start": 10.675,
+   "dur": 5.724,
+   "chunks": [
+    [
+     10.675,
+     13.515,
+     "_May_ _2005._ *Natalee* *Holloway,*"
+    ],
+    [
+     13.515,
+     14.903,
+     "eighteen, is in _Aruba_ on"
+    ],
+    [
+     14.903,
+     16.399,
+     "her graduation trip."
+    ]
+   ],
+   "text": "May two thousand and five. Natalie Holloway, eighteen, is in Aruba on her graduation trip.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "night",
+   "start": 16.48,
+   "dur": 4.117,
+   "chunks": [
+    [
+     16.48,
+     17.452,
+     "On her _last_ _night,_"
+    ],
+    [
+     17.452,
+     18.422,
+     "she leaves a nightclub and"
+    ],
+    [
+     18.422,
+     19.72,
+     "gets into a car with"
+    ],
+    [
+     19.72,
+     20.597,
+     "*three* *young* *men.*"
+    ]
+   ],
+   "text": "On her last night, she leaves a nightclub and gets into a car with three young men.",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "flight",
+   "start": 20.677,
+   "dur": 4.85,
+   "chunks": [
+    [
+     20.677,
+     21.708,
+     "The next morning,"
+    ],
+    [
+     21.708,
+     22.92,
+     "she *misses* *her* *flight* home."
+    ],
+    [
+     22.92,
+     24.354,
+     "Her bags and _passport_ are"
+    ],
+    [
+     24.354,
+     25.527,
+     "still in *her* room."
+    ]
+   ],
+   "text": "The next morning, she misses her flight home. Her bags and passport are still in her room.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "joran",
+   "start": 25.606,
+   "dur": 3.091,
+   "chunks": [
+    [
+     25.606,
+     26.539,
+     "One of those men is"
+    ],
+    [
+     26.539,
+     27.68,
+     "*Joran* *van* *der* *Sloot.*"
+    ],
+    [
+     27.68,
+     28.697,
+     "He's _seventeen._"
+    ]
+   ],
+   "text": "One of those men is Yoran van der Sloat. He's seventeen.",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "story",
+   "start": 28.778,
+   "dur": 1.443,
+   "chunks": [
+    [
+     28.778,
+     30.221,
+     "His story *keeps* *changing.*"
+    ]
+   ],
+   "text": "His story keeps changing.",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "arrests",
+   "start": 30.3,
+   "dur": 1.868,
+   "chunks": [
+    [
+     30.3,
+     31.547,
+     "He's *arrested,* and _released._"
+    ],
+    [
+     31.547,
+     32.168,
+     "*Twice.*"
+    ]
+   ],
+   "text": "He's arrested, and released. Twice.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "search",
+   "start": 32.249,
+   "dur": 2.627,
+   "chunks": [
+    [
+     32.249,
+     33.07,
+     "For _five_ _years,_"
+    ],
+    [
+     33.07,
+     34.384,
+     "her mother *Beth* _never_ _stops_"
+    ],
+    [
+     34.384,
+     34.876,
+     "_searching._"
+    ]
+   ],
+   "text": "For five years, her mother Beth never stops searching.",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "extort",
+   "start": 35.176,
+   "dur": 6.595,
+   "chunks": [
+    [
+     35.176,
+     36.393,
+     "Then, in _2010,_"
+    ],
+    [
+     36.393,
+     37.684,
+     "*Joran* *reaches* *out.*"
+    ],
+    [
+     37.684,
+     39.07,
+     "For two hundred and fifty"
+    ],
+    [
+     39.07,
+     40.892,
+     "thousand dollars, he'll tell her"
+    ],
+    [
+     40.892,
+     41.771,
+     "*where* *Natalee* *is.*"
+    ]
+   ],
+   "text": "Then, in twenty ten, Yoran reaches out. For two hundred and fifty thousand dollars, he'll tell her where Natalie is.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "agree",
+   "start": 41.851,
+   "dur": 3.407,
+   "chunks": [
+    [
+     41.851,
+     43.214,
+     "*She* *agrees.* But she's _not_"
+    ],
+    [
+     43.214,
+     44.747,
+     "_alone,_ because the *FBI* *is*"
+    ],
+    [
+     44.747,
+     45.258,
+     "*listening.*"
+    ]
+   ],
+   "text": "She agrees. But she's not alone, because the FBI is listening.",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "cliff",
+   "start": 45.558,
+   "dur": 5.012,
+   "chunks": [
+    [
+     45.558,
+     46.544,
+     "What he did next *shocked*"
+    ],
+    [
+     46.544,
+     48.526,
+     "*everyone.* _Part_ _2_ _tomorrow._"
+    ],
+    [
+     48.526,
+     49.313,
+     "*Would* *you* *have* *paid?*"
+    ],
+    [
+     49.313,
+     50.57,
+     "Tell me in the comments."
+    ]
+   ],
+   "text": "What he did next shocked everyone. Part 2 tomorrow. Would you have paid? Tell me in the comments.",
+   "voice": "narr"
+  }
+ ],
+ "duration": 54.57
+}
