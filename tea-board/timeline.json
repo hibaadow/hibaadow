@@ -1,0 +1,435 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "start": 0.5,
+   "dur": 4.612,
+   "chunks": [
+    [
+     0.5,
+     1.736,
+     "Okay, _grab_ _your_ _tea,_"
+    ],
+    [
+     1.736,
+     2.956,
+     "because the *Call* *Her* *Daddy*"
+    ],
+    [
+     2.956,
+     3.72,
+     "drama is back,"
+    ],
+    [
+     3.72,
+     4.513,
+     "and this time,"
+    ],
+    [
+     4.513,
+     5.112,
+     "*there's* *a* *book.*"
+    ]
+   ],
+   "text": "Okay, grab your tea, because the Call Her Daddy drama is back, and this time, there's a book.",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "start",
+   "start": 5.412,
+   "dur": 6.641,
+   "chunks": [
+    [
+     5.412,
+     6.971,
+     "Let's go back to _2018._"
+    ],
+    [
+     6.971,
+     8.111,
+     "Two best friends,"
+    ],
+    [
+     8.111,
+     9.988,
+     "*Alex* *Cooper* and *Sofia* *Franklyn,*"
+    ],
+    [
+     9.988,
+     11.253,
+     "start a podcast called Call"
+    ],
+    [
+     11.253,
+     12.053,
+     "Her Daddy."
+    ]
+   ],
+   "text": "Let's go back to twenty eighteen. Two best friends, Alex Cooper and Sofia Franklyn, start a podcast called Call Her Daddy.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "blow",
+   "start": 12.173,
+   "dur": 5.088,
+   "chunks": [
+    [
+     12.173,
+     12.951,
+     "It *blows* *up.*"
+    ],
+    [
+     12.951,
+     14.564,
+     "_Barstool_ _Sports_ picks it up,"
+    ],
+    [
+     14.564,
+     15.453,
+     "and suddenly they're two of"
+    ],
+    [
+     15.453,
+     17.261,
+     "the *biggest* *names* in podcasting."
+    ]
+   ],
+   "text": "It blows up. Barstool Sports picks it up, and suddenly they're two of the biggest names in podcasting.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "contract",
+   "start": 17.381,
+   "dur": 5.268,
+   "chunks": [
+    [
+     17.381,
+     18.605,
+     "Then in _2020,_"
+    ],
+    [
+     18.605,
+     19.996,
+     "it's time to renegotiate their"
+    ],
+    [
+     19.996,
+     21.881,
+     "*contract.* And that's where everything"
+    ],
+    [
+     21.881,
+     22.649,
+     "*falls* *apart.*"
+    ]
+   ],
+   "text": "Then in twenty twenty, it's time to renegotiate their contract. And that's where everything falls apart.",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "secret",
+   "start": 22.768,
+   "dur": 4.849,
+   "chunks": [
+    [
+     22.768,
+     24.366,
+     "_Sofia_ _says_ Alex was *quietly*"
+    ],
+    [
+     24.366,
+     26.132,
+     "*negotiating* with Barstool's boss,"
+    ],
+    [
+     26.132,
+     27.617,
+     "Dave Portnoy, *without* *her.*"
+    ]
+   ],
+   "text": "Sofia says Alex was quietly negotiating with Barstool's boss, Dave Portnoy, without her.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "split",
+   "start": 27.737,
+   "dur": 3.287,
+   "chunks": [
+    [
+     27.737,
+     28.67,
+     "The *friendship* *ends.*"
+    ],
+    [
+     28.67,
+     29.851,
+     "Alex _keeps_ _the_ _show._"
+    ],
+    [
+     29.851,
+     31.024,
+     "Sofia *walks* *away.*"
+    ]
+   ],
+   "text": "The friendship ends. Alex keeps the show. Sofia walks away.",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "alexside",
+   "start": 31.143,
+   "dur": 5.266,
+   "chunks": [
+    [
+     31.143,
+     32.226,
+     "Alex has told *her* *side*"
+    ],
+    [
+     32.226,
+     34.303,
+     "too, including in *her* 2024"
+    ],
+    [
+     34.303,
+     36.409,
+     "Hulu documentary, _Call_ _Her_ _Alex._"
+    ]
+   ],
+   "text": "Alex has told her side too, including in her twenty twenty-four Hulu documentary, Call Her Alex.",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "money",
+   "start": 36.529,
+   "dur": 8.047,
+   "chunks": [
+    [
+     36.529,
+     37.381,
+     "And her career?"
+    ],
+    [
+     37.381,
+     39.095,
+     "A reported *sixty* *million* *dollar*"
+    ],
+    [
+     39.095,
+     40.411,
+     "deal with _Spotify,_"
+    ],
+    [
+     40.411,
+     41.548,
+     "*and* later SiriusXM,"
+    ],
+    [
+     41.548,
+     43.678,
+     "reportedly over a *hundred* *and*"
+    ],
+    [
+     43.678,
+     44.576,
+     "*twenty-five* *million.*"
+    ]
+   ],
+   "text": "And her career? A reported sixty million dollar deal with Spotify, and later Sirius X M, reportedly over a hundred and twenty-five million.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "sofia",
+   "start": 44.696,
+   "dur": 2.737,
+   "chunks": [
+    [
+     44.696,
+     46.743,
+     "*Sofia* started _her_ _own_ _podcast,_"
+    ],
+    [
+     46.743,
+     47.433,
+     "*Sofia* *with* *an* *F.*"
+    ]
+   ],
+   "text": "Sofia started her own podcast, Sofia with an F.",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "book",
+   "start": 47.733,
+   "dur": 5.13,
+   "chunks": [
+    [
+     47.733,
+     49.474,
+     "Now fast forward to _November_"
+    ],
+    [
+     49.474,
+     51.97,
+     "_2026._ Sofia releases her _memoir,_"
+    ],
+    [
+     51.97,
+     52.863,
+     "*Daddy* *Issues.*"
+    ]
+   ],
+   "text": "Now fast forward to November twenty twenty-six. Sofia releases her memoir, Daddy Issues.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "paid",
+   "start": 52.983,
+   "dur": 2.809,
+   "chunks": [
+    [
+     52.983,
+     53.902,
+     "In it, she says Alex"
+    ],
+    [
+     53.902,
+     54.938,
+     "was being *paid* *more,*"
+    ],
+    [
+     54.938,
+     55.792,
+     "and she _didn't_ _know._"
+    ]
+   ],
+   "text": "In it, she says Alex was being paid more, and she didn't know.",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "call",
+   "start": 55.911,
+   "dur": 5.921,
+   "chunks": [
+    [
+     55.911,
+     56.763,
+     "And she says when she"
+    ],
+    [
+     56.763,
+     57.92,
+     "first announced the book,"
+    ],
+    [
+     57.92,
+     59.346,
+     "her agent got an *angry*"
+    ],
+    [
+     59.346,
+     61.101,
+     "*phone* *call* from Alex's husband,"
+    ],
+    [
+     61.101,
+     61.832,
+     "_Matt_ _Kaplan._"
+    ]
+   ],
+   "text": "And she says when she first announced the book, her agent got an angry phone call from Alex's husband, Matt Kaplan.",
+   "voice": "narr"
+  },
+  {
+   "i": 12,
+   "scene": "real",
+   "start": 61.952,
+   "dur": 4.885,
+   "chunks": [
+    [
+     61.952,
+     63.25,
+     "Now Sofia's asking: was the"
+    ],
+    [
+     63.25,
+     64.765,
+     "friendship *ever* *real?*"
+    ],
+    [
+     64.765,
+     66.412,
+     "She says they've _never_ _actually_"
+    ],
+    [
+     66.412,
+     66.837,
+     "_talked_ _it_ _out._"
+    ]
+   ],
+   "text": "Now Sofia's asking: was the friendship ever real? She says they've never actually talked it out.",
+   "voice": "narr"
+  },
+  {
+   "i": 13,
+   "scene": "note",
+   "start": 67.137,
+   "dur": 1.99,
+   "chunks": [
+    [
+     67.137,
+     68.922,
+     "Remember, that's *Sofia's* *version* of"
+    ],
+    [
+     68.922,
+     69.127,
+     "events."
+    ]
+   ],
+   "text": "Remember, that's Sofia's version of events.",
+   "voice": "narr"
+  },
+  {
+   "i": 14,
+   "scene": "end",
+   "start": 69.427,
+   "dur": 4.262,
+   "chunks": [
+    [
+     69.427,
+     70.504,
+     "So, *team* *Alex* or *team*"
+    ],
+    [
+     70.504,
+     71.831,
+     "*Sofia?* Tell me in the"
+    ],
+    [
+     71.831,
+     73.372,
+     "comments, and follow for _more_"
+    ],
+    [
+     73.372,
+     73.689,
+     "_tea._"
+    ]
+   ],
+   "text": "So, team Alex or team Sofia? Tell me in the comments, and follow for more tea.",
+   "voice": "narr"
+  }
+ ],
+ "duration": 77.69
+}
