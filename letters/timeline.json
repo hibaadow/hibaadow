@@ -1,0 +1,475 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "start": 0.5,
+   "dur": 6.782,
+   "chunks": [
+    [
+     0.5,
+     2.648,
+     "I found *forty-three* *love* *letters*"
+    ],
+    [
+     2.648,
+     4.614,
+     "hidden _inside_ _the_ _wall_ of"
+    ],
+    [
+     4.614,
+     5.273,
+     "my new flat."
+    ],
+    [
+     5.273,
+     6.48,
+     "And _the_ last one was"
+    ],
+    [
+     6.48,
+     7.282,
+     "*never* *sent.*"
+    ]
+   ],
+   "text": "I found forty-three love letters hidden inside the wall of my new flat. And the last one was never sent.",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "move",
+   "start": 7.502,
+   "dur": 7.214,
+   "chunks": [
+    [
+     7.502,
+     9.532,
+     "So, I'd just moved into"
+    ],
+    [
+     9.532,
+     10.759,
+     "this _tiny_ _flat_ _in_ _Dublin._"
+    ],
+    [
+     10.759,
+     13.204,
+     "Old building, creaky floors,"
+    ],
+    [
+     13.204,
+     14.716,
+     "the cutest *arched* *window.*"
+    ]
+   ],
+   "text": "So, I'd just moved into this tiny flat in Dublin. Old building, creaky floors, the cutest arched window.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "cosy",
+   "start": 14.935,
+   "dur": 6.714,
+   "chunks": [
+    [
+     14.935,
+     16.346,
+     "First weekend, I _lit_ _a_"
+    ],
+    [
+     16.346,
+     18.409,
+     "_candle,_ put the kettle on,"
+    ],
+    [
+     18.409,
+     19.818,
+     "and decided to paint my"
+    ],
+    [
+     19.818,
+     21.649,
+     "bedroom _a_ *soft* *sage* *green.*"
+    ]
+   ],
+   "text": "First weekend, I lit a candle, put the kettle on, and decided to paint my bedroom a soft sage green.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "tap",
+   "start": 22.099,
+   "dur": 3.437,
+   "chunks": [
+    [
+     22.099,
+     23.432,
+     "But _behind_ _the_ _wardrobe,_"
+    ],
+    [
+     23.432,
+     24.62,
+     "one part of _the_ wall"
+    ],
+    [
+     24.62,
+     25.536,
+     "*sounded* *hollow.*"
+    ]
+   ],
+   "text": "But behind the wardrobe, one part of the wall sounded hollow.",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "panel",
+   "start": 25.757,
+   "dur": 3.1,
+   "chunks": [
+    [
+     25.757,
+     26.612,
+     "I pressed it,"
+    ],
+    [
+     26.612,
+     27.803,
+     "and a little *wooden* *panel*"
+    ],
+    [
+     27.803,
+     28.857,
+     "just came loose."
+    ]
+   ],
+   "text": "I pressed it, and a little wooden panel just came loose.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "tin",
+   "start": 29.077,
+   "dur": 4.485,
+   "chunks": [
+    [
+     29.077,
+     30.784,
+     "Inside was an old *biscuit*"
+    ],
+    [
+     30.784,
+     31.898,
+     "*tin,* wrapped in a ribbon"
+    ],
+    [
+     31.898,
+     33.562,
+     "that _used_ _to_ _be_ _blue._"
+    ]
+   ],
+   "text": "Inside was an old biscuit tin, wrapped in a ribbon that used to be blue.",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "open",
+   "start": 34.012,
+   "dur": 4.235,
+   "chunks": [
+    [
+     34.012,
+     35.299,
+     "And inside the tin?"
+    ],
+    [
+     35.299,
+     36.821,
+     "*Letters.* _Dozens_ _of_ _them._"
+    ],
+    [
+     36.821,
+     38.247,
+     "All tied together."
+    ]
+   ],
+   "text": "And inside the tin? Letters. Dozens of them. All tied together.",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "first",
+   "start": 38.467,
+   "dur": 6.438,
+   "chunks": [
+    [
+     38.467,
+     39.748,
+     "The first one was dated"
+    ],
+    [
+     39.748,
+     41.653,
+     "the fourteenth of February,"
+    ],
+    [
+     41.653,
+     44.506,
+     "_1962._ It started: *My* *dearest*"
+    ],
+    [
+     44.506,
+     44.905,
+     "*Rose.*"
+    ]
+   ],
+   "text": "The first one was dated the fourteenth of February, nineteen sixty-two. It started: My dearest Rose.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "signed",
+   "start": 45.125,
+   "dur": 5.608,
+   "chunks": [
+    [
+     45.125,
+     47.373,
+     "Every single letter was signed"
+    ],
+    [
+     47.373,
+     48.233,
+     "*the* same way: Yours,"
+    ],
+    [
+     48.233,
+     50.279,
+     "*until* *the* *sea* *runs* *dry.*"
+    ],
+    [
+     50.279,
+     50.733,
+     "_Tom._"
+    ]
+   ],
+   "text": "Every single letter was signed the same way: Yours, until the sea runs dry. Tom.",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "read",
+   "start": 50.954,
+   "dur": 7.416,
+   "chunks": [
+    [
+     50.954,
+     52.053,
+     "I sat on the floor"
+    ],
+    [
+     52.053,
+     53.289,
+     "with my tea and _read_"
+    ],
+    [
+     53.289,
+     54.992,
+     "_them_ _all._ Tom wrote about"
+    ],
+    [
+     54.992,
+     56.615,
+     "the harbour, about dancing,"
+    ],
+    [
+     56.615,
+     58.32,
+     "about *saving* *up* *for* *a*"
+    ],
+    [
+     58.32,
+     58.37,
+     "*ring.*"
+    ]
+   ],
+   "text": "I sat on the floor with my tea and read them all. Tom wrote about the harbour, about dancing, about saving up for a ring.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "stop",
+   "start": 58.819,
+   "dur": 3.93,
+   "chunks": [
+    [
+     58.819,
+     59.932,
+     "Then, in the _summer_ _of_"
+    ],
+    [
+     59.932,
+     62.749,
+     "_1963,_ the letters *just* *stop.*"
+    ]
+   ],
+   "text": "Then, in the summer of nineteen sixty-three, the letters just stop.",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "last",
+   "start": 63.199,
+   "dur": 7.951,
+   "chunks": [
+    [
+     63.199,
+     64.735,
+     "Except one. At the very"
+    ],
+    [
+     64.735,
+     66.313,
+     "bottom of the tin there"
+    ],
+    [
+     66.313,
+     67.472,
+     "was an envelope that had"
+    ],
+    [
+     67.472,
+     68.958,
+     "_never_ *been* *opened,*"
+    ],
+    [
+     68.958,
+     69.891,
+     "with a stamp that was"
+    ],
+    [
+     69.891,
+     71.15,
+     "_never_ _posted._"
+    ]
+   ],
+   "text": "Except one. At the very bottom of the tin there was an envelope that had never been opened, with a stamp that was never posted.",
+   "voice": "narr"
+  },
+  {
+   "i": 12,
+   "scene": "name",
+   "start": 71.37,
+   "dur": 3.869,
+   "chunks": [
+    [
+     71.37,
+     72.687,
+     "It was addressed to Rose,"
+    ],
+    [
+     72.687,
+     74.572,
+     "in a *different* *handwriting.*"
+    ],
+    [
+     74.572,
+     75.239,
+     "*Not* *Tom's.*"
+    ]
+   ],
+   "text": "It was addressed to Rose, in a different handwriting. Not Tom's.",
+   "voice": "narr"
+  },
+  {
+   "i": 13,
+   "scene": "decide",
+   "start": 75.689,
+   "dur": 4.618,
+   "chunks": [
+    [
+     75.689,
+     77.046,
+     "So I _didn't_ _open_ _it._"
+    ],
+    [
+     77.046,
+     78.886,
+     "Instead, I decided I was"
+    ],
+    [
+     78.886,
+     80.307,
+     "going to *find* *Rose.*"
+    ]
+   ],
+   "text": "So I didn't open it. Instead, I decided I was going to find Rose.",
+   "voice": "narr"
+  },
+  {
+   "i": 14,
+   "scene": "clue",
+   "start": 80.527,
+   "dur": 4.385,
+   "chunks": [
+    [
+     80.527,
+     81.521,
+     "And the _only_ _clue_ I"
+    ],
+    [
+     81.521,
+     83.033,
+     "had was a little *bakery*"
+    ],
+    [
+     83.033,
+     84.041,
+     "*stamp* on the back of"
+    ],
+    [
+     84.041,
+     84.912,
+     "the envelope."
+    ]
+   ],
+   "text": "And the only clue I had was a little bakery stamp on the back of the envelope.",
+   "voice": "narr"
+  },
+  {
+   "i": 15,
+   "scene": "end",
+   "start": 85.362,
+   "dur": 6.583,
+   "chunks": [
+    [
+     85.362,
+     87.089,
+     "That bakery is *still* *open.*"
+    ],
+    [
+     87.089,
+     88.263,
+     "And tomorrow morning,"
+    ],
+    [
+     88.263,
+     89.335,
+     "I'm going there."
+    ],
+    [
+     89.335,
+     90.732,
+     "_Part_ _two_ _soon._"
+    ],
+    [
+     90.732,
+     91.945,
+     "*Would* *you* *have* *opened* *it?*"
+    ]
+   ],
+   "text": "That bakery is still open. And tomorrow morning, I'm going there. Part two soon. Would you have opened it?",
+   "voice": "narr"
+  }
+ ],
+ "duration": 95.94
+}
