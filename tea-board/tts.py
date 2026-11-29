@@ -127,7 +127,7 @@ for _ in range(5):
     wpm = w / d * 60; speed *= (TARGET_WPM / wpm) ** 0.6
     print(f"wpm {wpm:.0f} -> speed {speed:.3f}")
 
-CAL = False
+CAL = (os.environ.get("DRAMA") != "1")   # dramatic reactions only when DRAMA=1 (founder preferred the natural read)
 meta, S = [], 0.5
 for i, ln in enumerate(LINES):
     scene, ch = ln[0], ln[1]

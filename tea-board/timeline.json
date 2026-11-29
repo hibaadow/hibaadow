@@ -4,31 +4,31 @@
    "i": 0,
    "scene": "hook",
    "start": 0.5,
-   "dur": 5.567,
+   "dur": 4.875,
    "chunks": [
     [
      0.5,
-     1.86,
+     2.027,
      "Okay. *Girl!* _Grab_ _your_ _tea,_"
     ],
     [
-     1.86,
-     4.058,
+     2.027,
+     3.365,
      "because the *Call* *Her* *Daddy*"
     ],
     [
-     4.058,
-     4.469,
+     3.365,
+     3.77,
      "drama is back."
     ],
     [
-     4.469,
-     5.397,
+     3.77,
+     4.703,
      "And this time?"
     ],
     [
-     5.397,
-     6.067,
+     4.703,
+     5.375,
      "*There's* *a* *book.*"
     ]
    ],
@@ -38,32 +38,32 @@
   {
    "i": 1,
    "scene": "start",
-   "start": 6.367,
+   "start": 5.675,
    "dur": 6.641,
    "chunks": [
     [
-     6.367,
-     7.926,
+     5.675,
+     7.234,
      "Let's go back to _2018._"
     ],
     [
-     7.926,
-     9.066,
+     7.234,
+     8.374,
      "Two best friends,"
     ],
     [
-     9.066,
-     10.943,
+     8.374,
+     10.251,
      "*Alex* *Cooper* and *Sofia* *Franklyn,*"
     ],
     [
-     10.943,
-     12.208,
+     10.251,
+     11.516,
      "start a podcast called Call"
     ],
     [
-     12.208,
-     13.008,
+     11.516,
+     12.316,
      "Her Daddy."
     ]
    ],
@@ -73,27 +73,27 @@
   {
    "i": 2,
    "scene": "blow",
-   "start": 13.128,
+   "start": 12.435,
    "dur": 4.96,
    "chunks": [
     [
-     13.128,
-     13.894,
+     12.435,
+     13.201,
      "It *blows* *up.*"
     ],
     [
-     13.894,
-     15.459,
+     13.201,
+     14.766,
      "_Barstool_ _Sports_ picks it up,"
     ],
     [
-     15.459,
-     16.332,
+     14.766,
+     15.639,
      "and suddenly they're two of"
     ],
     [
-     16.332,
-     18.088,
+     15.639,
+     17.395,
      "the *biggest* *names* in podcasting."
     ]
    ],
@@ -103,27 +103,27 @@
   {
    "i": 3,
    "scene": "contract",
-   "start": 18.207,
+   "start": 17.515,
    "dur": 5.218,
    "chunks": [
     [
-     18.207,
-     19.431,
+     17.515,
+     18.739,
      "Then in _2020,_"
     ],
     [
-     19.431,
-     20.9,
+     18.739,
+     20.208,
      "it's time to renegotiate their"
     ],
     [
-     20.9,
-     22.658,
+     20.208,
+     21.966,
      "*contract.* And that's where everything"
     ],
     [
-     22.658,
-     23.425,
+     21.966,
+     22.733,
      "*falls* *apart.*"
     ]
    ],
@@ -133,27 +133,27 @@
   {
    "i": 4,
    "scene": "secret",
-   "start": 23.545,
-   "dur": 6.984,
+   "start": 22.852,
+   "dur": 6.121,
    "chunks": [
     [
-     23.545,
-     25.37,
+     22.852,
+     24.451,
      "_Sofia_ _says_ Alex was *quietly*"
     ],
     [
-     25.37,
-     27.264,
+     24.451,
+     26.154,
      "*negotiating* with Barstool's boss,"
     ],
     [
-     27.264,
-     28.93,
+     26.154,
+     27.521,
      "Dave Portnoy, without her."
     ],
     [
-     28.93,
-     30.529,
+     27.521,
+     28.973,
      "*Like,* *girl.* *Without* *her?*"
     ]
    ],
@@ -163,27 +163,27 @@
   {
    "i": 5,
    "scene": "split",
-   "start": 30.648,
-   "dur": 4.496,
+   "start": 29.093,
+   "dur": 4.139,
    "chunks": [
     [
-     30.648,
-     31.519,
+     29.093,
+     29.985,
      "The *friendship* *ends.*"
     ],
     [
-     31.519,
-     32.692,
+     29.985,
+     31.149,
      "Alex _keeps_ _the_ _show._"
     ],
     [
-     32.692,
-     33.864,
+     31.149,
+     32.328,
      "Sofia walks away."
     ],
     [
-     33.864,
-     35.144,
+     32.328,
+     33.232,
      "*Bitch,* *I* *can't.*"
     ]
    ],
@@ -193,22 +193,22 @@
   {
    "i": 6,
    "scene": "alexside",
-   "start": 35.264,
+   "start": 33.352,
    "dur": 5.195,
    "chunks": [
     [
-     35.264,
-     36.348,
+     33.352,
+     34.436,
      "Alex has told *her* *side*"
     ],
     [
-     36.348,
-     38.399,
+     34.436,
+     36.487,
      "too, including in *her* 2024"
     ],
     [
-     38.399,
-     40.459,
+     36.487,
+     38.547,
      "Hulu documentary, _Call_ _Her_ _Alex._"
     ]
    ],
@@ -218,42 +218,42 @@
   {
    "i": 7,
    "scene": "money",
-   "start": 40.579,
-   "dur": 9.684,
+   "start": 38.667,
+   "dur": 9.146,
    "chunks": [
     [
-     40.579,
-     41.419,
+     38.667,
+     39.49,
      "And her career?"
     ],
     [
-     41.419,
-     43.677,
+     39.49,
+     41.665,
      "A reported *sixty* *million* *dollar*"
     ],
     [
-     43.677,
-     44.386,
+     41.665,
+     42.317,
      "deal with _Spotify,_"
     ],
     [
-     44.386,
-     46.04,
+     42.317,
+     43.817,
      "and later SiriusXM,"
     ],
     [
-     46.04,
-     48.059,
+     43.817,
+     45.571,
      "reportedly over a hundred and"
     ],
     [
-     48.059,
-     50.154,
+     45.571,
+     47.221,
      "twenty-five million. *Girl.*"
     ],
     [
-     50.154,
-     50.263,
+     47.221,
+     47.813,
      "_The_ _money._"
     ]
    ],
@@ -263,17 +263,17 @@
   {
    "i": 8,
    "scene": "sofia",
-   "start": 50.383,
+   "start": 47.934,
    "dur": 2.649,
    "chunks": [
     [
-     50.383,
-     52.356,
+     47.934,
+     49.907,
      "*Sofia* started _her_ _own_ _podcast,_"
     ],
     [
-     52.356,
-     53.032,
+     49.907,
+     50.583,
      "*Sofia* *with* *an* *F.*"
     ]
    ],
@@ -283,22 +283,22 @@
   {
    "i": 9,
    "scene": "book",
-   "start": 53.332,
+   "start": 50.882,
    "dur": 5.061,
    "chunks": [
     [
-     53.332,
-     54.778,
+     50.882,
+     52.328,
      "Now fast forward to _November_"
     ],
     [
-     54.778,
-     57.498,
+     52.328,
+     55.048,
      "_2026._ Sofia releases her _memoir,_"
     ],
     [
-     57.498,
-     58.393,
+     55.048,
+     55.943,
      "*Daddy* *Issues.*"
     ]
    ],
@@ -308,22 +308,22 @@
   {
    "i": 10,
    "scene": "paid",
-   "start": 58.513,
+   "start": 56.063,
    "dur": 2.809,
    "chunks": [
     [
-     58.513,
-     59.432,
+     56.063,
+     56.982,
      "In it, she says Alex"
     ],
     [
-     59.432,
-     60.468,
+     56.982,
+     58.018,
      "was being *paid* *more,*"
     ],
     [
-     60.468,
-     61.322,
+     58.018,
+     58.872,
      "and she _didn't_ _know._"
     ]
    ],
@@ -333,42 +333,42 @@
   {
    "i": 11,
    "scene": "call",
-   "start": 61.441,
-   "dur": 8.698,
+   "start": 58.992,
+   "dur": 8.314,
    "chunks": [
     [
-     61.441,
-     62.292,
+     58.992,
+     59.795,
      "And she says when she"
     ],
     [
-     62.292,
-     63.438,
+     59.795,
+     60.89,
      "first announced the book,"
     ],
     [
-     63.438,
-     65.455,
+     60.89,
+     62.252,
      "her agent got an *angry*"
     ],
     [
-     65.455,
-     67.109,
+     62.252,
+     64.334,
      "*phone* *call* from Alex's husband,"
     ],
     [
-     67.109,
-     68.373,
+     64.334,
+     65.679,
      "_Matt_ _Kaplan._ *Like,*"
     ],
     [
-     68.373,
-     70.064,
+     65.679,
+     66.94,
      "*what?* Bitch, I *can't* *believe*"
     ],
     [
-     70.064,
-     70.139,
+     66.94,
+     67.306,
      "*this.*"
     ]
    ],
@@ -378,32 +378,32 @@
   {
    "i": 12,
    "scene": "real",
-   "start": 70.26,
-   "dur": 6.492,
+   "start": 67.426,
+   "dur": 5.779,
    "chunks": [
     [
-     70.26,
-     71.899,
+     67.426,
+     68.913,
      "Now Sofia's asking: was the"
     ],
     [
-     71.899,
-     73.013,
+     68.913,
+     70.02,
      "friendship *ever* *real?*"
     ],
     [
-     73.013,
-     75.06,
+     70.02,
+     71.608,
      "She says they've _never_ _actually_"
     ],
     [
-     75.06,
-     75.717,
+     71.608,
+     72.13,
      "_talked_ _it_ _out._"
     ],
     [
-     75.717,
-     76.752,
+     72.13,
+     73.205,
      "Girl, that's sad."
     ]
    ],
@@ -413,17 +413,17 @@
   {
    "i": 13,
    "scene": "note",
-   "start": 77.051,
+   "start": 73.505,
    "dur": 1.965,
    "chunks": [
     [
-     77.051,
-     78.811,
+     73.505,
+     75.265,
      "Remember, that's *Sofia's* *version* of"
     ],
     [
-     78.811,
-     79.016,
+     75.265,
+     75.47,
      "events."
     ]
    ],
@@ -433,27 +433,27 @@
   {
    "i": 14,
    "scene": "end",
-   "start": 79.316,
-   "dur": 5.3,
+   "start": 75.77,
+   "dur": 4.607,
    "chunks": [
     [
-     79.316,
-     80.584,
+     75.77,
+     77.163,
      "So, *bestie!* *Team* *Alex* or"
     ],
     [
-     80.584,
-     82.3,
+     77.163,
+     78.163,
      "*team* *Sofia?* Tell me in"
     ],
     [
-     82.3,
-     84.294,
+     78.163,
+     80.06,
      "the comments, and follow for"
     ],
     [
-     84.294,
-     84.616,
+     80.06,
+     80.377,
      "_more_ _tea._"
     ]
    ],
@@ -461,5 +461,5 @@
    "voice": "narr"
   }
  ],
- "duration": 88.62
+ "duration": 84.38
 }
