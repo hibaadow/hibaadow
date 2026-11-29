@@ -1,0 +1,450 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "start": 0.5,
+   "dur": 7.302,
+   "chunks": [
+    [
+     0.5,
+     2.532,
+     "In 1971, *a* man *hijacked*"
+    ],
+    [
+     2.532,
+     3.83,
+     "*a* *plane,* got two hundred"
+    ],
+    [
+     3.83,
+     5.551,
+     "thousand dollars, and _jumped_ _out_"
+    ],
+    [
+     5.551,
+     6.054,
+     "into the night."
+    ],
+    [
+     6.054,
+     7.762,
+     "And *nobody* *knows* who he"
+    ],
+    [
+     7.762,
+     7.802,
+     "was."
+    ]
+   ],
+   "text": "In nineteen seventy-one, a man hijacked a plane, got two hundred thousand dollars, and jumped out into the night. And nobody knows who he was.",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "ticket",
+   "start": 7.882,
+   "dur": 6.499,
+   "chunks": [
+    [
+     7.882,
+     9.551,
+     "It's the night before _Thanksgiving._"
+    ],
+    [
+     9.551,
+     10.446,
+     "A man in a dark"
+    ],
+    [
+     10.446,
+     11.648,
+     "suit and *sunglasses* buys a"
+    ],
+    [
+     11.648,
+     13.844,
+     "_one-way_ _ticket_ from Portland to"
+    ],
+    [
+     13.844,
+     14.381,
+     "Seattle."
+    ]
+   ],
+   "text": "It's the night before Thanksgiving. A man in a dark suit and sunglasses buys a one-way ticket from Portland to Seattle.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "name",
+   "start": 14.46,
+   "dur": 3.847,
+   "chunks": [
+    [
+     14.46,
+     16.016,
+     "He calls himself *Dan* *Cooper.*"
+    ],
+    [
+     16.016,
+     17.373,
+     "The newspapers will call him"
+    ],
+    [
+     17.373,
+     18.307,
+     "*D.B.* *Cooper.*"
+    ]
+   ],
+   "text": "He calls himself Dan Cooper. The newspapers will call him D.B. Cooper.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "note",
+   "start": 18.387,
+   "dur": 3.532,
+   "chunks": [
+    [
+     18.387,
+     19.685,
+     "After takeoff, he hands *a*"
+    ],
+    [
+     19.685,
+     20.736,
+     "flight attendant *a* _note._"
+    ],
+    [
+     20.736,
+     21.885,
+     "It says he has *a*"
+    ],
+    [
+     21.885,
+     21.919,
+     "*bomb.*"
+    ]
+   ],
+   "text": "After takeoff, he hands a flight attendant a note. It says he has a bomb.",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "case",
+   "start": 21.999,
+   "dur": 2.996,
+   "chunks": [
+    [
+     21.999,
+     23.19,
+     "He opens his _briefcase._"
+    ],
+    [
+     23.19,
+     24.995,
+     "Inside: *red* *sticks* *and* *wires.*"
+    ]
+   ],
+   "text": "He opens his briefcase. Inside: red sticks and wires.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "demands",
+   "start": 25.075,
+   "dur": 5.398,
+   "chunks": [
+    [
+     25.075,
+     26.856,
+     "His demands: *two* *hundred* *thousand*"
+    ],
+    [
+     26.856,
+     27.729,
+     "*dollars* in cash,"
+    ],
+    [
+     27.729,
+     29.397,
+     "*four* *parachutes,* and a _fuel_"
+    ],
+    [
+     29.397,
+     30.473,
+     "_truck_ waiting in Seattle."
+    ]
+   ],
+   "text": "His demands: two hundred thousand dollars in cash, four parachutes, and a fuel truck waiting in Seattle.",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "swap",
+   "start": 30.553,
+   "dur": 4.047,
+   "chunks": [
+    [
+     30.553,
+     31.701,
+     "In Seattle, he _lets_ _the_"
+    ],
+    [
+     31.701,
+     33.243,
+     "_passengers_ _go_ in exchange for"
+    ],
+    [
+     33.243,
+     34.6,
+     "_the_ *money* *and* *parachutes.*"
+    ]
+   ],
+   "text": "In Seattle, he lets the passengers go in exchange for the money and parachutes.",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "takeoff",
+   "start": 34.68,
+   "dur": 3.003,
+   "chunks": [
+    [
+     34.68,
+     35.8,
+     "Then he orders _the_ plane"
+    ],
+    [
+     35.8,
+     36.685,
+     "_back_ _into_ _the_ _sky,_"
+    ],
+    [
+     36.685,
+     37.683,
+     "towards *Mexico.*"
+    ]
+   ],
+   "text": "Then he orders the plane back into the sky, towards Mexico.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "jump",
+   "start": 37.763,
+   "dur": 4.922,
+   "chunks": [
+    [
+     37.763,
+     39.177,
+     "Somewhere over the forests of"
+    ],
+    [
+     39.177,
+     40.715,
+     "Washington, in the _freezing_ _rain,_"
+    ],
+    [
+     40.715,
+     42.063,
+     "he lowers the _rear_ _stairs,_"
+    ],
+    [
+     42.063,
+     42.685,
+     "*and* *jumps.*"
+    ]
+   ],
+   "text": "Somewhere over the forests of Washington, in the freezing rain, he lowers the rear stairs, and jumps.",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "gone",
+   "start": 42.985,
+   "dur": 0.989,
+   "chunks": [
+    [
+     42.985,
+     43.974,
+     "He's *never* *seen* *again.*"
+    ]
+   ],
+   "text": "He's never seen again.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "hunt",
+   "start": 44.054,
+   "dur": 5.396,
+   "chunks": [
+    [
+     44.054,
+     45.651,
+     "The FBI launches one _of_"
+    ],
+    [
+     45.651,
+     47.049,
+     "its *biggest* *manhunts* ever."
+    ],
+    [
+     47.049,
+     48.315,
+     "_Hundreds_ _of_ _suspects._"
+    ],
+    [
+     48.315,
+     49.45,
+     "_Decades_ _of_ searching."
+    ]
+   ],
+   "text": "The FBI launches one of its biggest manhunts ever. Hundreds of suspects. Decades of searching.",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "money",
+   "start": 49.75,
+   "dur": 9.435,
+   "chunks": [
+    [
+     49.75,
+     50.938,
+     "Then in 1980,"
+    ],
+    [
+     50.938,
+     52.42,
+     "an _eight-year-old_ _boy_ by *the*"
+    ],
+    [
+     52.42,
+     53.703,
+     "Columbia River digs up *five*"
+    ],
+    [
+     53.703,
+     55.803,
+     "*thousand* *eight* *hundred* *dollars* in"
+    ],
+    [
+     55.803,
+     57.143,
+     "rotting twenty-dollar bills."
+    ],
+    [
+     57.143,
+     58.71,
+     "The serial numbers *match* *the*"
+    ],
+    [
+     58.71,
+     59.185,
+     "*ransom.*"
+    ]
+   ],
+   "text": "Then in nineteen eighty, an eight-year-old boy by the Columbia River digs up five thousand eight hundred dollars in rotting twenty-dollar bills. The serial numbers match the ransom.",
+   "voice": "narr"
+  },
+  {
+   "i": 12,
+   "scene": "rest",
+   "start": 59.265,
+   "dur": 1.587,
+   "chunks": [
+    [
+     59.265,
+     60.195,
+     "The rest of the money?"
+    ],
+    [
+     60.195,
+     60.852,
+     "*Never* *found.*"
+    ]
+   ],
+   "text": "The rest of the money? Never found.",
+   "voice": "narr"
+  },
+  {
+   "i": 13,
+   "scene": "closed",
+   "start": 60.932,
+   "dur": 3.276,
+   "chunks": [
+    [
+     60.932,
+     62.894,
+     "In _2016,_ the FBI *stopped*"
+    ],
+    [
+     62.894,
+     64.208,
+     "actively investigating."
+    ]
+   ],
+   "text": "In twenty sixteen, the FBI stopped actively investigating.",
+   "voice": "narr"
+  },
+  {
+   "i": 14,
+   "scene": "only",
+   "start": 64.288,
+   "dur": 4.042,
+   "chunks": [
+    [
+     64.288,
+     65.731,
+     "It's still the *only* *unsolved*"
+    ],
+    [
+     65.731,
+     67.81,
+     "commercial plane hijacking in _American_"
+    ],
+    [
+     67.81,
+     68.33,
+     "_history._"
+    ]
+   ],
+   "text": "It's still the only unsolved commercial plane hijacking in American history.",
+   "voice": "narr"
+  },
+  {
+   "i": 15,
+   "scene": "end",
+   "start": 68.63,
+   "dur": 4.339,
+   "chunks": [
+    [
+     68.63,
+     69.794,
+     "So *who* *was* *Dan* *Cooper?*"
+    ],
+    [
+     69.794,
+     71.136,
+     "And did he *survive* *the*"
+    ],
+    [
+     71.136,
+     71.947,
+     "*jump?* Tell me what you"
+    ],
+    [
+     71.947,
+     72.969,
+     "think in *the* _comments._"
+    ]
+   ],
+   "text": "So who was Dan Cooper? And did he survive the jump? Tell me what you think in the comments.",
+   "voice": "narr"
+  }
+ ],
+ "duration": 76.97
+}
