@@ -1,4 +1,14 @@
-# CURRENT DEFAULT DELIVERY (approved on "THE AGENCY" — use this from now on)
+# CURRENT DEFAULT DELIVERY (approved on "D.B. COOPER", 29 Nov 2026: "perfect, I like it" — use this from now on)
+
+Approved on `dbcooper/out/dbcooper_small.mp4` (male voice `am_puck`). Recipe: `dbcooper/tts.py`.
+- **Each line is read in ONE continuous Kokoro call** (no stitching, no breaths, no word boosts).
+- Pace: **~198-200 wpm** (`TARGET_WPM = 200`, damped calibration `speed *= (target/wpm) ** 0.6`, 5 passes).
+- `sentence_pause=0.24, clause_pause=0.1`; **gap between lines 0.08 s, 0.3 s before a big beat** (tight, no dead air).
+- No per-line slow-downs. Post: `aresample=44100,aecho=0.8:0.5:40|80:0.06|0.03`.
+- Video format that goes with it: hook on screen in frame 1 (no fade-in), punch-in zoom on every caption phrase,
+  corner tag (PART 1 / UNSOLVED), comment question at the end, ~55-80 s.
+
+# PREVIOUS DEFAULT (THE AGENCY, ~188 wpm) — kept for reference
 
 Approved on `the-agency/out/the_agency_small.mp4` (male voice). Listen: `voice/narrator_pace_reference.m4a`.
 Applies to both house voices (male `am_puck`, girl `af_heart`); recipe: `the-agency/tts.py` / `2am-delivery/tts.py`.
