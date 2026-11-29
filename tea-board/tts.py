@@ -47,16 +47,51 @@ def gaps(a, min_len=0.05):
     return out
 
 
-def synth_line(chunks, speed, reveal, voice=VOICE):
-    """one continuous read per line (no stitching): Kokoro handles the flow; "..." becomes a comma pause"""
-    text = " ".join(sp for sp, _ in chunks).replace("!...", "!").replace("...", ",")
+CAL = True   # during speed calibration, reactions are read normally so the story pace stays ~195 wpm
+DRAMA = {  # sentence -> how it is said: (text to speak, speed factor, pitch factor, gain)
+    "Girl!": ("Girl!", 0.62, 1.07, 1.35), "Like, girl.": ("Like. Girl!", 0.66, 1.07, 1.35), "Without her?": ("Without her?!", 0.72, 1.06, 1.3),
+    "Bitch, I can't.": ("Bitch. I can't!", 0.68, 1.07, 1.35), "Girl.": ("Girl!", 0.62, 1.07, 1.35), "The money.": ("The money!", 0.7, 1.05, 1.3),
+    "Like, what?": ("Like, what?!", 0.7, 1.08, 1.35), "Bitch, I can't believe this.": ("Bitch. I can't believe this!", 0.74, 1.06, 1.35),
+    "Girl, that's sad.": ("Girl. That's so sad.", 0.72, 1.0, 1.2), "bestie!": ("bestie!", 0.7, 1.07, 1.3),
+}
+import re as _re
+
+def _pitch(a, f):
+    if f == 1.0: return a
+    n = int(len(a) / f); return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+
+def _say(text, speed, voice):
     a, _ = kk.create(text, voice=voice, speed=speed, lang="en-us", sentence_pause=0.24, clause_pause=0.1)
-    a = trim(np.asarray(a, np.float32)); d = len(a) / SR
+    return trim(np.asarray(a, np.float32))
+
+def synth_line(chunks, speed, reveal, voice=VOICE):
+    """normal sentences are read together in one pass; bestie reactions (DRAMA) are read on their own, slower,
+    higher and louder, with a beat before them"""
+    text = " ".join(sp for sp, _ in chunks).replace("!...", "!").replace("...", ",")
+    parts = [p for p in _re.split(r"(?<=[.!?])\s+", text) if p]
+    groups, cur = [], []
+    for p in parts:
+        key = p.strip()
+        if key.startswith("So, ") and key[4:] in DRAMA and not CAL: groups += [("n", " ".join(cur + ["So,"]))] if True else None; cur = []; groups.append(("d", key[4:])); continue
+        if key in DRAMA and not CAL:
+            if cur: groups.append(("n", " ".join(cur))); cur = []
+            groups.append(("d", key))
+        else: cur.append(p)
+    if cur: groups.append(("n", " ".join(cur)))
+    segs = []
+    for kind, txt in groups:
+        if kind == "n":
+            segs.append(_say(txt, speed, voice))
+        else:
+            say, sf_, pf, g = DRAMA[txt]
+            x = _pitch(_say(say, speed * sf_, voice), pf) * g
+            segs.append(np.zeros(int(0.12 * SR), np.float32)); segs.append(x); segs.append(np.zeros(int(0.08 * SR), np.float32))
+    a = np.concatenate(segs); a = np.clip(a, -1, 1); d = len(a) / SR
     w = [phon_len(sp) for sp, _ in chunks]; cum = np.cumsum(w) / sum(w); g = gaps(a)
     bounds = [0.0]
     for c in cum[:-1]:
         est = c * d
-        near = [(abs((g0 + g1) / 2 - est), (g0 + g1) / 2) for g0, g1 in g if abs((g0 + g1) / 2 - est) < 0.35]
+        near = [(abs((g0 + g1) / 2 - est), (g0 + g1) / 2) for g0, g1 in g if abs((g0 + g1) / 2 - est) < 0.45]
         bounds.append(min(near)[1] if near else est)
     bounds.append(d)
     return a, [[round(bounds[k], 3), round(bounds[k + 1], 3), cap] for k, (sp, cap) in enumerate(chunks)]
@@ -92,6 +127,7 @@ for _ in range(5):
     wpm = w / d * 60; speed *= (TARGET_WPM / wpm) ** 0.6
     print(f"wpm {wpm:.0f} -> speed {speed:.3f}")
 
+CAL = False
 meta, S = [], 0.5
 for i, ln in enumerate(LINES):
     scene, ch = ln[0], ln[1]

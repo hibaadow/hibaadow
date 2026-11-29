@@ -2,7 +2,7 @@
 # SPOKEN fixes pronunciation only (numbers, names); captions keep the original text.
 import re
 RAW = [
-    ("hook",     "Okay girl, grab your tea, because the Call Her Daddy drama is back. And this time? There's a book.", {"girl,": "*", "grab your tea,": "_", "Call Her Daddy": "*", "There's a book.": "*"}),
+    ("hook",     "Okay. Girl! Grab your tea, because the Call Her Daddy drama is back. And this time? There's a book.", {"Girl!": "*", "Grab your tea,": "_", "Call Her Daddy": "*", "There's a book.": "*"}),
     ("start",    "Let's go back to 2018. Two best friends, Alex Cooper and Sofia Franklyn, start a podcast called Call Her Daddy.", {"2018.": "_", "Alex Cooper": "*", "Sofia Franklyn,": "*"}),
     ("blow",     "It blows up. Barstool Sports picks it up, and suddenly they're two of the biggest names in podcasting.", {"blows up.": "*", "Barstool Sports": "_", "biggest names": "*"}),
     ("contract", "Then in 2020, it's time to renegotiate their contract. And that's where everything falls apart.", {"2020,": "_", "contract.": "*", "falls apart.": "*"}),
@@ -16,7 +16,7 @@ RAW = [
     ("call",     "And she says when she first announced the book, her agent got an angry phone call from Alex's husband, Matt Kaplan. Like, what? Bitch, I can't believe this.", {"angry phone call": "*", "Matt Kaplan.": "_", "Like, what?": "*", "can't believe this.": "*"}),
     ("real",     "Now Sofia's asking: was the friendship ever real? She says they've never actually talked it out. Girl, that's sad.", {"ever real?": "*", "never actually talked it out.": "_"}),
     ("note",     "Remember, that's Sofia's version of events.", {"Sofia's version": "*"}),
-    ("end",      "So bestie, team Alex or team Sofia? Tell me in the comments, and follow for more tea.", {"bestie,": "_", "team Alex": "*", "team Sofia?": "*", "more tea.": "_"}),
+    ("end",      "So, bestie! Team Alex or team Sofia? Tell me in the comments, and follow for more tea.", {"bestie!": "*", "Team Alex": "*", "team Sofia?": "*", "more tea.": "_"}),
 ]
 SAY = {"2018": "twenty eighteen", "2020": "twenty twenty", "2024": "twenty twenty-four", "2026": "twenty twenty-six", "SiriusXM": "Sirius X M"}
 
