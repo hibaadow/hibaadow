@@ -1,0 +1,620 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "intro",
+   "start": 0.5,
+   "dur": 7.34,
+   "chunks": [
+    [
+     0.5,
+     1.775,
+     "Hi, I'm *Mia.*"
+    ],
+    [
+     1.775,
+     3.623,
+     "I'm twenty-six, and _my_ best"
+    ],
+    [
+     3.623,
+     5.411,
+     "friend brought _my_ *ex* to"
+    ],
+    [
+     5.411,
+     6.449,
+     "_my_ wedding. _As_ _her_ _date._"
+    ],
+    [
+     6.449,
+     7.84,
+     "This is _my_ _story._"
+    ]
+   ],
+   "text": "Hi, I'm Mia. I'm twenty-six, and my best friend brought my ex to my wedding. As her date. This is my story.",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "kids",
+   "start": 8.16,
+   "dur": 7.413,
+   "chunks": [
+    [
+     8.16,
+     9.144,
+     "Jade and I met when"
+    ],
+    [
+     9.144,
+     10.207,
+     "we _were_ _six._"
+    ],
+    [
+     10.207,
+     12.501,
+     "We did *everything* *together:* school,"
+    ],
+    [
+     12.501,
+     14.705,
+     "holidays, heartbreaks. She was more"
+    ],
+    [
+     14.705,
+     15.573,
+     "like *a* *sister.*"
+    ]
+   ],
+   "text": "Jade and I met when we were six. We did everything together: school, holidays, heartbreaks. She was more like a sister.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "ryan",
+   "start": 15.694,
+   "dur": 8.154,
+   "chunks": [
+    [
+     15.694,
+     17.256,
+     "In college, I dated a"
+    ],
+    [
+     17.256,
+     19.163,
+     "guy called *Ryan* for two"
+    ],
+    [
+     19.163,
+     20.157,
+     "years. It ended badly."
+    ],
+    [
+     20.157,
+     21.675,
+     "*He* *cheated,* and Jade was"
+    ],
+    [
+     21.675,
+     23.329,
+     "the one who _helped_ _me_"
+    ],
+    [
+     23.329,
+     23.848,
+     "_through_ _it._"
+    ]
+   ],
+   "text": "In college, I dated a guy called Ryan for two years. It ended badly. He cheated, and Jade was the one who helped me through it.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "tom",
+   "start": 23.967,
+   "dur": 8.608,
+   "chunks": [
+    [
+     23.967,
+     25.264,
+     "A few years later,"
+    ],
+    [
+     25.264,
+     25.945,
+     "*I* met *Tom.*"
+    ],
+    [
+     25.945,
+     27.081,
+     "He was kind,"
+    ],
+    [
+     27.081,
+     29.198,
+     "funny, and he _actually_ _listened._"
+    ],
+    [
+     29.198,
+     30.482,
+     "When he proposed,"
+    ],
+    [
+     30.482,
+     31.535,
+     "Jade was the *first* *person*"
+    ],
+    [
+     31.535,
+     32.575,
+     "*I* *called.*"
+    ]
+   ],
+   "text": "A few years later, I met Tom. He was kind, funny, and he actually listened. When he proposed, Jade was the first person I called.",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "plan",
+   "start": 32.695,
+   "dur": 6.202,
+   "chunks": [
+    [
+     32.695,
+     35.014,
+     "I planned everything: the venue,"
+    ],
+    [
+     35.014,
+     35.978,
+     "the _fairy_ _lights,_"
+    ],
+    [
+     35.978,
+     37.057,
+     "and a *three-tier* *cake* I'd"
+    ],
+    [
+     37.057,
+     38.28,
+     "dreamed about for a whole"
+    ],
+    [
+     38.28,
+     38.897,
+     "year."
+    ]
+   ],
+   "text": "I planned everything: the venue, the fairy lights, and a three-tier cake I'd dreamed about for a whole year.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "rsvp",
+   "start": 39.017,
+   "dur": 7.329,
+   "chunks": [
+    [
+     39.017,
+     40.703,
+     "The week before the wedding,"
+    ],
+    [
+     40.703,
+     42.158,
+     "Jade texted me: can I"
+    ],
+    [
+     42.158,
+     43.023,
+     "bring a *plus* *one?*"
+    ],
+    [
+     43.023,
+     44.414,
+     "I said, _of_ _course!_"
+    ],
+    [
+     44.414,
+     45.274,
+     "I was just happy she'd"
+    ],
+    [
+     45.274,
+     46.346,
+     "_met_ _someone._"
+    ]
+   ],
+   "text": "The week before the wedding, Jade texted me: can I bring a plus one? I said, of course! I was just happy she'd met someone.",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "aisle",
+   "start": 46.665,
+   "dur": 3.496,
+   "chunks": [
+    [
+     46.665,
+     47.308,
+     "On _the_ day,"
+    ],
+    [
+     47.308,
+     48.595,
+     "I _walked_ _down_ _the_ _aisle,_"
+    ],
+    [
+     48.595,
+     50.161,
+     "and everything was *perfect.*"
+    ]
+   ],
+   "text": "On the day, I walked down the aisle, and everything was perfect.",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "row",
+   "start": 50.282,
+   "dur": 2.426,
+   "chunks": [
+    [
+     50.282,
+     51.645,
+     "Then I looked at *row*"
+    ],
+    [
+     51.645,
+     52.708,
+     "*three.* *Girl.*"
+    ]
+   ],
+   "text": "Then I looked at row three. Girl.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "ex",
+   "start": 52.828,
+   "dur": 5.347,
+   "chunks": [
+    [
+     52.828,
+     54.03,
+     "Sitting next to Jade,"
+    ],
+    [
+     54.03,
+     55.948,
+     "in a _matching_ _outfit,_"
+    ],
+    [
+     55.948,
+     56.895,
+     "was *Ryan.* *My* *ex.*"
+    ],
+    [
+     56.895,
+     58.175,
+     "*Like,* *what?*"
+    ]
+   ],
+   "text": "Sitting next to Jade, in a matching outfit, was Ryan. My ex. Like, what?",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "groom",
+   "start": 58.295,
+   "dur": 2.835,
+   "chunks": [
+    [
+     58.295,
+     59.96,
+     "Tom saw him too."
+    ],
+    [
+     59.96,
+     61.13,
+     "*His* *face* *dropped.*"
+    ]
+   ],
+   "text": "Tom saw him too. His face dropped.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "vows",
+   "start": 61.25,
+   "dur": 5.186,
+   "chunks": [
+    [
+     61.25,
+     62.117,
+     "Somehow I got through the"
+    ],
+    [
+     62.117,
+     64.166,
+     "vows, but my _hands_ _were_"
+    ],
+    [
+     64.166,
+     65.488,
+     "_shaking,_ and I could hear"
+    ],
+    [
+     65.488,
+     66.436,
+     "people *whispering.*"
+    ]
+   ],
+   "text": "Somehow I got through the vows, but my hands were shaking, and I could hear people whispering.",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "speech",
+   "start": 66.755,
+   "dur": 4.333,
+   "chunks": [
+    [
+     66.755,
+     67.735,
+     "At the reception,"
+    ],
+    [
+     67.735,
+     69.102,
+     "Jade stood up to give"
+    ],
+    [
+     69.102,
+     71.088,
+     "*her* *speech,* holding _Ryan's_ _hand._"
+    ]
+   ],
+   "text": "At the reception, Jade stood up to give her speech, holding Ryan's hand.",
+   "voice": "narr"
+  },
+  {
+   "i": 12,
+   "scene": "thanks",
+   "start": 71.209,
+   "dur": 7.223,
+   "chunks": [
+    [
+     71.209,
+     72.407,
+     "She said: *I* want to"
+    ],
+    [
+     72.407,
+     73.471,
+     "_thank_ _the_ _bride._"
+    ],
+    [
+     73.471,
+     75.054,
+     "If she hadn't dumped Ryan,"
+    ],
+    [
+     75.054,
+     76.674,
+     "I'd never have found *my*"
+    ],
+    [
+     76.674,
+     78.432,
+     "*soulmate.* *Bitch,* *I* *can't.*"
+    ]
+   ],
+   "text": "She said: I want to thank the bride. If she hadn't dumped Ryan, I'd never have found my soulmate. Bitch, I can't.",
+   "voice": "narr"
+  },
+  {
+   "i": 13,
+   "scene": "cake",
+   "start": 78.552,
+   "dur": 5.217,
+   "chunks": [
+    [
+     78.552,
+     80.05,
+     "Then Ryan *went* to hug"
+    ],
+    [
+     80.05,
+     81.16,
+     "her, *tripped* over the _cake_"
+    ],
+    [
+     81.16,
+     82.916,
+     "_table,_ and my three-tier _cake_"
+    ],
+    [
+     82.916,
+     83.769,
+     "*went* *everywhere.*"
+    ]
+   ],
+   "text": "Then Ryan went to hug her, tripped over the cake table, and my three-tier cake went everywhere.",
+   "voice": "narr"
+  },
+  {
+   "i": 14,
+   "scene": "chaos",
+   "start": 83.889,
+   "dur": 4.831,
+   "chunks": [
+    [
+     83.889,
+     85.035,
+     "*Cake* *on* *the* *floor.*"
+    ],
+    [
+     85.035,
+     86.427,
+     "*Cake* *on* *my* *nan.*"
+    ],
+    [
+     86.427,
+     87.781,
+     "And *the* DJ just turned"
+    ],
+    [
+     87.781,
+     88.72,
+     "*the* _music_ _up._"
+    ]
+   ],
+   "text": "Cake on the floor. Cake on my nan. And the DJ just turned the music up.",
+   "voice": "narr"
+  },
+  {
+   "i": 15,
+   "scene": "cry",
+   "start": 89.04,
+   "dur": 3.687,
+   "chunks": [
+    [
+     89.04,
+     90.873,
+     "I ran to the bathroom"
+    ],
+    [
+     90.873,
+     92.141,
+     "and *cried.* _On_ _my_ _wedding_"
+    ],
+    [
+     92.141,
+     92.727,
+     "_day._"
+    ]
+   ],
+   "text": "I ran to the bathroom and cried. On my wedding day.",
+   "voice": "narr"
+  },
+  {
+   "i": 16,
+   "scene": "twist",
+   "start": 92.847,
+   "dur": 5.439,
+   "chunks": [
+    [
+     92.847,
+     94.003,
+     "Tom found me there."
+    ],
+    [
+     94.003,
+     95.772,
+     "He _held_ _my_ _hands_ and"
+    ],
+    [
+     95.772,
+     96.469,
+     "said: Mia, I need to"
+    ],
+    [
+     96.469,
+     98.286,
+     "tell you *something* *about* *Jade.*"
+    ]
+   ],
+   "text": "Tom found me there. He held my hands and said: Mia, I need to tell you something about Jade.",
+   "voice": "narr"
+  },
+  {
+   "i": 17,
+   "scene": "cliff",
+   "start": 98.406,
+   "dur": 3.485,
+   "chunks": [
+    [
+     98.406,
+     99.743,
+     "What he told me *changed*"
+    ],
+    [
+     99.743,
+     101.848,
+     "*everything.* _Part_ _two_ is coming"
+    ],
+    [
+     101.848,
+     101.891,
+     "soon."
+    ]
+   ],
+   "text": "What he told me changed everything. Part two is coming soon.",
+   "voice": "narr"
+  },
+  {
+   "i": 18,
+   "scene": "lesson",
+   "start": 102.211,
+   "dur": 5.428,
+   "chunks": [
+    [
+     102.211,
+     103.485,
+     "But here's _what_ _I_ _learned_"
+    ],
+    [
+     103.485,
+     104.61,
+     "that day: the people who"
+    ],
+    [
+     104.61,
+     106.029,
+     "*really* *love* *you* won't make"
+    ],
+    [
+     106.029,
+     107.639,
+     "your big moments *about* *them.*"
+    ]
+   ],
+   "text": "But here's what I learned that day: the people who really love you won't make your big moments about them.",
+   "voice": "narr"
+  },
+  {
+   "i": 19,
+   "scene": "end",
+   "start": 107.959,
+   "dur": 4.567,
+   "chunks": [
+    [
+     107.959,
+     109.27,
+     "Would you *still* *be* *friends*"
+    ],
+    [
+     109.27,
+     110.303,
+     "with her? Tell me in"
+    ],
+    [
+     110.303,
+     112.07,
+     "the _comments,_ and follow for"
+    ],
+    [
+     112.07,
+     112.526,
+     "_part_ _two._"
+    ]
+   ],
+   "text": "Would you still be friends with her? Tell me in the comments, and follow for part two.",
+   "voice": "narr"
+  }
+ ],
+ "duration": 116.53
+}

@@ -6,6 +6,7 @@ import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, SS = 1080, 1920, 2
+EYE = 1.0          # eye size multiplier (the bright 'story' style uses bigger, more expressive eyes)
 LINE = (64, 34, 22)
 GOLD = (232, 170, 70); GOLD_L = (250, 206, 120); GOLD_D = (190, 120, 44)
 WALL = (214, 132, 60); WALL_D = (170, 92, 40); WALL_L = (240, 172, 92)
@@ -172,9 +173,11 @@ def woman(cv, x, fy, s=1.0, hair=(48, 30, 24), hair_l=(90, 58, 40), dress=(36, 3
     ex = look * 18
     for sg in (-1, 1):
         cx, cy = x + (sg * 38 + ex) * s, fy - 930 * s
-        cv.shape([(cx - 24 * s, cy), (cx, cy - 13 * s), (cx + 24 * s, cy), (cx, cy + 10 * s)], (255, 252, 246), w=3)
-        cv.ell(cx + ex * 0.3 * s, cy, 9 * s, 10 * s, (70, 44, 30), line=None)
-        cv.shape([(cx - 26 * s, cy - 2 * s), (cx, cy - 15 * s - 4 * (1 - lids) * s), (cx + 26 * s, cy - 2 * s), (cx, cy - 6 * s)], SKIN_S, line=LINE, w=3)
+        e = EYE
+        cv.shape([(cx - 24 * s * e, cy), (cx, cy - 13 * s * e), (cx + 24 * s * e, cy), (cx, cy + 10 * s * e)], (255, 252, 246), w=3)
+        cv.ell(cx + ex * 0.3 * s, cy, 9 * s * e, 10 * s * e, (70, 44, 30), line=None)
+        if e > 1: cv.ell(cx + ex * 0.3 * s - 3 * s * e, cy - 4 * s * e, 3 * s * e, 3 * s * e, (255, 255, 255), line=None)   # catch-light
+        cv.shape([(cx - 26 * s * e, cy - 2 * s), (cx, cy - 15 * s * e - 4 * (1 - lids) * s * e), (cx + 26 * s * e, cy - 2 * s), (cx, cy - 6 * s * e)], SKIN_S, line=LINE, w=3)
         cv.shape([(cx - 26 * s, cy - 34 * s), (cx, cy - 42 * s), (cx + 22 * s, cy - 32 * s)], None, line=hair, w=5, closed=False)
         cv.ell(cx, cy + 28 * s, 14 * s, 7 * s, (240, 160, 150), line=None)                    # blush
     cv.shape([P(-4, -910), P(6, -880), P(-6, -876)], None, line=SKIN_S, w=3, closed=False)
