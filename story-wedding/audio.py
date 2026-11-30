@@ -80,7 +80,7 @@ for k, l in enumerate(L):
 # ---- voice
 vo = np.zeros(N, np.float32)
 for l in L:
-    a = np.load(f"{SCR}/vostory/vo_{l['i']:02d}.npy").astype(np.float32); place(vo, a / (np.max(np.abs(a)) + 1e-9) * 0.9, l["start"])
+    a = np.load(f"{SCR}/vostory2/vo_{l['i']:02d}.npy").astype(np.float32); place(vo, a / (np.max(np.abs(a)) + 1e-9) * 0.9, l["start"])
 duck = 1 - 0.3 * np.clip(np.convolve(np.abs(vo), np.ones(4410) / 4410, mode="same") / 0.08, 0, 1)
 mix = music * duck + sfx * 0.55 + vo
 mix = np.tanh(mix * 1.1) / np.tanh(1.1); mix = mix / np.max(np.abs(mix)) * 0.93
