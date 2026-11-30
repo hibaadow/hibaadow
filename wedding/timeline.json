@@ -1,0 +1,460 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "start": 0.5,
+   "dur": 5.328,
+   "chunks": [
+    [
+     0.5,
+     2.638,
+     "Okay *WAIT.* My best friend"
+    ],
+    [
+     2.638,
+     3.955,
+     "brought *my* *ex* to *my*"
+    ],
+    [
+     3.955,
+     5.758,
+     "wedding. _As_ _her_ _date._"
+    ],
+    [
+     5.758,
+     5.828,
+     "*GIRL!*"
+    ]
+   ],
+   "text": "Okay WAIT. My best friend brought my ex to my wedding. As her date. GIRL!",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "setup",
+   "start": 5.858,
+   "dur": 5.668,
+   "chunks": [
+    [
+     5.858,
+     6.88,
+     "So I'm getting married."
+    ],
+    [
+     6.88,
+     9.147,
+     "_Dream_ _venue,_ _fairy_ _lights_ everywhere,"
+    ],
+    [
+     9.147,
+     10.155,
+     "and a *three-tier* *cake* I'd"
+    ],
+    [
+     10.155,
+     11.046,
+     "been planning for a whole"
+    ],
+    [
+     11.046,
+     11.526,
+     "year."
+    ]
+   ],
+   "text": "So I'm getting married. Dream venue, fairy lights everywhere, and a three-tier cake I'd been planning for a whole year.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "jade",
+   "start": 11.556,
+   "dur": 2.979,
+   "chunks": [
+    [
+     11.556,
+     12.754,
+     "My maid of honour is"
+    ],
+    [
+     12.754,
+     13.591,
+     "my _best_ _friend_ since we"
+    ],
+    [
+     13.591,
+     14.535,
+     "were six. *Jade.*"
+    ]
+   ],
+   "text": "My maid of honour is my best friend since we were six. Jade.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "rsvp",
+   "start": 14.565,
+   "dur": 4.114,
+   "chunks": [
+    [
+     14.565,
+     15.022,
+     "The week before,"
+    ],
+    [
+     15.022,
+     16.028,
+     "she texts me: can I"
+    ],
+    [
+     16.028,
+     17.246,
+     "bring a *plus* *one?*"
+    ],
+    [
+     17.246,
+     17.989,
+     "And I'm like,"
+    ],
+    [
+     17.989,
+     18.679,
+     "_of_ _course_ _babe!_"
+    ]
+   ],
+   "text": "The week before, she texts me: can I bring a plus one? And I'm like, of course babe!",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "aisle",
+   "start": 18.71,
+   "dur": 3.419,
+   "chunks": [
+    [
+     18.71,
+     19.802,
+     "Wedding day. I'm _walking_ _down_"
+    ],
+    [
+     19.802,
+     21.564,
+     "_the_ _aisle,_ everyone's crying,"
+    ],
+    [
+     21.564,
+     22.129,
+     "*it's* *perfect.*"
+    ]
+   ],
+   "text": "Wedding day. I'm walking down the aisle, everyone's crying, it's perfect.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "row",
+   "start": 22.268,
+   "dur": 2.102,
+   "chunks": [
+    [
+     22.268,
+     23.488,
+     "And then I look at"
+    ],
+    [
+     23.488,
+     24.37,
+     "*row* *three.* *Bestie.*"
+    ]
+   ],
+   "text": "And then I look at row three. Bestie.",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "ex",
+   "start": 24.4,
+   "dur": 4.678,
+   "chunks": [
+    [
+     24.4,
+     26.281,
+     "Sitting next to Jade,"
+    ],
+    [
+     26.281,
+     27.004,
+     "in a _matching_ _outfit,_"
+    ],
+    [
+     27.004,
+     28.084,
+     "is *my* *ex.*"
+    ],
+    [
+     28.084,
+     29.078,
+     "*Ryan.* *Like,* *what?*"
+    ]
+   ],
+   "text": "Sitting next to Jade, in a matching outfit, is my ex. Ryan. Like, what?",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "groom",
+   "start": 29.109,
+   "dur": 2.542,
+   "chunks": [
+    [
+     29.109,
+     30.328,
+     "My fiance sees him."
+    ],
+    [
+     30.328,
+     31.651,
+     "His *face* *just* *drops.*"
+    ]
+   ],
+   "text": "My fianc\u00e9 sees him. His face just drops.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "vows",
+   "start": 31.68,
+   "dur": 3.247,
+   "chunks": [
+    [
+     31.68,
+     32.936,
+     "I get through the vows"
+    ],
+    [
+     32.936,
+     33.821,
+     "somehow. I'm _shaking._"
+    ],
+    [
+     33.821,
+     34.927,
+     "Everyone's *whispering.*"
+    ]
+   ],
+   "text": "I get through the vows somehow. I'm shaking. Everyone's whispering.",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "speech",
+   "start": 35.067,
+   "dur": 3.63,
+   "chunks": [
+    [
+     35.067,
+     36.04,
+     "Then at the reception,"
+    ],
+    [
+     36.04,
+     37.15,
+     "Jade stands up for *her*"
+    ],
+    [
+     37.15,
+     38.697,
+     "*speech,* holding _Ryan's_ _hand._"
+    ]
+   ],
+   "text": "Then at the reception, Jade stands up for her speech, holding Ryan's hand.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "thanks",
+   "start": 38.727,
+   "dur": 6.25,
+   "chunks": [
+    [
+     38.727,
+     39.989,
+     "And she says: *I* want"
+    ],
+    [
+     39.989,
+     40.783,
+     "to _thank_ _the_ _bride,_"
+    ],
+    [
+     40.783,
+     42.315,
+     "because if she hadn't dumped"
+    ],
+    [
+     42.315,
+     43.727,
+     "Ryan, I'd never have found"
+    ],
+    [
+     43.727,
+     44.896,
+     "*my* *soulmate.* *Bitch,*"
+    ],
+    [
+     44.896,
+     44.977,
+     "*I* *can't.*"
+    ]
+   ],
+   "text": "And she says: I want to thank the bride, because if she hadn't dumped Ryan, I'd never have found my soulmate. Bitch, I can't.",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "cake",
+   "start": 45.008,
+   "dur": 4.434,
+   "chunks": [
+    [
+     45.008,
+     46.16,
+     "Ryan *goes* to hug her,"
+    ],
+    [
+     46.16,
+     47.548,
+     "*trips* over the _cake_ _table,_"
+    ],
+    [
+     47.548,
+     48.64,
+     "and my three-tier _cake_ *goes*"
+    ],
+    [
+     48.64,
+     49.442,
+     "*everywhere.*"
+    ]
+   ],
+   "text": "Ryan goes to hug her, trips over the cake table, and my three-tier cake goes everywhere.",
+   "voice": "narr"
+  },
+  {
+   "i": 12,
+   "scene": "chaos",
+   "start": 49.472,
+   "dur": 4.027,
+   "chunks": [
+    [
+     49.472,
+     50.547,
+     "*Cake* *on* *the* *floor!*"
+    ],
+    [
+     50.547,
+     51.745,
+     "*Cake* *on* *my* *nan!*"
+    ],
+    [
+     51.745,
+     52.799,
+     "The DJ just turns *the*"
+    ],
+    [
+     52.799,
+     53.499,
+     "_music_ _up!_"
+    ]
+   ],
+   "text": "Cake on the floor! Cake on my nan! The DJ just turns the music up!",
+   "voice": "narr"
+  },
+  {
+   "i": 13,
+   "scene": "twist",
+   "start": 53.639,
+   "dur": 5.133,
+   "chunks": [
+    [
+     53.639,
+     54.866,
+     "But here's *the* *twist.*"
+    ],
+    [
+     54.866,
+     56.509,
+     "While everyone's scraping _frosting_ off"
+    ],
+    [
+     56.509,
+     57.798,
+     "*the* walls, my new husband"
+    ],
+    [
+     57.798,
+     58.772,
+     "*pulls* *me* *aside.*"
+    ]
+   ],
+   "text": "But here's the twist. While everyone's scraping frosting off the walls, my new husband pulls me aside.",
+   "voice": "narr"
+  },
+  {
+   "i": 14,
+   "scene": "reveal",
+   "start": 58.802,
+   "dur": 4.059,
+   "chunks": [
+    [
+     58.802,
+     60.01,
+     "And he goes: babe,"
+    ],
+    [
+     60.01,
+     60.667,
+     "I need to _tell_ _you_"
+    ],
+    [
+     60.667,
+     61.593,
+     "_something_ *about* *Jade.*"
+    ],
+    [
+     61.593,
+     62.861,
+     "*Part* *two* *tomorrow!*"
+    ]
+   ],
+   "text": "And he goes: babe, I need to tell you something about Jade. Part two tomorrow!",
+   "voice": "narr"
+  },
+  {
+   "i": 15,
+   "scene": "end",
+   "start": 63.001,
+   "dur": 3.127,
+   "chunks": [
+    [
+     63.001,
+     63.976,
+     "Would you *still* *be* *friends*"
+    ],
+    [
+     63.976,
+     65.064,
+     "with her? _Be_ _honest._"
+    ],
+    [
+     65.064,
+     66.128,
+     "Tell me in the _comments!_"
+    ]
+   ],
+   "text": "Would you still be friends with her? Be honest. Tell me in the comments!",
+   "voice": "narr"
+  }
+ ],
+ "duration": 70.13
+}
