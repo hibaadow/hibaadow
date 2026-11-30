@@ -1,0 +1,460 @@
+{
+ "lines": [
+  {
+   "i": 0,
+   "scene": "hook",
+   "start": 0.5,
+   "dur": 6.066,
+   "chunks": [
+    [
+     0.5,
+     2.515,
+     "Okay *WAIT.* Imagine paying thousands"
+    ],
+    [
+     2.515,
+     3.918,
+     "of dollars for a _luxury_"
+    ],
+    [
+     3.918,
+     5.567,
+     "_festival,_ and getting a *cheese*"
+    ],
+    [
+     5.567,
+     6.566,
+     "*sandwich.* *GIRL!*"
+    ]
+   ],
+   "text": "Okay WAIT. Imagine paying thousands of dollars for a luxury festival, and getting a cheese sandwich. GIRL!",
+   "voice": "narr"
+  },
+  {
+   "i": 1,
+   "scene": "promo",
+   "start": 6.596,
+   "dur": 8.573,
+   "chunks": [
+    [
+     6.596,
+     8.852,
+     "2017. A guy called Billy"
+    ],
+    [
+     8.852,
+     10.463,
+     "McFarland launches *Fyre* *Festival.*"
+    ],
+    [
+     10.463,
+     12.07,
+     "Private island in the _Bahamas._"
+    ],
+    [
+     12.07,
+     13.449,
+     "*Supermodels* *on* *yachts.*"
+    ],
+    [
+     13.449,
+     14.968,
+     "The most famous promo video"
+    ],
+    [
+     14.968,
+     15.169,
+     "ever."
+    ]
+   ],
+   "text": "2017. A guy called Billy McFarland launches Fire Festival. Private island in the Bahamas. Supermodels on yachts. The most famous promo video ever.",
+   "voice": "narr"
+  },
+  {
+   "i": 2,
+   "scene": "tickets",
+   "start": 15.198,
+   "dur": 5.774,
+   "chunks": [
+    [
+     15.198,
+     16.385,
+     "Tickets cost from hundreds to"
+    ],
+    [
+     16.385,
+     17.366,
+     "*thousands* *of* *dollars.*"
+    ],
+    [
+     17.366,
+     19.175,
+     "_Luxury_ _villas!_ Gourmet food!"
+    ],
+    [
+     19.175,
+     20.972,
+     "Huge headliners! *People* *went* *crazy.*"
+    ]
+   ],
+   "text": "Tickets cost from hundreds to thousands of dollars. Luxury villas! Gourmet food! Huge headliners! People went crazy.",
+   "voice": "narr"
+  },
+  {
+   "i": 3,
+   "scene": "problem",
+   "start": 21.112,
+   "dur": 3.438,
+   "chunks": [
+    [
+     21.112,
+     22.048,
+     "But _behind_ _the_ _scenes?_"
+    ],
+    [
+     22.048,
+     23.654,
+     "*Bestie.* There was *no* *plan.*"
+    ],
+    [
+     23.654,
+     24.55,
+     "Like, at all."
+    ]
+   ],
+   "text": "But behind the scenes? Bestie. There was no plan. Like, at all.",
+   "voice": "narr"
+  },
+  {
+   "i": 4,
+   "scene": "arrive",
+   "start": 24.58,
+   "dur": 4.183,
+   "chunks": [
+    [
+     24.58,
+     25.461,
+     "So the guests _land,_"
+    ],
+    [
+     25.461,
+     26.485,
+     "they get off the plane,"
+    ],
+    [
+     26.485,
+     27.613,
+     "and the luxury villas are"
+    ],
+    [
+     27.613,
+     28.763,
+     "*disaster* *relief* *tents.*"
+    ]
+   ],
+   "text": "So the guests land, they get off the plane, and the luxury villas are disaster relief tents.",
+   "voice": "narr"
+  },
+  {
+   "i": 5,
+   "scene": "tents",
+   "start": 28.794,
+   "dur": 2.29,
+   "chunks": [
+    [
+     28.794,
+     30.303,
+     "*Tents!* _Wet_ _mattresses!_"
+    ],
+    [
+     30.303,
+     31.084,
+     "*In* *the* *rain!*"
+    ]
+   ],
+   "text": "Tents! Wet mattresses! In the rain!",
+   "voice": "narr"
+  },
+  {
+   "i": 6,
+   "scene": "sandwich",
+   "start": 31.114,
+   "dur": 5.602,
+   "chunks": [
+    [
+     31.114,
+     31.935,
+     "And the _gourmet_ _food?_"
+    ],
+    [
+     31.935,
+     33.053,
+     "Two slices *of* bread,"
+    ],
+    [
+     33.053,
+     33.975,
+     "a *slice* *of* *cheese,*"
+    ],
+    [
+     33.975,
+     35.08,
+     "and a sad little salad"
+    ],
+    [
+     35.08,
+     35.675,
+     "in a _foam_ _box._"
+    ],
+    [
+     35.675,
+     36.716,
+     "*Bitch,* *I* *can't.*"
+    ]
+   ],
+   "text": "And the gourmet food? Two slices of bread, a slice of cheese, and a sad little salad in a foam box. Bitch, I can't.",
+   "voice": "narr"
+  },
+  {
+   "i": 7,
+   "scene": "luggage",
+   "start": 36.746,
+   "dur": 5.489,
+   "chunks": [
+    [
+     36.746,
+     37.699,
+     "The luggage gets dumped out"
+    ],
+    [
+     37.699,
+     39.282,
+     "of a *shipping* *container* _in_"
+    ],
+    [
+     39.282,
+     39.688,
+     "_the_ _dark._ People are running"
+    ],
+    [
+     39.688,
+     41.499,
+     "around with *flashlights* trying to"
+    ],
+    [
+     41.499,
+     42.235,
+     "find their bags."
+    ]
+   ],
+   "text": "The luggage gets dumped out of a shipping container in the dark. People are running around with flashlights trying to find their bags.",
+   "voice": "narr"
+  },
+  {
+   "i": 8,
+   "scene": "music",
+   "start": 42.265,
+   "dur": 3.398,
+   "chunks": [
+    [
+     42.265,
+     42.848,
+     "And the music?"
+    ],
+    [
+     42.848,
+     44.116,
+     "The headline band had *already*"
+    ],
+    [
+     44.116,
+     45.663,
+     "*pulled* *out.* There's *no* *festival.*"
+    ]
+   ],
+   "text": "And the music? The headline band had already pulled out. There's no festival.",
+   "voice": "narr"
+  },
+  {
+   "i": 9,
+   "scene": "cancel",
+   "start": 45.694,
+   "dur": 2.186,
+   "chunks": [
+    [
+     45.694,
+     46.849,
+     "The festival gets *cancelled.*"
+    ],
+    [
+     46.849,
+     47.88,
+     "On the _first_ _day._"
+    ]
+   ],
+   "text": "The festival gets cancelled. On the first day.",
+   "voice": "narr"
+  },
+  {
+   "i": 10,
+   "scene": "stranded",
+   "start": 47.909,
+   "dur": 4.416,
+   "chunks": [
+    [
+     47.909,
+     49.087,
+     "Now everyone's trying to _get_"
+    ],
+    [
+     49.087,
+     49.691,
+     "_off_ *the* _island,_"
+    ],
+    [
+     49.691,
+     50.843,
+     "and they're *stuck* *at* *the*"
+    ],
+    [
+     50.843,
+     51.437,
+     "*airport* for hours."
+    ],
+    [
+     51.437,
+     52.325,
+     "*Like,* *what?*"
+    ]
+   ],
+   "text": "Now everyone's trying to get off the island, and they're stuck at the airport for hours. Like, what?",
+   "voice": "narr"
+  },
+  {
+   "i": 11,
+   "scene": "guilty",
+   "start": 52.465,
+   "dur": 4.205,
+   "chunks": [
+    [
+     52.465,
+     53.917,
+     "And Billy? In 2018 he"
+    ],
+    [
+     53.917,
+     55.358,
+     "*pleaded* *guilty* to _wire_ _fraud,_"
+    ],
+    [
+     55.358,
+     56.354,
+     "and got *six* *years* in"
+    ],
+    [
+     56.354,
+     56.67,
+     "prison."
+    ]
+   ],
+   "text": "And Billy? In twenty eighteen he pleaded guilty to wire fraud, and got six years in prison.",
+   "voice": "narr"
+  },
+  {
+   "i": 12,
+   "scene": "again",
+   "start": 56.7,
+   "dur": 5.129,
+   "chunks": [
+    [
+     56.7,
+     57.748,
+     "He _got_ _out_ _early_ in"
+    ],
+    [
+     57.748,
+     59.212,
+     "2022. And then,"
+    ],
+    [
+     59.212,
+     60.629,
+     "*girl,* he tried to *do*"
+    ],
+    [
+     60.629,
+     61.829,
+     "*it* *again.* Fyre Festival two."
+    ]
+   ],
+   "text": "He got out early in 2022. And then, girl, he tried to do it again. Fire Festival two.",
+   "voice": "narr"
+  },
+  {
+   "i": 13,
+   "scene": "ebay",
+   "start": 61.859,
+   "dur": 4.685,
+   "chunks": [
+    [
+     61.859,
+     62.547,
+     "It _didn't_ _happen._"
+    ],
+    [
+     62.547,
+     64.068,
+     "So in 2025,"
+    ],
+    [
+     64.068,
+     65.195,
+     "he put the whole Fyre"
+    ],
+    [
+     65.195,
+     65.702,
+     "brand *up* *for* *sale.*"
+    ],
+    [
+     65.702,
+     66.544,
+     "*On* *eBay.*"
+    ]
+   ],
+   "text": "It didn't happen. So in 2025, he put the whole Fire brand up for sale. On eBay.",
+   "voice": "narr"
+  },
+  {
+   "i": 14,
+   "scene": "end",
+   "start": 66.683,
+   "dur": 3.978,
+   "chunks": [
+    [
+     66.683,
+     67.653,
+     "Would you have *bought* *a*"
+    ],
+    [
+     67.653,
+     68.404,
+     "*ticket?* _Be_ _honest._"
+    ],
+    [
+     68.404,
+     69.345,
+     "Tell me in the comments,"
+    ],
+    [
+     69.345,
+     70.661,
+     "and follow for *more* *chaos.*"
+    ]
+   ],
+   "text": "Would you have bought a ticket? Be honest. Tell me in the comments, and follow for more chaos.",
+   "voice": "narr"
+  }
+ ],
+ "duration": 74.66
+}
