@@ -104,7 +104,7 @@ class FaceRig:
         out = cv2.remap(img, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         # mouth interior for wide openings (dark, with a hint of teeth), drawn inside the moved inner lips
         o = c.get("open", 0)
-        if o > 0.25:
+        if o > 0.25 and not c.get("drive_noint", False):
             inner = (self.pose(c)[LIPS_IN] - [x0, y0]).astype(np.int32)
             m = np.zeros(self.shape, np.float32); cv2.fillPoly(m, [inner], 1.0)
             m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None] * min(1, (o - 0.25) * 1.6) * 0.7
