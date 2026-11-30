@@ -1,0 +1,46 @@
+{
+  "_help": "Local open-source engines. Set repo_dir to where you cloned each repo (or set the env var named in repo_env). Placeholders: {python} {image} {audio} {driving} {prompt} {out} {out_dir} {seconds}. Nothing here calls a paid API.",
+  "liveportrait": {
+    "label": "LivePortrait - copies your webcam performance onto the artwork",
+    "repo_env": "LIVEPORTRAIT_DIR",
+    "repo_dir": "../engines/LivePortrait",
+    "python": "python",
+    "needs": ["image", "driving"],
+    "command": ["{python}", "inference.py", "-s", "{image}", "-d", "{driving}", "-o", "{out_dir}"],
+    "animals_command": ["{python}", "inference_animals.py", "-s", "{image}", "-d", "{driving}", "-o", "{out_dir}"],
+    "output": "newest:{out_dir}",
+    "exclude_suffix": "_concat.mp4"
+  },
+  "sadtalker": {
+    "label": "SadTalker - talking head straight from the voice audio",
+    "repo_env": "SADTALKER_DIR",
+    "repo_dir": "../engines/SadTalker",
+    "python": "python",
+    "needs": ["image", "audio"],
+    "command": ["{python}", "inference.py", "--driven_audio", "{audio}", "--source_image", "{image}",
+                "--result_dir", "{out_dir}", "--still", "--preprocess", "full"],
+    "output": "newest:{out_dir}"
+  },
+  "wan_i2v": {
+    "label": "Wan 2.2 TI2V-5B - prompt-driven motion (24 GB GPU, or Kaggle)",
+    "repo_env": "WAN_DIR",
+    "repo_dir": "../engines/Wan2.2",
+    "python": "python",
+    "needs": ["image", "prompt"],
+    "command": ["{python}", "generate.py", "--task", "ti2v-5B", "--size", "1280*704",
+                "--ckpt_dir", "./Wan2.2-TI2V-5B", "--offload_model", "True", "--convert_model_dtype",
+                "--t5_cpu", "--image", "{image}", "--prompt", "{prompt}", "--save_file", "{out}"],
+    "output": "{out}"
+  },
+  "wan_s2v": {
+    "label": "Wan 2.2 S2V-14B - full-body speech-to-video (very large GPU / slow offload)",
+    "repo_env": "WAN_DIR",
+    "repo_dir": "../engines/Wan2.2",
+    "python": "python",
+    "needs": ["image", "audio", "prompt"],
+    "command": ["{python}", "generate.py", "--task", "s2v-14B", "--size", "1024*704",
+                "--ckpt_dir", "./Wan2.2-S2V-14B/", "--offload_model", "True", "--convert_model_dtype",
+                "--image", "{image}", "--audio", "{audio}", "--prompt", "{prompt}", "--save_file", "{out}"],
+    "output": "{out}"
+  }
+}

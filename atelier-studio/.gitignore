@@ -1,0 +1,6 @@
+projects/*
+!projects/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+engines/

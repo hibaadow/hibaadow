@@ -1,0 +1,9 @@
+# Core (CPU, any computer)
+numpy>=1.26
+scipy>=1.11
+opencv-python-headless>=4.9
+pillow>=10.0
+soundfile>=0.12
+gradio>=5.0
+# Natural voices - Apache-2.0, runs on CPU (pulls in PyTorch, ~1-2 GB)
+kokoro>=0.9.4
