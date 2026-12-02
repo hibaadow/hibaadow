@@ -57,3 +57,17 @@ One line per message sent. Follow up once after 5 working days if no reply (`14_
   scaffolding industry has something similar. **Decision:** stop adding new scaffolding firms; target trades and
   smaller firms with no office admin and no app (drylining, groundworks, electrical, fire-stopping, formwork,
   glazing, roofing, M&E). Opening line for them: "No app to learn: we do the admin for you."
+| 02 Dec 2026 22:34 | Maor Scaffolding | info@maorscaffolding.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Summit Scaffolding | info@summitscaffolding.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | KN Electrical Services | info@knes.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Delta Scaffolding | info@deltascaffolding.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Expert Scaffolding Dublin | expertscaffolding@live.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Baltic Drylining | info@balticdrylining.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Commercial Ceilings & Partitions | info@commercialceilings.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Partcore | info@partcore.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | RPR Drylining & Plastering | info@rprdrylining.com | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | CW Electrical | info@cwelectrical.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Clarcon Construction | info@clarcon.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | GS Earthworks | info@gsearthworks.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Dublin Ground Works | info@dublingroundworks.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
+| 02 Dec 2026 22:34 | Rossmore Civils | info@rehl.ie | Email from hello@cleartowork.ie (Resend) | Follow-up (one only) | Follow-up sent (id 01a238e5) | none: stop if no reply |
