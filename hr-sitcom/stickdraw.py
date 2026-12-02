@@ -5,16 +5,18 @@ import math
 import cairo
 
 INK = (0.09, 0.09, 0.11); LIDC = (0.71, 0.74, 0.8)
-TOP = {"E": (0.62, 0.18, 0.24), "T": (0.55, 0.75, 0.95), "J": (0.6, 0.27, 0.6), "K": (0.47, 0.72, 0.36), "D": (0.2, 0.32, 0.55), "M": (0.22, 0.23, 0.27), "S": (0.93, 0.5, 0.66),
+TOP = {"A": (0.5, 0.53, 0.58), "CH": (0.12, 0.12, 0.14), "R": (0.18, 0.24, 0.42), "G": (0.86, 0.88, 0.92), "RN": (0.95, 0.55, 0.2),
+       "E": (0.62, 0.18, 0.24), "T": (0.55, 0.75, 0.95), "J": (0.6, 0.27, 0.6), "K": (0.47, 0.72, 0.36), "D": (0.2, 0.32, 0.55), "M": (0.22, 0.23, 0.27), "S": (0.93, 0.5, 0.66),
        "C1": (0.25, 0.62, 0.62), "C2": (0.93, 0.6, 0.3)}
-HAIR = {"E": "auburn", "T": "spiky", "J": "bun", "D": "curly", "M": "slick", "S": "long", "C1": "pony", "C2": "bob"}
-LASHES = {"J", "S", "C1", "C2", "E"}
+HAIR = {"A": "buzz", "CH": "pony", "R": "slick", "RN": "buzz", "E": "auburn", "T": "spiky", "J": "bun", "D": "curly", "M": "slick", "S": "long", "C1": "pony", "C2": "bob"}
+LASHES = {"J", "S", "C1", "C2", "E", "CH"}
+HAIRCOL = {"CH": (0.95, 0.8, 0.42), "R": (0.12, 0.1, 0.1), "RN": (0.5, 0.3, 0.15)}
 LONG = ("long", "auburn")
-HAIRC = {"auburn": (0.58, 0.27, 0.16), "spiky": (0.95, 0.83, 0.5), "bun": (0.12, 0.09, 0.09), "curly": (0.14, 0.1, 0.08), "slick": (0.32, 0.27, 0.24), "long": (0.96, 0.82, 0.45),
+HAIRC = {"buzz": (0.25, 0.18, 0.12), "auburn": (0.58, 0.27, 0.16), "spiky": (0.95, 0.83, 0.5), "bun": (0.12, 0.09, 0.09), "curly": (0.14, 0.1, 0.08), "slick": (0.32, 0.27, 0.24), "long": (0.96, 0.82, 0.45),
          "pony": (0.42, 0.24, 0.14), "bob": (0.1, 0.08, 0.08)}
 
-def hair_back(c, style, r, fx):
-    col = HAIRC.get(style)
+def hair_back(c, style, r, fx, col=None):
+    col = col or HAIRC.get(style)
     if style == "bun":
         c.arc(-0.05 * r + 0.3 * fx, -1.05 * r, 0.38 * r, 0, 2 * math.pi)
     elif style in LONG:
@@ -27,8 +29,12 @@ def hair_back(c, style, r, fx):
     else: return
     c.set_source_rgb(*col); c.fill_preserve(); ink(c, 4.5)
 
-def hair_front(c, style, r, fx):
-    col = HAIRC.get(style)
+def hair_front(c, style, r, fx, col=None):
+    col = col or HAIRC.get(style)
+    if style == "buzz":                                                        # short cropped hair
+        a0 = math.radians(202)
+        c.arc(0, 0, r + 1, a0, math.radians(338)); c.curve_to(0.55 * r, -0.66 * r, -0.55 * r, -0.66 * r, r * math.cos(a0), r * math.sin(a0)); c.close_path()
+        c.set_source_rgb(*col); c.fill_preserve(); ink(c, 4); return
     if style in ("bun", "pony", "bob"):
         a0, a1 = math.radians(205), math.radians(335)
         c.arc(0, 0, r, a0, a1); c.curve_to(0.5 * r, -0.6 * r, -0.4 * r, -0.62 * r, r * math.cos(a0), r * math.sin(a0)); c.close_path()
@@ -81,7 +87,7 @@ def mug(c, x, y, s=1.0):
 
 def head(c, who, f):
     r = 100; fx = f.get("face", 0) * 0.3 * r
-    if HAIR.get(who) not in LONG: hair_back(c, HAIR.get(who), r, fx)
+    if HAIR.get(who) not in LONG: hair_back(c, HAIR.get(who), r, fx, HAIRCOL.get(who))
     g = cairo.RadialGradient(-0.25 * r, -0.3 * r, 0.2 * r, 0.1 * r, 0.1 * r, 1.1 * r)
     g.add_color_stop_rgb(0, 0.92, 0.93, 0.96); g.add_color_stop_rgb(0.75, 0.86, 0.88, 0.92); g.add_color_stop_rgb(1, 0.76, 0.79, 0.85)
     c.arc(0, 0, r, 0, 2 * math.pi); c.set_source(g); c.fill_preserve()
@@ -91,7 +97,10 @@ def head(c, who, f):
         g2.add_color_stop_rgba(0, 0.93, 0.35, 0.33, 0.55 * fl); g2.add_color_stop_rgba(1, 0.85, 0.3, 0.3, 0.25 * fl)
         c.set_source(g2); c.fill_preserve()
     ink(c, 5)
-    hair_front(c, HAIR.get(who), r, fx)
+    hair_front(c, HAIR.get(who), r, fx, HAIRCOL.get(who))
+    if who == "A":                                                             # red sweatband
+        c.save(); c.arc(0, 0, r - 2, 0, 2 * math.pi); c.clip(); c.rectangle(-r, -0.6 * r, 2 * r, 0.17 * r); c.set_source_rgb(0.85, 0.2, 0.2); c.fill()
+        c.move_to(-r, -0.6 * r); c.line_to(r, -0.6 * r); ink(c, 3); c.move_to(-r, -0.43 * r); c.line_to(r, -0.43 * r); ink(c, 3); c.restore()
     look = f.get("look", (0, 0)); lid = min(1.0, max(f.get("lid", 0), f.get("blink", 0))); low = f.get("squint", 0)
     rx, ry = 0.3 * r, 0.39 * r; ey = -0.1 * r
     for i in (-1, 1):
@@ -167,7 +176,7 @@ def figure(c, who, f, tilt, arms, legs=None, front=()):
             c.move_to(*hip); c.line_to(*foot); ink(c, 6)
             c.move_to(foot[0] - (4 if i > 0 else 30), foot[1]); c.line_to(foot[0] + (30 if i > 0 else 4), foot[1]); ink(c, 6)
     if HAIR.get(who) in LONG:                                                  # long hair falls behind the body
-        c.save(); c.rotate(math.radians(tilt)); hair_back(c, HAIR[who], r, 0); c.restore()
+        c.save(); c.rotate(math.radians(tilt)); hair_back(c, HAIR[who], r, 0, HAIRCOL.get(who)); c.restore()
     c.move_to(-tw / 2, y0 + 0.2 * r); c.curve_to(-tw / 2, y0 - 0.02 * r, tw / 2, y0 - 0.02 * r, tw / 2, y0 + 0.2 * r)
     c.curve_to(tw * 0.52, y0 + th * 0.55, tw * 0.46, bot - 0.1 * r, tw * 0.44, bot); c.line_to(-tw * 0.44, bot)
     c.curve_to(-tw * 0.46, bot - 0.1 * r, -tw * 0.52, y0 + th * 0.55, -tw / 2, y0 + 0.2 * r); c.close_path()
@@ -176,6 +185,12 @@ def figure(c, who, f, tilt, arms, legs=None, front=()):
         c.move_to(-0.2 * r, y0 + 0.05 * r); c.line_to(0.2 * r, y0 + 0.05 * r); c.line_to(0, y0 + 0.9 * r); c.close_path(); c.set_source_rgb(0.96, 0.96, 0.97); c.fill_preserve(); ink(c, 3.5)
         c.move_to(-0.06 * r, y0 + 0.1 * r); c.line_to(0.06 * r, y0 + 0.1 * r); c.line_to(0.08 * r, y0 + 0.75 * r); c.line_to(0, y0 + 0.88 * r); c.line_to(-0.08 * r, y0 + 0.75 * r); c.close_path()
         c.set_source_rgb(0.42, 0.2, 0.55); c.fill_preserve(); ink(c, 3)
+    if who == "R":                                                             # manager badge
+        c.rectangle(-0.38 * r, y0 + 0.45 * r, 0.26 * r, 0.14 * r); c.set_source_rgb(1, 1, 1); c.fill_preserve(); ink(c, 2.5)
+    if who == "CH":                                                            # staff polo collar
+        c.move_to(-0.16 * r, y0 + 0.04 * r); c.line_to(0, y0 + 0.3 * r); c.line_to(0.16 * r, y0 + 0.04 * r); ink(c, 3.5)
+    if who == "G":                                                             # towel round the waist
+        c.rectangle(-0.5 * r, bot - 0.45 * r, r, 0.55 * r); c.set_source_rgb(0.98, 0.98, 0.98); c.fill_preserve(); ink(c, 4)
     if who == "S":                                                             # blazer over white top
         c.move_to(-0.17 * r, y0 + 0.05 * r); c.line_to(0.17 * r, y0 + 0.05 * r); c.line_to(0, y0 + 0.7 * r); c.close_path(); c.set_source_rgb(0.98, 0.97, 0.96); c.fill_preserve(); ink(c, 3.5)
     if who == "K":
@@ -189,8 +204,10 @@ def figure(c, who, f, tilt, arms, legs=None, front=()):
     def arm(sh, e, h, kind, i):
         c.move_to(*sh); c.curve_to(e[0], e[1], e[0], e[1], h[0], h[1]); ink(c, 5.5)
         if kind == "mug": mug(c, h[0] - i * 4, h[1] - 6, 1.05)
+        if kind == "bottle":
+            c.new_sub_path(); c.rectangle(h[0] - 10, h[1] - 50, 20, 52); c.set_source_rgba(0.6, 0.85, 1.0, 0.9); c.fill_preserve(); ink(c, 3)
         if kind == "phone":
-            c.new_sub_path(); c.rectangle(h[0] - 12, h[1] - 34, 24, 46); c.set_source_rgb(0.13, 0.13, 0.15); c.fill_preserve(); ink(c, 3)
+            c.new_sub_path(); c.rectangle(h[0] - 12, h[1] - 34, 24, 46); c.set_source_rgb(0.93, 0.68, 0.64); c.fill_preserve(); ink(c, 3)
         ang = math.atan2(h[1] - e[1], h[0] - e[0])
         c.save(); c.translate(*h); c.rotate(ang)
         c.move_to(0, -9); c.curve_to(18, -14, 26, -2, 22, 6); c.curve_to(16, 14, 2, 12, 0, 9); ink(c, 4.5)
