@@ -12,7 +12,7 @@ from ep1 import track_value, draw_door, clock_hands, F_TITLE, F_SUB
 from stickdraw import ink, ellipse, mug, INK
 from layered import viseme_track, smooth
 
-VOICE = {"E": "pFZP5JQG7iQjIQuC4Bku", "M": "pNInz6obpgDQGcFmaJgB", "S": "cgSgspJ2msm6clMCkdW9", "T": "bIHbv24MWmeRgasZH58o"}   # Lily, Adam, Jessica, Will
+VOICE = {"E": "EXAVITQu4vr4xnSDxMaL", "M": "pNInz6obpgDQGcFmaJgB", "S": "cgSgspJ2msm6clMCkdW9", "T": "bIHbv24MWmeRgasZH58o"}   # Sarah, Adam, Jessica, Will
 
 LINES = [
     ("M", "Emma! Have you met your new team leader?", "[cheerfully, fake-friendly] Emma! Have you met your new team leader?", 2.4),
