@@ -79,13 +79,23 @@ def kokoro_line(kk, who, text, style):
     if style == "narr": a = a * 0.82
     return a.astype(np.float32)
 
+def thought_echo(a):
+    """inner-monologue treatment: softened, with a short echo and a small diffuse tail"""
+    ir = np.zeros(int(0.9 * SR), np.float32); ir[0] = 1.0
+    for d, g in ((0.075, 0.42), (0.15, 0.3), (0.24, 0.2), (0.36, 0.12), (0.52, 0.07)): ir[int(d * SR)] += g
+    tail = np.random.default_rng(4).standard_normal(len(ir)).astype(np.float32) * np.exp(-np.arange(len(ir)) / (0.22 * SR)) * 0.02
+    ir += tail; y = np.convolve(a, ir)[: len(a) + len(ir) // 2]
+    y = np.convolve(y, np.ones(3) / 3, "same")                                   # a touch softer
+    return (y / np.abs(y).max() * 0.75).astype(np.float32)
+
 def load_line(i, who, text, style, kk):
     f = os.path.join(HERE, "voices", "ep1", f"{i:02d}.wav")                      # drop-in recorded/ElevenLabs lines
     if os.path.exists(f):
         a, sr = sf.read(f, dtype="float32")
         if a.ndim > 1: a = a.mean(1)
         if sr != SR: a = np.interp(np.linspace(0, len(a) - 1, int(len(a) * SR / sr)), np.arange(len(a)), a).astype(np.float32)
-        return a / (np.abs(a).max() + 1e-9) * 0.85
+        a = a / (np.abs(a).max() + 1e-9) * 0.85
+        return thought_echo(a) if who == "N" else a
     return kokoro_line(kk, who, text, style)
 
 def build():
@@ -135,7 +145,6 @@ def sfx(segs, dur):
     def sip(at):
         m = int(0.5 * SR); x = noise(m); x = lp(x, 3) - lp(x, 12); tt = np.arange(m) / SR
         put(at, x * np.sin(np.pi * tt / 0.5) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * tt)), 0.5)
-    for k in (EV["sip1"] + 0.35, EV["sip2"] + 0.4, EV["sip3"] + 0.9): sip(k)
     clink = (np.sin(2 * np.pi * 2300 * np.arange(3600) / SR) + 0.6 * np.sin(2 * np.pi * 3170 * np.arange(3600) / SR)).astype(np.float32) * env_exp(3600, 0.03)
     put(EV["clink"], clink * 0.12 + thump(140, 3600, 0.03) * 0.3)
     # footsteps approaching, door bang open, steps inside
@@ -419,6 +428,10 @@ class Ep:
         m, s = dialog_face(self.segs, who, t); f.update(m)
         if st["gape"] > 0.02 and not s: f["open"] = st["gape"]; f["round"] = 0.6
         acc = impulse(t, self.acc[who]) if s else 0.0
+        if who == "K" and st["gape"] < 0.02:
+            f["anger"] = max(f["anger"], 0.9); f["sad"] = min(f["sad"], 0.15); f["smile"] = -0.8; f["brow"] = min(f["brow"], 0.2)
+            f["lid"] = max(f["lid"], 0.24); f["rage"] = 1.0; f["flush"] = 0.75 if s else 0.35
+            acc *= 1.7
         tilt = st["tilt"] + 2.6 * acc * (1 if int(t * 1.5) % 2 else -1) + 0.7 * math.sin(t * 0.8 + (0 if who == "J" else 2))
         return st, f, tilt, 5 * acc
 

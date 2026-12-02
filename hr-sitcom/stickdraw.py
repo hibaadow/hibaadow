@@ -32,7 +32,13 @@ def head(c, who, f):
         c.arc(-0.05 * r + 0.3 * fx, -1.05 * r, 0.38 * r, 0, 2 * math.pi); c.set_source_rgb(0.12, 0.09, 0.09); c.fill_preserve(); ink(c, 4.5)
     g = cairo.RadialGradient(-0.25 * r, -0.3 * r, 0.2 * r, 0.1 * r, 0.1 * r, 1.1 * r)
     g.add_color_stop_rgb(0, 0.92, 0.93, 0.96); g.add_color_stop_rgb(0.75, 0.86, 0.88, 0.92); g.add_color_stop_rgb(1, 0.76, 0.79, 0.85)
-    c.arc(0, 0, r, 0, 2 * math.pi); c.set_source(g); c.fill_preserve(); ink(c, 5)
+    c.arc(0, 0, r, 0, 2 * math.pi); c.set_source(g); c.fill_preserve()
+    fl = f.get("flush", 0)
+    if fl > 0.01:                                                              # face going red with rage
+        g2 = cairo.RadialGradient(0, 0.25 * r, 0.1 * r, 0, 0.1 * r, 1.05 * r)
+        g2.add_color_stop_rgba(0, 0.93, 0.35, 0.33, 0.55 * fl); g2.add_color_stop_rgba(1, 0.85, 0.3, 0.3, 0.25 * fl)
+        c.set_source(g2); c.fill_preserve()
+    ink(c, 5)
     if who == "J":
         a0, a1 = math.radians(205), math.radians(335)
         c.arc(0, 0, r, a0, a1); c.curve_to(0.5 * r, -0.6 * r, -0.4 * r, -0.62 * r, r * math.cos(a0), r * math.sin(a0))
@@ -48,6 +54,12 @@ def head(c, who, f):
             y = ey - ry + 2 * ry * lid
             c.rectangle(ex - rx - 3, ey - ry - 3, 2 * rx + 6, y - ey + ry + 3); c.set_source_rgb(*LIDC); c.fill()
             c.move_to(ex - rx, y + 0.1 * ry); c.curve_to(ex - 0.4 * rx, y - 0.05 * ry, ex + 0.4 * rx, y - 0.05 * ry, ex + rx, y + 0.1 * ry); ink(c, 4)
+        ang_ = f.get("anger", 0)
+        if f.get("rage", 0) > 0.5 and ang_ > 0.5:                              # glare: lid slants down towards the nose
+            yo, yi = ey - ry * 0.72, ey - ry * 0.12
+            c.move_to(ex + i * (rx + 3), ey - ry - 3); c.line_to(ex + i * (rx + 3), yo); c.line_to(ex - i * (rx + 3), yi); c.line_to(ex - i * (rx + 3), ey - ry - 3); c.close_path()
+            c.set_source_rgb(*LIDC); c.fill()
+            c.move_to(ex + i * rx, yo); c.line_to(ex - i * rx, yi); ink(c, 4.5)
         if low > 0.01:
             y = ey + ry - 0.9 * ry * low
             c.rectangle(ex - rx - 3, y, 2 * rx + 6, ey + ry - y + 3); c.set_source_rgb(*LIDC); c.fill()
@@ -56,12 +68,26 @@ def head(c, who, f):
         if who == "J":
             ox, oy = ex + i * rx * 0.95, ey - ry * 0.25
             for k in (0, 1): c.move_to(ox, oy + k * 0.2 * ry); c.line_to(ox + i * 0.2 * rx, oy - 0.16 * ry + k * 0.2 * ry); ink(c, 3.5)
+        if f.get("rage", 0) > 0.5:                                             # furious V brows
+            c.move_to(ex - i * 0.14 * r, ey - ry + 0.02 * r); c.line_to(ex + i * 0.26 * r, ey - ry - 0.2 * r); ink(c, 8)
+            continue
         rz = f.get("brow", 0) + (f.get("browR", 0) if i == 1 else 0)
         inner = (f.get("anger", 0) - f.get("sad", 0)) * 0.1 * r; by = ey - ry - 0.13 * r - rz * 0.12 * r
         c.move_to(ex - i * 0.1 * r, by + inner); c.curve_to(ex - i * 0.02 * r, by - 0.05 * r, ex + i * 0.1 * r, by - 0.05 * r, ex + i * 0.18 * r, by + 0.02 * r - 0.4 * inner)
         ink(c, 4)
     o = f.get("open", 0); wd = f.get("wide", 0); rd = f.get("round", 0); sm = f.get("smile", 0); sk = f.get("smirk", 0)
     mx, my = fx * 1.05, 0.52 * r; w = 0.17 * r * (1 + 0.5 * wd - 0.45 * rd)
+    if f.get("rage", 0) > 0.5:
+        if o < 0.06:                                                           # clenched, downturned
+            c.move_to(mx - w, my + 0.07 * r); c.curve_to(mx - 0.4 * w, my - 0.03 * r, mx + 0.4 * w, my - 0.03 * r, mx + w, my + 0.07 * r); ink(c, 5); return
+        h = 0.1 * r + 0.34 * r * o; w2 = w * 1.55
+        def rshape():
+            c.move_to(mx - w2, my + 0.1 * r); c.curve_to(mx - 0.5 * w2, my - 0.08 * r, mx + 0.5 * w2, my - 0.08 * r, mx + w2, my + 0.1 * r)
+            c.curve_to(mx + w2 * 0.8, my + h + 0.05 * r, mx - w2 * 0.8, my + h + 0.05 * r, mx - w2, my + 0.1 * r); c.close_path()
+        rshape(); c.save(); c.clip_preserve(); c.set_source_rgb(0.2, 0.06, 0.08); c.fill()
+        c.rectangle(mx - w2, my - 0.1 * r, 2 * w2, 0.11 * r + 0.18 * h); c.set_source_rgb(1, 1, 1); c.fill()
+        c.rectangle(mx - w2, my + h - 0.02 * r, 2 * w2, 0.2 * r); c.fill()
+        c.restore(); rshape(); ink(c, 4.5); return
     if o < 0.06:
         c.move_to(mx - w, my - sm * 0.05 * r); c.curve_to(mx - 0.3 * w, my + sm * 0.08 * r, mx + 0.3 * w, my + sm * 0.08 * r, mx + w, my - sm * 0.05 * r - sk * 0.1 * r); ink(c, 4.5)
     else:
