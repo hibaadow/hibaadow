@@ -22,16 +22,22 @@ def tts(voice, text, stability=0.0):
     idx = np.where(np.abs(a) > 0.01)[0]
     return a[max(0, idx[0] - 600): idx[-1] + 2000] if len(idx) else a
 
+def tempo(a, f):
+    """speed up without changing pitch (ffmpeg atempo)"""
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={f}", "-f", "f32le", "-"],
+                       input=a.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, np.float32).copy()
+
 # the opening exchange of episode 1, each line with its own direction; (who, tagged text, gap before in seconds)
-TEST = [("K", "[bursting in, absolutely furious, shouting] I need to file a FORMAL complaint!", 0.3),
+TEST = [("K", "[bursting in, furious, talking fast] I need to file a formal complaint!", 0.3),
         ("J", "[bored, barely looking up] Good morning, Kevin.", 0.45),
-        ("K", "[angry, raising his voice] There's NOTHING good about this morning, Jade!", 0.2),
+        ("K", "[angry, fast] There's NOTHING good about this morning, Jade!", 0.2),
         ("J", "[sighs] Okay... [reluctantly] what happened?", 0.5),
         ("K", "[devastated, voice cracking] Sarah HUMILIATED me. In front of the ENTIRE department.", 0.3),
         ("J", "[flatly] What did she say?", 0.35),
-        ("K", "[seething, through gritted teeth] She asked me... why I was LATE.", 0.3),
+        ("K", "[seething, fast] She asked me why I was late.", 0.3),
         ("J", "[deadpan] Were you late?", 1.6),
-        ("K", "[angrily, speaking fast] That's completely irrelevant!", 0.15),
+        ("K", "[angrily, rapid] That's completely irrelevant!", 0.15),
         ("J", "[slowly, dripping with sarcasm] It's actually... incredibly relevant.", 0.4)]
 
 if __name__ == "__main__" and sys.argv[1] == "test":
@@ -45,34 +51,34 @@ if __name__ == "__main__" and sys.argv[1] == "test":
 
 # ---------------------------------------------------------------- the series cast (approved) and episode 1 performances
 JADE, KEVIN = "FGY2WhTYpPnrIDTdsKH5", "TX3LPaxmHKxFdv7VOQHJ"                 # Laura (Jade), Liam (Kevin)
-EP1 = ["[calm, content inner monologue] Monday. Eight oh three in the morning. [satisfied] I've been at work for three minutes... and nobody has ruined my day yet.",
-       "[flat, resigned inner thought] And there it is.",
-       "[bursting in, absolutely furious, shouting] I need to file a FORMAL complaint!",
+EP1 = ["[exhausted inner thought, tired and flat] [sighs] Monday. Eight oh three in the morning. [wearily] I've been at work for three minutes... and nobody has ruined my day yet.",
+       "[ugh, exhausted, defeated inner thought] [groans] And there it is.",
+       "[bursting in, furious, talking fast] I need to file a formal complaint!",
        "[bored, barely interested, sipping coffee] Good morning, Kevin.",
-       "[angry, raising his voice] There's NOTHING good about this morning, Jade!",
+       "[angry, fast] There's NOTHING good about this morning, Jade!",
        "[sighs] Okay... [reluctantly] what happened?",
-       "[furious, shouting] Sarah HUMILIATED me! In front of the ENTIRE department!",
+       "[furious, rapid-fire] Sarah humiliated me! In front of the entire department!",
        "[flatly] What did she say?",
-       "[seething, through gritted teeth] She asked me... why I was LATE.",
+       "[seething, fast] She asked me why I was late.",
        "[deadpan] Were you late?",
-       "[angrily, speaking fast] That's completely irrelevant!",
+       "[angrily, rapid] That's completely irrelevant!",
        "[slowly, dripping with sarcasm] It's actually... incredibly relevant.",
-       "[outraged, yelling] I was only FORTY-FIVE minutes late!",
+       "[outraged, fast] I was ONLY forty-five minutes late!",
        "[whispers to the audience] Only.",
-       "[angry, getting louder] And this isn't the FIRST time! She's been TARGETING me! For WEEKS!",
+       "[angry, rapid-fire rant] And this isn't the first time! She's been targeting me for weeks!",
        "[unimpressed] How, exactly?",
-       "[furious, as if reporting a crime] Last Thursday... she asked me to finish a SPREADSHEET!",
+       "[furious, fast] Last Thursday she asked me to finish a spreadsheet!",
        "[dry, slow] Isn't that... your job?",
-       "[shouting] It's the WAY she asked!",
+       "[shouting, quick] It's the WAY she asked!",
        "[sighs] [patiently] How did she ask?",
-       "[angrily mocking her in a whiny voice] She said, 'Kevin, could you PLEASE finish the spreadsheet?'",
+       "[angrily mocking her, fast] She said, 'Kevin, could you please finish the spreadsheet?'",
        "[fake sympathy, dripping with sarcasm] That monster.",
-       "[shouting, furious and validated] EXACTLY!",
-       "[angrily, raising his voice] I think I deserve compensation... for EMOTIONAL DISTRESS!",
+       "[shouting] EXACTLY!",
+       "[angry, fast] I think I deserve compensation for emotional distress!",
        "[calm, slow, passive-aggressive] Kevin. You were asked to arrive on time... and do your job.",
-       "[yelling, outraged] So you're taking MANAGEMENT'S side?!",
+       "[yelling, fast] So you're taking management's side?!",
        "[calmly, matter-of-fact] I'm taking the side of reality.",
-       "[angry, stabbing each word] I'd like to speak to someone ABOVE you!",
+       "[angry, quick] I'd like to speak to someone above you!",
        "[sweetly, far too polite] Of course.",
        "[casually] Try God.",
        "[exhausted sigh] [quietly, to herself] I should've become a florist."]
@@ -81,4 +87,6 @@ WHO1 = "NNKJKJKJKJKJKJKJKJKJKJKKJKJKJJJ"
 if __name__ == "__main__" and sys.argv[1] == "ep1":
     out = os.path.join(HERE, "voices", "ep1"); os.makedirs(out, exist_ok=True)
     for i, (w, text) in enumerate(zip(WHO1, EP1)):
-        a = tts(JADE if w in "JN" else KEVIN, text); sf.write(os.path.join(out, f"{i:02d}.wav"), a, SR); print(i, w, round(len(a) / SR, 2))
+        a = tts(JADE if w in "JN" else KEVIN, text)
+        if w == "K": a = tempo(a, 1.12)
+        sf.write(os.path.join(out, f"{i:02d}.wav"), a, SR); print(i, w, round(len(a) / SR, 2))

@@ -34,16 +34,16 @@ SCRIPT = [
     ("J", "It's actually incredibly relevant.", 0.45, "flat"),
     ("K", "I was only forty five minutes late!", 0.35, "whine"),
     ("J", "Only.", 1.6, "whisper"),
-    ("K", "And this isn't the first time! She's been targeting me. For weeks.", 1.1, "whine"),
+    ("K", "And this isn't the first time! She's been targeting me for weeks!", 1.1, "whine"),
     ("J", "How exactly?", 0.4, "flat"),
-    ("K", "Last Thursday... she asked me to finish a spreadsheet.", 0.35, "whine"),
+    ("K", "Last Thursday she asked me to finish a spreadsheet!", 0.35, "whine"),
     ("J", "Isn't that... your job?", 0.5, "flat"),
     ("K", "It's the way she asked!", 0.3, "whine"),
     ("J", "How did she ask?", 0.45, "flat"),
     ("K", "She said, Kevin, could you please finish the spreadsheet?", 0.35, "whine"),
     ("J", "That monster.", 2.4, "flat"),
     ("K", "Exactly!", 0.3, "yell"),
-    ("K", "I think I deserve compensation... for emotional distress.", 2.4, "whine"),
+    ("K", "I think I deserve compensation for emotional distress!", 2.4, "whine"),
     ("J", "Kevin. You were asked to arrive on time... and do your job.", 0.5, "flat"),
     ("K", "So you're taking management's side?!", 0.35, "yell"),
     ("J", "I'm taking the side of reality.", 0.45, "flat"),
@@ -86,7 +86,7 @@ def thought_echo(a):
     tail = np.random.default_rng(4).standard_normal(len(ir)).astype(np.float32) * np.exp(-np.arange(len(ir)) / (0.22 * SR)) * 0.02
     ir += tail; y = np.convolve(a, ir)[: len(a) + len(ir) // 2]
     y = np.convolve(y, np.ones(3) / 3, "same")                                   # a touch softer
-    return (y / np.abs(y).max() * 0.75).astype(np.float32)
+    return (y / np.abs(y).max() * 0.4).astype(np.float32)
 
 def load_line(i, who, text, style, kk):
     f = os.path.join(HERE, "voices", "ep1", f"{i:02d}.wav")                      # drop-in recorded/ElevenLabs lines
