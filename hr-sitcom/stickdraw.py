@@ -5,12 +5,13 @@ import math
 import cairo
 
 INK = (0.09, 0.09, 0.11); LIDC = (0.71, 0.74, 0.8)
-TOP = {"A": (0.5, 0.53, 0.58), "CH": (0.12, 0.12, 0.14), "R": (0.18, 0.24, 0.42), "G": (0.86, 0.88, 0.92), "RN": (0.95, 0.55, 0.2),
+TOP = {"B": (0.93, 0.6, 0.7), "L": (0.97, 0.93, 0.85), "A": (0.5, 0.53, 0.58), "CH": (0.12, 0.12, 0.14), "R": (0.18, 0.24, 0.42), "G": (0.86, 0.88, 0.92), "RN": (0.95, 0.55, 0.2),
        "E": (0.62, 0.18, 0.24), "T": (0.55, 0.75, 0.95), "J": (0.6, 0.27, 0.6), "K": (0.47, 0.72, 0.36), "D": (0.2, 0.32, 0.55), "M": (0.22, 0.23, 0.27), "S": (0.93, 0.5, 0.66),
        "C1": (0.25, 0.62, 0.62), "C2": (0.93, 0.6, 0.3)}
-HAIR = {"A": "buzz", "CH": "pony", "R": "slick", "RN": "buzz", "E": "auburn", "T": "spiky", "J": "bun", "D": "curly", "M": "slick", "S": "long", "C1": "pony", "C2": "bob"}
-LASHES = {"J", "S", "C1", "C2", "E", "CH"}
-HAIRCOL = {"CH": (0.95, 0.8, 0.42), "R": (0.12, 0.1, 0.1), "RN": (0.5, 0.3, 0.15)}
+HAIR = {"B": "auburn", "L": "long", "A": "buzz", "CH": "pony", "R": "slick", "RN": "buzz", "E": "auburn", "T": "spiky", "J": "bun", "D": "curly", "M": "slick", "S": "long", "C1": "pony", "C2": "bob"}
+LASHES = {"J", "S", "C1", "C2", "E", "CH", "B", "L"}
+HOOPS = {"B", "L"}
+HAIRCOL = {"B": (0.28, 0.16, 0.1), "CH": (0.95, 0.8, 0.42), "R": (0.12, 0.1, 0.1), "RN": (0.5, 0.3, 0.15)}
 LONG = ("long", "auburn")
 HAIRC = {"buzz": (0.25, 0.18, 0.12), "auburn": (0.58, 0.27, 0.16), "spiky": (0.95, 0.83, 0.5), "bun": (0.12, 0.09, 0.09), "curly": (0.14, 0.1, 0.08), "slick": (0.32, 0.27, 0.24), "long": (0.96, 0.82, 0.45),
          "pony": (0.42, 0.24, 0.14), "bob": (0.1, 0.08, 0.08)}
@@ -98,6 +99,9 @@ def head(c, who, f):
         c.set_source(g2); c.fill_preserve()
     ink(c, 5)
     hair_front(c, HAIR.get(who), r, fx, HAIRCOL.get(who))
+    if who in HOOPS:                                                           # gold hoops
+        for sx in (-1, 1):
+            c.arc(sx * 0.93 * r, 0.38 * r, 0.13 * r, 0, 2 * math.pi); c.set_source_rgb(0.88, 0.7, 0.25); c.set_line_width(6); c.stroke()
     if who == "A":                                                             # red sweatband
         c.save(); c.arc(0, 0, r - 2, 0, 2 * math.pi); c.clip(); c.rectangle(-r, -0.6 * r, 2 * r, 0.17 * r); c.set_source_rgb(0.85, 0.2, 0.2); c.fill()
         c.move_to(-r, -0.6 * r); c.line_to(r, -0.6 * r); ink(c, 3); c.move_to(-r, -0.43 * r); c.line_to(r, -0.43 * r); ink(c, 3); c.restore()
@@ -204,6 +208,15 @@ def figure(c, who, f, tilt, arms, legs=None, front=()):
     def arm(sh, e, h, kind, i):
         c.move_to(*sh); c.curve_to(e[0], e[1], e[0], e[1], h[0], h[1]); ink(c, 5.5)
         if kind == "mug": mug(c, h[0] - i * 4, h[1] - 6, 1.05)
+        if kind in ("matcha", "iced"):                                       # clear cup with a straw
+            x, y = h[0] - i * 2, h[1] - 18
+            c.move_to(x - 20, y - 34); c.line_to(x + 20, y - 34); c.line_to(x + 15, y + 30); c.line_to(x - 15, y + 30); c.close_path()
+            c.set_source_rgba(0.95, 0.97, 1.0, 0.9); c.fill_preserve(); ink(c, 3.5)
+            c.move_to(x - 17, y - 12); c.line_to(x + 17, y - 12); c.line_to(x + 14, y + 28); c.line_to(x - 14, y + 28); c.close_path()
+            c.set_source_rgb(*((0.55, 0.78, 0.35) if kind == "matcha" else (0.62, 0.42, 0.25))); c.fill()
+            if kind == "iced":
+                for dx, dy in ((-7, -6), (6, -2)): c.rectangle(x + dx - 5, y + dy - 5, 10, 10); c.set_source_rgba(1, 1, 1, 0.8); c.fill()
+            c.move_to(x + 4, y + 10); c.line_to(x + 12, y - 62); c.set_source_rgb(0.95, 0.45, 0.65); c.set_line_width(5); c.stroke()
         if kind == "bottle":
             c.new_sub_path(); c.rectangle(h[0] - 10, h[1] - 50, 20, 52); c.set_source_rgba(0.6, 0.85, 1.0, 0.9); c.fill_preserve(); ink(c, 3)
         if kind == "phone":
