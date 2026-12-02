@@ -103,7 +103,7 @@ def text(c, x, y, s, size, col=INK, bold=True):
     c.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL); c.set_font_size(size)
     e = c.text_extents(s); c.move_to(x - e.width / 2 - e.x_bearing, y - e.height / 2 - e.y_bearing); c.set_source_rgb(*col); c.show_text(s)
 
-def openplan():
+def openplan(monitor=True):
     s, c = surf(True)
     g = cairo.LinearGradient(0, 0, 0, 1240); g.add_color_stop_rgb(0, 0.9, 0.92, 0.94); g.add_color_stop_rgb(1, 0.84, 0.87, 0.9)
     c.rectangle(0, 0, W, 1240); c.set_source(g); c.fill()
@@ -132,8 +132,9 @@ def openplan():
     rect(c, 60, 980, 1020, 1010, (0.85, 0.85, 0.87), 4, 6); rect(c, 80, 1008, 1000, 1180, (0.78, 0.79, 0.82), 4, 4)
     back = arr(s)
     s, c = surf()                                                            # Daniel's desk (foreground)
-    rect(c, 360, 1150, 600, 1320, (0.17, 0.18, 0.22), 5, 10); rect(c, 465, 1315, 500, 1375, (0.2, 0.2, 0.24), 4); rect(c, 420, 1368, 550, 1384, (0.2, 0.2, 0.24), 3, 4)
-    rect(c, 170, 1370, 340, 1386, (0.15, 0.15, 0.18), 3, 4)
+    if monitor:
+        rect(c, 360, 1150, 600, 1320, (0.17, 0.18, 0.22), 5, 10); rect(c, 465, 1315, 500, 1375, (0.2, 0.2, 0.24), 4); rect(c, 420, 1368, 550, 1384, (0.2, 0.2, 0.24), 3, 4)
+        rect(c, 170, 1370, 340, 1386, (0.15, 0.15, 0.18), 3, 4)
     rect(c, -20, 1380, 660, 1430, (0.86, 0.86, 0.88), 5, 8); rect(c, 0, 1428, 640, 1900, (0.76, 0.77, 0.8), 5, 4)
     mug(c, 610, 1350, 1.0)
     fg = arr(s)

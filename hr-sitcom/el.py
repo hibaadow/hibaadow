@@ -16,7 +16,9 @@ def tts(voice, text, stability=0.0):
         body = json.dumps({"text": text, "model_id": "eleven_v3", "voice_settings": {"stability": stability}}).encode()
         req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128", data=body, method="POST",
                                      headers={"xi-api-key": "proxy-injected", "Content-Type": "application/json", "User-Agent": "hr-sitcom/1"})
-        with urllib.request.urlopen(req, timeout=120) as r: open(path, "wb").write(r.read())
+        for attempt in range(4):                                             # retry empty/failed downloads
+            with urllib.request.urlopen(req, timeout=120) as r: data = r.read()
+            if len(data) > 2000: open(path, "wb").write(data); break
     wav = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "wav", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a, _ = sf.read(io.BytesIO(wav), dtype="float32")
     idx = np.where(np.abs(a) > 0.01)[0]
