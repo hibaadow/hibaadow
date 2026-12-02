@@ -42,3 +42,43 @@ if __name__ == "__main__" and sys.argv[1] == "test":
     n = len(a); room = np.convolve(np.random.default_rng(1).standard_normal(n), np.ones(40) / 40, "same").astype(np.float32) * 0.012
     a = a / np.abs(a).max() * 0.9 + room
     sf.write(sys.argv[3], a, SR); print(sys.argv[2], round(n / SR, 1), "s")
+
+# ---------------------------------------------------------------- the series cast (approved) and episode 1 performances
+JADE, KEVIN = "FGY2WhTYpPnrIDTdsKH5", "TX3LPaxmHKxFdv7VOQHJ"                 # Laura (Jade), Liam (Kevin)
+EP1 = ["[calm, content inner monologue] Monday. Eight oh three in the morning. [satisfied] I've been at work for three minutes... and nobody has ruined my day yet.",
+       "[flat, resigned inner thought] And there it is.",
+       "[bursting in, furious and out of breath] I need to file a FORMAL complaint!",
+       "[bored, barely interested, sipping coffee] Good morning, Kevin.",
+       "[personally offended] There's NOTHING good about this morning, Jade!",
+       "[sighs] Okay... [reluctantly] what happened?",
+       "[devastated, voice cracking] Sarah HUMILIATED me. In front of the ENTIRE department!",
+       "[flatly] What did she say?",
+       "[quietly, deeply wounded] She asked me... why I was late.",
+       "[deadpan] Were you late?",
+       "[defensive, speaking quickly] That's completely irrelevant!",
+       "[slowly, dripping with sarcasm] It's actually... incredibly relevant.",
+       "[scoffs, outraged] I was only FORTY-FIVE minutes late!",
+       "[whispers to the audience] Only.",
+       "[indignant, building up] And this isn't the FIRST time! She's been TARGETING me. For WEEKS.",
+       "[unimpressed] How, exactly?",
+       "[dramatic, as if reporting a crime] Last Thursday... she asked me to finish a SPREADSHEET.",
+       "[dry, slow] Isn't that... your job?",
+       "[hurt, emphatic] It's the WAY she asked!",
+       "[sighs] [patiently] How did she ask?",
+       "[mimicking in a mocking, whiny voice] She said, 'Kevin, could you PLEASE finish the spreadsheet?'",
+       "[fake sympathy, dripping with sarcasm] That monster.",
+       "[excited, suddenly validated] EXACTLY!",
+       "[chin up, self-important] I think I deserve compensation... for emotional distress.",
+       "[calm, slow, passive-aggressive] Kevin. You were asked to arrive on time... and do your job.",
+       "[gasps] [betrayed, voice rising] So you're taking MANAGEMENT'S side?!",
+       "[calmly, matter-of-fact] I'm taking the side of reality.",
+       "[haughty] I'd like to speak to someone ABOVE you.",
+       "[sweetly, far too polite] Of course.",
+       "[casually] Try God.",
+       "[exhausted sigh] [quietly, to herself] I should've become a florist."]
+WHO1 = "NNKJKJKJKJKJKJKJKJKJKJKKJKJKJJJ"
+
+if __name__ == "__main__" and sys.argv[1] == "ep1":
+    out = os.path.join(HERE, "voices", "ep1"); os.makedirs(out, exist_ok=True)
+    for i, (w, text) in enumerate(zip(WHO1, EP1)):
+        a = tts(JADE if w in "JN" else KEVIN, text); sf.write(os.path.join(out, f"{i:02d}.wav"), a, SR); print(i, w, round(len(a) / SR, 2))
