@@ -491,10 +491,6 @@ class Ep:
             return im
         arr_ = self.screen(t, start) if name == "screen" else self.scene(t, name, start)
         im = Image.fromarray(arr_); d = ImageDraw.Draw(im)
-        for k, ln in enumerate(["HR Confidential", "Episode 1: A Hostile Work Environment"]):
-            y = 150 + k * 54; tw = d.textlength(ln, font=F_CAP)
-            d.rectangle([540 - tw / 2 - 12, y - 4, 540 + tw / 2 + 12, y + 48], fill=(255, 255, 255))
-            d.text((540, y + 22), ln, font=F_CAP, fill=(0, 0, 0), anchor="mm")
         for s in self.segs:                                                          # subtitles, a few words at a time
             if s["t0"] <= t <= s["t1"] + 0.15:
                 words = s["text"].split(); per = 4; n = math.ceil(len(words) / per)
