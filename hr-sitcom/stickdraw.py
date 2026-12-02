@@ -5,7 +5,49 @@ import math
 import cairo
 
 INK = (0.09, 0.09, 0.11); LIDC = (0.71, 0.74, 0.8)
-TOP = {"J": (0.6, 0.27, 0.6), "K": (0.47, 0.72, 0.36)}
+TOP = {"J": (0.6, 0.27, 0.6), "K": (0.47, 0.72, 0.36), "D": (0.2, 0.32, 0.55), "M": (0.22, 0.23, 0.27), "S": (0.93, 0.5, 0.66),
+       "C1": (0.25, 0.62, 0.62), "C2": (0.93, 0.6, 0.3)}
+HAIR = {"J": "bun", "D": "curly", "M": "slick", "S": "long", "C1": "pony", "C2": "bob"}
+LASHES = {"J", "S", "C1", "C2"}
+HAIRC = {"bun": (0.12, 0.09, 0.09), "curly": (0.14, 0.1, 0.08), "slick": (0.32, 0.27, 0.24), "long": (0.96, 0.82, 0.45),
+         "pony": (0.42, 0.24, 0.14), "bob": (0.1, 0.08, 0.08)}
+
+def hair_back(c, style, r, fx):
+    col = HAIRC.get(style)
+    if style == "bun":
+        c.arc(-0.05 * r + 0.3 * fx, -1.05 * r, 0.38 * r, 0, 2 * math.pi)
+    elif style == "long":
+        c.move_to(-1.0 * r, -0.2 * r); c.curve_to(-1.25 * r, 0.6 * r, -1.15 * r, 1.25 * r, -0.85 * r, 1.45 * r); c.line_to(0.85 * r, 1.45 * r)
+        c.curve_to(1.15 * r, 1.25 * r, 1.25 * r, 0.6 * r, 1.0 * r, -0.2 * r); c.close_path()
+    elif style == "pony":
+        c.move_to(0.75 * r, -0.55 * r); c.curve_to(1.4 * r, -0.6 * r, 1.45 * r, 0.3 * r, 1.15 * r, 0.75 * r); c.curve_to(1.05 * r, 0.2 * r, 0.95 * r, -0.2 * r, 0.6 * r, -0.4 * r); c.close_path()
+    elif style == "bob":
+        c.move_to(-1.08 * r, 0.55 * r); c.curve_to(-1.25 * r, -0.5 * r, -0.6 * r, -1.2 * r, 0, -1.14 * r); c.curve_to(0.6 * r, -1.2 * r, 1.25 * r, -0.5 * r, 1.08 * r, 0.55 * r); c.close_path()
+    else: return
+    c.set_source_rgb(*col); c.fill_preserve(); ink(c, 4.5)
+
+def hair_front(c, style, r, fx):
+    col = HAIRC.get(style)
+    if style in ("bun", "pony", "bob"):
+        a0, a1 = math.radians(205), math.radians(335)
+        c.arc(0, 0, r, a0, a1); c.curve_to(0.5 * r, -0.6 * r, -0.4 * r, -0.62 * r, r * math.cos(a0), r * math.sin(a0)); c.close_path()
+    elif style == "long":                                                      # curtain fringe
+        a0, a1 = math.radians(200), math.radians(340)
+        c.arc(0, 0, r, a0, a1); c.curve_to(0.6 * r, -0.4 * r, 0.15 * r, -0.75 * r, 0, -0.62 * r); c.curve_to(-0.15 * r, -0.75 * r, -0.6 * r, -0.4 * r, r * math.cos(a0), r * math.sin(a0)); c.close_path()
+    elif style == "slick":                                                     # gelled side part
+        a0, a1 = math.radians(195), math.radians(345)
+        c.arc(0, 0, r + 2, a0, a1); c.curve_to(0.7 * r, -0.62 * r, 0.1 * r, -0.95 * r, -0.35 * r, -0.72 * r); c.curve_to(-0.7 * r, -0.55 * r, -0.9 * r, -0.4 * r, r * math.cos(a0), r * math.sin(a0)); c.close_path()
+        c.set_source_rgb(*col); c.fill_preserve(); ink(c, 4)
+        c.move_to(-0.35 * r, -0.72 * r); c.curve_to(-0.2 * r, -0.85 * r, 0.1 * r, -0.98 * r, 0.3 * r, -0.97 * r); ink(c, 3); return
+    elif style == "curly":
+        c.arc(0, 0, r + 1, math.radians(198), math.radians(342)); c.curve_to(0.5 * r, -0.5 * r, -0.5 * r, -0.5 * r, r * math.cos(math.radians(198)), r * math.sin(math.radians(198))); c.close_path()
+        c.set_source_rgb(*col); c.fill_preserve(); ink(c, 4)
+        for a in range(200, 345, 18):
+            x, y = 0.98 * r * math.cos(math.radians(a)), 0.98 * r * math.sin(math.radians(a))
+            c.arc(x, y, 0.15 * r, 0, 2 * math.pi); c.set_source_rgb(*col); c.fill_preserve(); ink(c, 3.5)
+        return
+    else: return
+    c.set_source_rgb(*col); c.fill_preserve(); ink(c, 4)
 
 def ink(c, w):
     c.set_source_rgb(*INK); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
@@ -28,8 +70,7 @@ def mug(c, x, y, s=1.0):
 
 def head(c, who, f):
     r = 100; fx = f.get("face", 0) * 0.3 * r
-    if who == "J":
-        c.arc(-0.05 * r + 0.3 * fx, -1.05 * r, 0.38 * r, 0, 2 * math.pi); c.set_source_rgb(0.12, 0.09, 0.09); c.fill_preserve(); ink(c, 4.5)
+    if HAIR.get(who) != "long": hair_back(c, HAIR.get(who), r, fx)
     g = cairo.RadialGradient(-0.25 * r, -0.3 * r, 0.2 * r, 0.1 * r, 0.1 * r, 1.1 * r)
     g.add_color_stop_rgb(0, 0.92, 0.93, 0.96); g.add_color_stop_rgb(0.75, 0.86, 0.88, 0.92); g.add_color_stop_rgb(1, 0.76, 0.79, 0.85)
     c.arc(0, 0, r, 0, 2 * math.pi); c.set_source(g); c.fill_preserve()
@@ -39,10 +80,7 @@ def head(c, who, f):
         g2.add_color_stop_rgba(0, 0.93, 0.35, 0.33, 0.55 * fl); g2.add_color_stop_rgba(1, 0.85, 0.3, 0.3, 0.25 * fl)
         c.set_source(g2); c.fill_preserve()
     ink(c, 5)
-    if who == "J":
-        a0, a1 = math.radians(205), math.radians(335)
-        c.arc(0, 0, r, a0, a1); c.curve_to(0.5 * r, -0.6 * r, -0.4 * r, -0.62 * r, r * math.cos(a0), r * math.sin(a0))
-        c.close_path(); c.set_source_rgb(0.12, 0.09, 0.09); c.fill_preserve(); ink(c, 4)
+    hair_front(c, HAIR.get(who), r, fx)
     look = f.get("look", (0, 0)); lid = min(1.0, max(f.get("lid", 0), f.get("blink", 0))); low = f.get("squint", 0)
     rx, ry = 0.3 * r, 0.39 * r; ey = -0.1 * r
     for i in (-1, 1):
@@ -65,7 +103,7 @@ def head(c, who, f):
             c.rectangle(ex - rx - 3, y, 2 * rx + 6, ey + ry - y + 3); c.set_source_rgb(*LIDC); c.fill()
             c.move_to(ex - rx, y - 0.05 * ry); c.curve_to(ex - 0.4 * rx, y + 0.08 * ry, ex + 0.4 * rx, y + 0.08 * ry, ex + rx, y - 0.05 * ry); ink(c, 3.5)
         c.restore(); ellipse(c, ex, ey, rx, ry); ink(c, 4)
-        if who == "J":
+        if who in LASHES:
             ox, oy = ex + i * rx * 0.95, ey - ry * 0.25
             for k in (0, 1): c.move_to(ox, oy + k * 0.2 * ry); c.line_to(ox + i * 0.2 * rx, oy - 0.16 * ry + k * 0.2 * ry); ink(c, 3.5)
         if f.get("rage", 0) > 0.5:                                             # furious V brows
@@ -104,16 +142,31 @@ def figure(c, who, f, tilt, arms, legs=None, front=()):
     """arms: [((dx, dy), kind), ((dx, dy), kind)] hand targets from each shoulder (left, right); kind: None, point, up,
     mug. legs: None (hidden) or (floor_y, step). front: arm sides (-1/1) drawn over the head."""
     r = 100; y0 = 0.82 * r; th = 2.5 * r; bot = y0 + th; tw = 0.92 * r
+    if legs and legs[0] == "sit":
+        side = legs[1]
+        for i in (-1, 1):
+            hip = (i * 0.14 * r, bot - 6); knee = (side * 0.95 * r + i * 0.1 * r, bot + 0.05 * r); foot = (side * 1.05 * r + i * 0.1 * r, bot + 1.35 * r)
+            c.move_to(*hip); c.line_to(*knee); c.line_to(*foot); ink(c, 6)
+            c.move_to(foot[0], foot[1]); c.line_to(foot[0] + side * 28, foot[1]); ink(c, 6)
+        legs = None
     if legs:
         floor, step = legs
         for i in (-1, 1):
             sw = step * i * 0.35 * r; hip = (i * 0.14 * r, bot - 6); foot = (i * 0.34 * r + sw, floor)
             c.move_to(*hip); c.line_to(*foot); ink(c, 6)
             c.move_to(foot[0] - (4 if i > 0 else 30), foot[1]); c.line_to(foot[0] + (30 if i > 0 else 4), foot[1]); ink(c, 6)
+    if HAIR.get(who) == "long":                                                # long hair falls behind the body
+        c.save(); c.rotate(math.radians(tilt)); hair_back(c, "long", r, 0); c.restore()
     c.move_to(-tw / 2, y0 + 0.2 * r); c.curve_to(-tw / 2, y0 - 0.02 * r, tw / 2, y0 - 0.02 * r, tw / 2, y0 + 0.2 * r)
     c.curve_to(tw * 0.52, y0 + th * 0.55, tw * 0.46, bot - 0.1 * r, tw * 0.44, bot); c.line_to(-tw * 0.44, bot)
     c.curve_to(-tw * 0.46, bot - 0.1 * r, -tw * 0.52, y0 + th * 0.55, -tw / 2, y0 + 0.2 * r); c.close_path()
     c.set_source_rgb(*TOP[who]); c.fill_preserve(); ink(c, 4)
+    if who == "M":                                                             # suit: shirt V + tie
+        c.move_to(-0.2 * r, y0 + 0.05 * r); c.line_to(0.2 * r, y0 + 0.05 * r); c.line_to(0, y0 + 0.9 * r); c.close_path(); c.set_source_rgb(0.96, 0.96, 0.97); c.fill_preserve(); ink(c, 3.5)
+        c.move_to(-0.06 * r, y0 + 0.1 * r); c.line_to(0.06 * r, y0 + 0.1 * r); c.line_to(0.08 * r, y0 + 0.75 * r); c.line_to(0, y0 + 0.88 * r); c.line_to(-0.08 * r, y0 + 0.75 * r); c.close_path()
+        c.set_source_rgb(0.42, 0.2, 0.55); c.fill_preserve(); ink(c, 3)
+    if who == "S":                                                             # blazer over white top
+        c.move_to(-0.17 * r, y0 + 0.05 * r); c.line_to(0.17 * r, y0 + 0.05 * r); c.line_to(0, y0 + 0.7 * r); c.close_path(); c.set_source_rgb(0.98, 0.97, 0.96); c.fill_preserve(); ink(c, 3.5)
     if who == "K":
         c.move_to(-0.08 * r, y0 + 0.12 * r); c.line_to(0.08 * r, y0 + 0.12 * r); c.line_to(0.1 * r, y0 + 1.1 * r); c.line_to(0, y0 + 1.25 * r); c.line_to(-0.1 * r, y0 + 1.1 * r); c.close_path()
         c.set_source_rgb(0.75, 0.2, 0.18); c.fill_preserve(); ink(c, 3.5)
