@@ -17,24 +17,30 @@ F_SUB = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
 HOOK = "POV: you work in HR and Kevin wants to report his coworker for breathing aggressively"
 
 # ---------------------------------------------------------------- audio (stand-in voices)
-LINES = [("K", "Jade! I need to file a formal complaint.", 1.18, "", 0.95),
-         ("J", "Of course you do. Sit.", 0.9, "", 0.35),
-         ("K", "It's Brenda. She breathes... aggressively.", 1.1, "", 0.35),
-         ("J", "Aggressively.", 0.78, "", 1.5),
-         ("K", "Like... with intent.", 0.98, "", 0.4),
-         ("J", "I have a master's degree.", 0.92, "whisper", 1.15)]
+INTRO = 6.6                                                       # sitcom opening before the office scene
+LINES = [("K", "Jade! I need to file a formal complaint!", 1.28, "yell", INTRO + 0.85, 1.12),
+         ("J", "Of course you do. Sit.", 0.84, "sigh", 0.95, 0.97),
+         ("K", "It's Brenda! She breathes... aggressively!", 1.22, "whine", 0.3, 1.13),
+         ("J", "Aggressively.", 0.68, "", 1.6, 0.95),
+         ("K", "Like... with intent.", 0.86, "", 0.45, 1.04),
+         ("J", "I have a master's degree.", 0.9, "whisper", 1.15, 1.0)]
 VOICE = {"J": ("af_bella", 1.0), "K": ("am_puck", 1.07)}
 
 def build_audio():
     kk = Kokoro(f"{SCR}/kokoro/kokoro-v1.0.onnx", f"{SCR}/kokoro/voices-v1.0.bin")
     segs, t = [], 0.0
-    for who, text, sp, mode, gap in LINES:
+    for who, text, sp, mode, gap, f in LINES:
         t += gap
         a, _ = kk.create(text, voice=VOICE[who][0], speed=sp, lang="en-us")
         a = np.asarray(a, np.float32); idx = np.where(np.abs(a) > 0.008)[0]; a = a[max(0, idx[0] - 240): idx[-1] + 1200]
-        f = VOICE[who][1]
         if f != 1: a = np.interp(np.linspace(0, len(a) - 1, int(len(a) / f)), np.arange(len(a)), a).astype(np.float32)
         a = a / np.abs(a).max() * 0.8
+        if mode in ("yell", "whine"):                                  # push: louder, brighter, a bit of crack
+            a = np.tanh(a * 2.4) / np.tanh(2.4)
+            if mode == "whine":
+                tt = np.arange(len(a)) / SR; idx = np.clip(np.arange(len(a)) + 0.0012 * SR * np.sin(2 * np.pi * 6 * tt), 0, len(a) - 1)
+                a = np.interp(idx, np.arange(len(a)), a).astype(np.float32)
+            a = (a / np.abs(a).max() * 0.9).astype(np.float32)
         if mode == "whisper":
             env = np.convolve(np.abs(a), np.ones(240) / 240, "same")
             n = np.random.default_rng(1).standard_normal(len(a)).astype(np.float32); n = n - np.convolve(n, np.ones(6) / 6, "same")
@@ -42,16 +48,51 @@ def build_audio():
         ph = kk.tokenizer.phonemize(text, "en-us")
         segs.append(dict(who=who, text=text, t0=t, t1=t + len(a) / SR, a=a, track=viseme_track(ph, a, SR, t)))
         t += len(a) / SR
+    segs[1]["sigh_at"] = segs[1]["t0"] - 0.75
     dur = t + 1.6; mix = np.zeros(int(dur * SR) + SR, np.float32); rng = np.random.default_rng(3)
     for s in segs: i = int(s["t0"] * SR); mix[i:i + len(s["a"])] += s["a"]
     def put(at, x, g=1.0): i = int(at * SR); mix[i:i + len(x)] += x[: len(mix) - i] * g
     n = int(0.35 * SR); tt = np.arange(n) / SR                                       # door slam off-screen
-    put(0.32, ((np.sin(2 * np.pi * 62 * tt) * 0.9 + np.convolve(rng.standard_normal(n), np.ones(30) / 30, "same") * 1.4) * np.exp(-tt / 0.07)).astype(np.float32), 0.9)
+    n = int(0.7 * SR); br = rng.standard_normal(n); br = np.convolve(br, np.ones(14) / 14, "same") - np.convolve(br, np.ones(90) / 90, "same")
+    put(segs[1]["sigh_at"], (br * np.sin(np.pi * np.arange(n) / n) ** 1.5 * np.linspace(1, 0.4, n)).astype(np.float32), 1.6)   # Jade's sigh
+    mix[: int((INTRO + 0.6) * SR)] += theme(INTRO + 0.6, rng)
+    for k in np.arange(INTRO - 2.0, INTRO - 0.1, 0.42): put(k, (rng.standard_normal(int(0.05 * SR)) * np.exp(-np.arange(int(0.05 * SR)) / 300) * np.hanning(int(0.05 * SR))).astype(np.float32), 0.25)   # footsteps
+    n = int(0.35 * SR); tt = np.arange(n) / SR
+    put(INTRO + 0.32, ((np.sin(2 * np.pi * 62 * tt) * 0.9 + np.convolve(rng.standard_normal(n), np.ones(30) / 30, "same") * 1.4) * np.exp(-tt / 0.07)).astype(np.float32), 0.9)
     tick = (rng.standard_normal(int(0.012 * SR)) * np.exp(-np.arange(int(0.012 * SR)) / 60)).astype(np.float32)
     for k in np.arange(segs[3]["t0"] - 1.35, segs[3]["t0"] - 0.1, 0.5): put(k, tick, 0.35)   # clock in the awkward silence
     n = int(0.35 * SR); w = rng.standard_normal(n); w = w - np.convolve(w, np.ones(12) / 12, "same")
     for at in (segs[5]["t0"] - 0.5,): put(at, (w * np.sin(np.pi * np.arange(n) / n) ** 2).astype(np.float32), 0.22)
     return segs, mix[: int(dur * SR)], dur
+
+def theme(dur, rng):
+    n = int(dur * SR); out = np.zeros(n + SR, np.float32); beat = 0.5                   # 120 bpm
+    def note(f, at, d, kind, g):
+        m = int(d * SR); tt = np.arange(m) / SR; i = int(at * SR)
+        if i >= n: return
+        if kind == "bass": w = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(4 * np.pi * f * tt) * np.exp(-tt / 0.05)) * np.exp(-tt / 0.18)
+        elif kind == "keys": w = sum(np.sin(2 * np.pi * f * h * tt) / h ** 1.5 for h in (1, 2, 3, 4)) * np.exp(-tt / 0.22)
+        elif kind == "brass": w = sum(np.sin(2 * np.pi * f * h * tt + 0.3 * h) / h for h in range(1, 7)) * np.minimum(1, tt / 0.03) * np.exp(-tt / 0.6)
+        out[i:i + m] += (w * g).astype(np.float32)[: len(out) - i]
+    bassline = [(65.4, 0), (65.4, 0.75), (98, 1.5), (110, 2), (98, 2.75), (82.4, 3.5)]
+    chords = [(261.6, 329.6, 392), (220, 261.6, 329.6), (174.6, 220, 261.6), (196, 246.9, 293.7)]
+    for bar in range(int(dur / 2) + 1):
+        b0 = bar * 2.0
+        for f, off in bassline: note(f * (1.0 if bar % 2 == 0 else 0.89), b0 + off * beat, 0.4, "bass", 0.55)
+        for k in range(4):
+            kk = int(0.15 * SR); tt = np.arange(kk) / SR; i = int((b0 + k * beat) * SR)
+            if i + kk < n:
+                if k % 2 == 0: out[i:i + kk] += (np.sin(2 * np.pi * 55 * tt * np.exp(-tt / 0.05)) * np.exp(-tt / 0.08) * 0.7).astype(np.float32)
+                else: out[i:i + kk] += (rng.standard_normal(kk) * np.exp(-tt / 0.05) * 0.35).astype(np.float32)
+            for hh in (0, 0.5):
+                j = int((b0 + (k + hh) * beat) * SR); m = int(0.03 * SR)
+                if j + m < n: x = rng.standard_normal(m); out[j:j + m] += ((x - np.convolve(x, np.ones(3) / 3, "same")) * np.exp(-np.arange(m) / 120) * 0.12).astype(np.float32)
+        ch = chords[bar % 4]
+        for off in (0.5, 1.5, 2.5, 3.25):
+            for f in ch: note(f, b0 + off * beat, 0.3, "keys", 0.09)
+    for f in (261.6, 329.6, 392, 523.2): note(f, dur - 0.95, 0.9, "brass", 0.11)                 # the button
+    out = out[:n]; fade = np.ones(n); fade[-int(0.25 * SR):] = np.linspace(1, 0, int(0.25 * SR))
+    return (out / (np.abs(out).max() + 1e-9) * 0.5 * fade).astype(np.float32)
 
 def accents(a, t0):
     env = np.convolve(np.abs(a), np.ones(720) / 720, "same"); e = env[::240]; thr = np.percentile(e, 70)
@@ -138,15 +179,43 @@ def face(who, t):
     acc = impulse(t, ACC[i]) if s is not None and s["who"] == who else 0.0
     return c, acc
 
+INTRO_SHOTS = [("10_street.png", 0.0, 2.2, (330, 470, 1.0), (1180, 470, 1.08)),          # (file, start, end, from (cx, cy, z), to)
+               ("11_building.png", 2.2, 4.5, (900, 470, 1.0), (920, 520, 1.15)),
+               ("12_corridor.png", 4.5, INTRO, (830, 300, 1.0), (830, 300, 1.14))]
+SHOT_IMG = {f: cv2.imread(os.path.join(A, f)) for f, *_ in INTRO_SHOTS}
+F_TITLE = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", 230)
+F_TAG = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 46)
+
+def intro(t):
+    for f, a, b, p0, p1 in INTRO_SHOTS:
+        if a <= t < b or f == INTRO_SHOTS[-1][0]:
+            u = smooth((t - a) / (b - a)) * 0.6 + 0.4 * (t - a) / (b - a)
+            cx, cy, z = [p0[k] + (p1[k] - p0[k]) * u for k in range(3)]; img = SHOT_IMG[f]; ih, iw = img.shape[:2]
+            if f == "12_corridor.png": cy += 4 * math.sin((t - a) * 2 * math.pi * 2.4)     # walking towards us
+            ch = ih / z; cw = ch * W / H; x0 = min(max(0, cx - cw / 2), iw - cw); y0 = min(max(0, cy - ch / 2), ih - ch)
+            M = np.array([[W / cw, 0, -x0 * W / cw], [0, H / ch, -y0 * H / ch]], np.float32)
+            out = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC)
+            if f == "11_building.png":                                                    # title card
+                pi = Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(pi)
+                k = smooth((t - a - 0.15) / 0.35)
+                if k > 0:
+                    d.text((540, 880), "HR", font=F_TITLE, fill=(255, 246, 232), anchor="mm", stroke_width=10, stroke_fill=(40, 24, 20))
+                    d.text((540, 1050), "we're here to listen*", font=F_TAG, fill=(255, 246, 232), anchor="mm", stroke_width=6, stroke_fill=(40, 24, 20))
+                    if t - a > 1.1: d.text((540, 1115), "*legally required", font=F_CAP, fill=(255, 210, 200), anchor="mm", stroke_width=5, stroke_fill=(40, 24, 20))
+                out = cv2.cvtColor(np.array(pi), cv2.COLOR_RGB2BGR)
+            return out.astype(np.float32)
+
 def frame(t):
     T = [s["t0"] for s in SEGS]; E = [s["t1"] for s in SEGS]
-    if t < T[5] - 0.45:
+    if t < INTRO:
+        img = intro(t); z = 1.0
+    elif t < T[5] - 0.45:
         img = PLATE.astype(np.float32)
         # Kevin: bursts in from the right, bobs on his stressed syllables, sways
         p = POSE["06_kevin_outraged"]; s, tx, ty = place(p, "K"); c, acc = face("K", t)
-        enter = 1 - smooth((t - 0.32) / 0.45); tx += 700 * enter - 30 * math.sin(min(1, max(0, (t - 0.77) / 0.25)) * math.pi) * (t > 0.77)
+        te = t - INTRO; enter = 1 - smooth((te - 0.32) / 0.45); tx += 700 * enter - 30 * math.sin(min(1, max(0, (te - 0.77) / 0.25)) * math.pi) * (te > 0.77)
         ang = 2.2 * acc + 0.5 * math.sin(t * 1.3); piv = KEVIN_FEET * K
-        if t > 0.2: img = draw(img, p, "K", c, s, tx, ty, ang, piv)
+        if t - INTRO > 0.2: img = draw(img, p, "K", c, s, tx, ty, ang, piv)
         # Jade: typing without looking up -> deadpan side-eye in the silence -> eye roll
         name = "03_jade_typing" if t < E[2] + 0.25 else ("05_jade_eyeroll" if t >= E[4] + 0.05 else "02_jade_sideeye")
         p = POSE[name]; s, tx, ty = place(p, "J"); c, acc = face("J", t)
@@ -176,7 +245,7 @@ def frame(t):
         if d.textlength(cur + " " + word, font=F_CAP) > 880: lines.append(cur); cur = word
         else: cur = (cur + " " + word).strip()
     lines.append(cur)
-    for k, ln in enumerate(lines):
+    for k, ln in enumerate(lines if (t < 2.2 or t >= INTRO) else []):   # hook hidden during the title and corridor shots
         y = 130 + k * 60; tw = d.textlength(ln, font=F_CAP)
         d.rounded_rectangle([540 - tw / 2 - 16, y - 6, 540 + tw / 2 + 16, y + 54], 10, fill=(255, 255, 255))
         d.text((540, y + 24), ln, font=F_CAP, fill=(0, 0, 0), anchor="mm")
@@ -189,11 +258,11 @@ def frame(t):
 
 SEGS, MIX, DUR = build_audio()
 ACC = [accents(s["a"], s["t0"]) for s in SEGS]
-rnd = random.Random(7); BLINK = {w: sorted(rnd.uniform(0.6, DUR) for _ in range(int(DUR / 3.0))) for w in "JK"}
+rnd = random.Random(7); BLINK = {w: sorted(rnd.uniform(INTRO + 0.6, DUR) for _ in range(int(DUR / 3.0))) for w in "JK"}
 
 if __name__ == "__main__":
     if "--sheet" in sys.argv:
-        ts = [0.6, 1.6, 3.6, 5.6, 8.6, 10.1, 11.0, 12.4]
+        ts = [1.0, 3.4, 5.5, INTRO + 1.6, INTRO + 3.6, INTRO + 8.6, INTRO + 10.6, INTRO + 12.4]
         sheet = Image.new("RGB", (270 * len(ts), 480))
         for k, t in enumerate(ts): sheet.paste(frame(t).resize((270, 480)), (k * 270, 0))
         sheet.save(sys.argv[sys.argv.index("--sheet") + 1]); sys.exit()
