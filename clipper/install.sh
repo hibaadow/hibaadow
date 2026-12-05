@@ -25,6 +25,7 @@ if [[ "$(uname)" == "Darwin" ]]; then
   fi
   brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
   brew list python@3.12 >/dev/null 2>&1 || brew install python@3.12
+  brew list deno >/dev/null 2>&1 || brew install deno        # lets yt-dlp read YouTube links
   PY="$(brew --prefix)/bin/python3.12"
 else
   PY="$(command -v python3)"
@@ -40,6 +41,7 @@ echo "-- Python packages"
 "$PY" -m venv .venv
 .venv/bin/pip install -q --upgrade pip
 .venv/bin/pip install -q -r requirements.txt
+.venv/bin/pip install -q -U "yt-dlp[default]"             # always the newest: YouTube changes often
 
 echo "-- Face detector model"
 mkdir -p models

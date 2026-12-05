@@ -1,10 +1,10 @@
 # Clipper: long video in, viral vertical clips out
 
-Free, private and automatic. Everything runs on your Mac: FFmpeg for video,
+Free, private and automatic. Everything runs on your Mac: yt-dlp to fetch links, FFmpeg for video,
 Whisper for subtitles, OpenCV for face tracking, and optionally a local AI model
 through Ollama. No accounts, no API keys, no paid services.
 
-**Upload a video, choose a clip length, download finished clips.**
+**Paste a YouTube link (or upload a video), choose a clip length, download finished clips.**
 
 ![Clipper app](docs/app.png)
 
@@ -71,11 +71,20 @@ stays on your Mac.
 
 1. Open **http://localhost:8765** (or double-click **Open Clipper** in your
    home folder → `Clipper`).
-2. **Drop your video** onto the page, or click to choose it. MP4, MOV, M4V, MKV and
-   WEBM all work. Please use footage you have the rights to.
-3. Pick a **clip duration** (60–90 s is recommended) and the maximum number of clips.
-4. Click **Upload & create clips** and watch the progress steps.
+2. **Paste a YouTube link** into the box at the top. Links from most other video sites work
+   too. Or **drop a video file** onto the page (MP4, MOV, M4V, MKV, WEBM). Please only use
+   footage you have the rights to.
+3. Pick a **clip duration** (60–90 s is recommended). The clip count defaults to
+   **Every great moment**: Clipper makes a clip of every moment that clears its quality bar,
+   up to 20, and never pads with weak ones.
+4. Click **Create clips** and watch the progress steps (Get video → Transcribe → Find
+   stories → Edit clips).
 5. Preview each clip on the page, then click **Download**, or **Download all (.zip)**.
+
+**If a link won't download:** Clipper updates its downloader automatically and tries again.
+Some YouTube videos (age-restricted, members-only or private) need a signed-in account; for
+those, download the video yourself and upload the file. Links are downloaded at up to 1080p,
+the clips' own resolution.
 
 **How long does it take?** On an Apple Silicon Mac, a 1-hour video takes roughly
 15–25 minutes: transcription first, then 1–2 minutes per clip. That's an estimate,
@@ -89,6 +98,7 @@ not yet timed on a Mac.
   ```bash
   cd ~/clipper-app/clipper
   ./clip ~/Downloads/my-video.mp4 --min 60 --max 90 --clips 5
+  ./clip "https://www.youtube.com/watch?v=…" --clips 20
   ```
   Clips land in `~/Clipper/Clips/<video name>/`, next to a `clips.txt` with each clip's
   hook, its source timestamps and a ready-to-paste post caption.
@@ -127,6 +137,7 @@ Then re-render without re-picking:
 | `install.sh` | one-time setup |
 | `server.py` + `ui.html` | the web app (runs only on your computer) |
 | `clip.py` | the whole pipeline for one video |
+| `fetch.py` | downloads a pasted link (yt-dlp) |
 | `transcribe.py` | local Whisper transcription with word timings |
 | `autoplan.py` | picks stories, hooks and titles (`llm.py` adds the optional AI review) |
 | `reframe.py` | speaker tracking, split-screen, zooms |

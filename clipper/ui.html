@@ -60,6 +60,13 @@
   .clip .hookline { font-size: 13px; color: var(--muted); margin: 0; }
   .clip .btn { justify-content: center; margin-top: auto; }
   .hint { margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .linkrow { display: flex; gap: 12px; }
+  .grow { flex: 1; }
+  input[type=url] { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); width: 100%; }
+  input[type=url]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 18px 0 12px; }
+  .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
   .sr { position: absolute; left: -9999px; }
 </style>
 </head>
@@ -72,6 +79,12 @@
 
   <section class="card" aria-labelledby="up-h">
     <h2 id="up-h" class="sr">Upload a video</h2>
+    <form class="linkrow" id="linkform">
+      <label class="grow">Paste a YouTube link
+        <input type="url" id="link" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false">
+      </label>
+    </form>
+    <div class="or"><span>or upload a video file</span></div>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a video to upload">
       <strong>Drop your video here</strong>
       <span>or click to choose a file (MP4, MOV, M4V, MKV or WEBM)</span>
@@ -92,19 +105,20 @@
         <select id="clips">
           <option value="1">1 clip</option>
           <option value="3">3 clips</option>
-          <option value="5" selected>5 clips</option>
+          <option value="5">5 clips</option>
           <option value="8">8 clips</option>
           <option value="10">10 clips</option>
+          <option value="20" selected>Every great moment (up to 20)</option>
         </select>
       </label>
-      <button id="go" disabled>Upload &amp; create clips</button>
+      <button id="go" disabled>Create clips</button>
     </div>
-    <p class="hint">Only clips that are genuinely gripping get made, so you may get fewer than you ask for.
+    <p class="hint">Clipper finds every moment worth posting. Only clips that are genuinely gripping get made, so you may get fewer than you ask for.
       Please use footage you have the rights to.</p>
 
     <div class="status" id="status" aria-live="polite">
       <div class="steps">
-        <span class="step" data-s="0">Upload</span>
+        <span class="step" data-s="0">Get video</span>
         <span class="step" data-s="1">Transcribe</span>
         <span class="step" data-s="2">Find stories</span>
         <span class="step" data-s="3">Edit clips</span>
@@ -127,12 +141,21 @@
 const $ = (id) => document.getElementById(id);
 let file = null, poll = null;
 
+const linkOk = () => /^https?:\/\/\S+$/i.test($("link").value.trim());
+function ready() { $("go").disabled = !(file || linkOk()); }
 function pick(f) {
   if (!f) return;
   file = f;
+  $("link").value = "";
   $("fname").textContent = `${f.name} · ${(f.size / 1e6).toFixed(0)} MB`;
-  $("go").disabled = false;
+  ready();
 }
+$("link").oninput = () => {
+  if ($("link").value.trim()) { file = null; $("fname").textContent = ""; $("file").value = ""; }
+  ready();
+};
+$("link").onpaste = () => setTimeout(ready, 0);
+$("linkform").onsubmit = (e) => { e.preventDefault(); if (!$("go").disabled) $("go").click(); };
 $("drop").onclick = () => $("file").click();
 $("drop").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } };
 $("file").onchange = (e) => pick(e.target.files[0]);
@@ -150,29 +173,43 @@ function steps(active, doneUpTo) {
 }
 function setBar(p) { $("bar").style.width = Math.max(0, Math.min(100, p)) + "%"; }
 
+function started(xhr) {
+  let r = {};
+  try { r = JSON.parse(xhr.responseText); } catch (e) {}
+  if (xhr.status !== 200 || !r.id) {
+    $("log").innerHTML = "";
+    const err = document.createElement("span");
+    err.className = "error"; err.textContent = r.error || "Something went wrong. Is Clipper still running?";
+    $("log").appendChild(err);
+    ready(); return;
+  }
+  history.replaceState(null, "", `#${r.id}`);
+  watch(r.id);
+}
+
 $("go").onclick = () => {
-  if (!file) return;
+  if (!file && !linkOk()) return;
   $("go").disabled = true;
   $("status").style.display = "block";
   $("results").style.display = "none";
-  $("log").textContent = "Uploading…";
   steps(0, 0); setBar(0);
   const q = `duration=${$("duration").value}&clips=${$("clips").value}`;
   const xhr = new XMLHttpRequest();
+  if (!file) {
+    $("log").textContent = "Fetching the video…";
+    xhr.open("POST", `/api/link?${q}`);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.onload = () => started(xhr);
+    xhr.onerror = () => { $("log").innerHTML = '<span class="error">Clipper isn\'t responding. Is it still running?</span>'; ready(); };
+    xhr.send(JSON.stringify({ url: $("link").value.trim() }));
+    return;
+  }
+  $("log").textContent = "Uploading…";
   xhr.open("POST", `/api/upload?${q}`);
   xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
   xhr.upload.onprogress = (e) => { if (e.lengthComputable) setBar(e.loaded / e.total * 100); };
-  xhr.onload = () => {
-    let r = {};
-    try { r = JSON.parse(xhr.responseText); } catch (e) {}
-    if (xhr.status !== 200 || !r.id) {
-      $("log").innerHTML = `<span class="error">${r.error || "Upload failed."}</span>`;
-      $("go").disabled = false; return;
-    }
-    history.replaceState(null, "", `#${r.id}`);
-    watch(r.id);
-  };
-  xhr.onerror = () => { $("log").innerHTML = '<span class="error">Upload failed. Is Clipper still running?</span>'; $("go").disabled = false; };
+  xhr.onload = () => started(xhr);
+  xhr.onerror = () => { $("log").innerHTML = '<span class="error">Upload failed. Is Clipper still running?</span>'; ready(); };
   xhr.send(file);
 };
 
@@ -180,9 +217,14 @@ function stageOf(log) {
   const t = log.join("\n");
   if (/Step 3\/3/.test(t)) return 3;
   if (/Step 2\/3/.test(t)) return 2;
-  return 1;
+  if (/Step 1\/3/.test(t)) return 1;
+  return 0;
 }
 function progress(log, stage) {
+  if (stage === 0) {
+    const m = [...log.join("\n").matchAll(/downloading… *(\d+)%/g)].pop();
+    return m ? +m[1] : 2;
+  }
   if (stage === 1) {
     const m = [...log.join("\n").matchAll(/transcribing… *(\d+)%/g)].pop();
     return m ? +m[1] : 2;
@@ -207,12 +249,14 @@ function watch(id) {
     $("log").textContent = j.log.filter((l) => !l.startsWith("Traceback")).slice(-6).join("\n");
     if (j.state === "failed") {
       clearInterval(poll);
-      $("log").innerHTML += `\n<span class="error">Something went wrong: ${j.error}</span>`;
-      $("go").disabled = !file;
+      const err = document.createElement("span");
+      err.className = "error"; err.textContent = `\nSomething went wrong: ${j.error}`;
+      $("log").appendChild(err);
+      ready();
     }
     if (j.state === "done") {
       clearInterval(poll);
-      $("go").disabled = !file;
+      ready();
       show(j);
     }
   };

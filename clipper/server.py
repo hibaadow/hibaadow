@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clipper web app: upload a video, pick a clip length, download finished clips.
+"""Clipper web app: upload a video or paste a YouTube link, pick a clip length, download finished clips.
 
   python3 server.py            → opens http://localhost:8765 in your browser
   python3 server.py --no-open  → don't open a browser (used by auto-start)
@@ -27,6 +27,7 @@ PORT = int(os.environ.get("CLIPPER_PORT", "8765"))
 UPLOADS = os.path.join(CLIPPER_HOME, "Uploads")
 JOBS = {}
 RUN_LOCK = threading.Lock()          # one video at a time keeps the Mac responsive
+MAX_CLIPS = 20
 DURATIONS = {"30-45": (30, 45), "45-60": (45, 60), "60-90": (60, 90), "90-120": (90, 120)}
 
 
@@ -61,6 +62,12 @@ def run_job(job):
     with RUN_LOCK:
         job["state"] = "working"
         try:
+            if job.get("url") and not job.get("source"):
+                import fetch
+                job["source"] = fetch.download(job["url"], os.path.join(job_dir(job["id"]), "video"), log)
+                job["name"] = os.path.splitext(os.path.basename(job["source"]))[0]
+                job["name"] = re.sub(r"[_ ]*\[[\w-]+\]$", "", job["name"]).replace("_", " ")
+                save_job(job)
             out = os.path.join(job_dir(job["id"]), "clips")
             _, done = process(job["source"], out, job["max_clips"], False, tuple(job["range"]), log)
             plan = json.load(open(os.path.join(out, "clips.json")))
@@ -171,11 +178,38 @@ class Handler(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
+    def start_job(self, jid, q, name, source=None, url=None):
+        rng = DURATIONS.get(q.get("duration", ["60-90"])[0], (60, 90))
+        try:
+            n = max(1, min(MAX_CLIPS, int(q.get("clips", ["5"])[0])))
+        except ValueError:
+            n = 5
+        job = {"id": jid, "name": name, "source": source, "url": url, "range": list(rng),
+               "max_clips": n, "state": "queued",
+               "log": ["Link received. Waiting to start…" if url else "Upload complete. Waiting to start…"],
+               "clips": None, "created": time.time()}
+        JOBS[jid] = job
+        save_job(job)
+        threading.Thread(target=run_job, args=(job,), daemon=True).start()
+        self.send_json({"id": jid})
+
     def do_POST(self):
         u = urlparse(self.path)
+        q = parse_qs(u.query)
+        if u.path == "/api/link":
+            import fetch
+            try:
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            except ValueError:
+                body = {}
+            url = str(body.get("url", "")).strip()
+            if not fetch.is_url(url):
+                return self.send_json({"error": "Paste a full link, starting with https://"}, 400)
+            jid = uuid.uuid4().hex[:10]
+            os.makedirs(job_dir(jid), exist_ok=True)
+            return self.start_job(jid, q, "Video from link", url=url)
         if u.path != "/api/upload":
             return self.send_error(404)
-        q = parse_qs(u.query)
         name = os.path.basename(unquote(self.headers.get("X-Filename", "video.mp4")))
         if not name.lower().endswith((".mp4", ".mov", ".m4v", ".mkv", ".webm")):
             return self.send_json({"error": "Please upload an MP4, MOV, M4V, MKV or WEBM video."}, 400)
@@ -196,18 +230,7 @@ class Handler(BaseHTTPRequestHandler):
         if left:
             shutil.rmtree(job_dir(jid), ignore_errors=True)
             return self.send_json({"error": "Upload was interrupted."}, 400)
-        rng = DURATIONS.get(q.get("duration", ["60-90"])[0], (60, 90))
-        try:
-            n = max(1, min(10, int(q.get("clips", ["5"])[0])))
-        except ValueError:
-            n = 5
-        job = {"id": jid, "name": os.path.splitext(name)[0], "source": src, "range": list(rng),
-               "max_clips": n, "state": "queued", "log": ["Upload complete. Waiting to start…"],
-               "clips": None, "created": time.time()}
-        JOBS[jid] = job
-        save_job(job)
-        threading.Thread(target=run_job, args=(job,), daemon=True).start()
-        self.send_json({"id": jid})
+        self.start_job(jid, q, os.path.splitext(name)[0], source=src)
 
 
 def main():

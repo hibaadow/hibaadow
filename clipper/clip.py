@@ -4,6 +4,7 @@
   python3 clip.py "My Video.mp4"                   # up to 5 clips → ~/Clipper/Clips/My Video/
   python3 clip.py video.mp4 --clips 3 --min 45 --max 60
   python3 clip.py video.mp4 --out ~/Desktop/clips
+  python3 clip.py "https://www.youtube.com/watch?v=…"   # downloads it first
   python3 clip.py video.mp4 --plan                 # re-render from the edited clips.json
 
 Steps: transcribe (faster-whisper) → pick stories → reframe + subtitles → MP4.
@@ -97,13 +98,16 @@ def process(src, out=None, n_clips=5, use_plan=False, dur_range=(60, 90), log=pr
 
 def main():
     ap = argparse.ArgumentParser(description="Turn a long video into vertical clips.")
-    ap.add_argument("video")
+    ap.add_argument("video", help="a video file, or a YouTube (or other) link")
     ap.add_argument("--clips", type=int, default=5, help="maximum number of clips")
     ap.add_argument("--min", type=int, default=60, help="minimum clip length (s)")
     ap.add_argument("--max", type=int, default=90, help="maximum clip length (s)")
     ap.add_argument("--out")
     ap.add_argument("--plan", action="store_true", help="re-render from the edited clips.json")
     a = ap.parse_args()
+    import fetch
+    if fetch.is_url(a.video):
+        a.video = fetch.download(a.video, os.path.join(CLIPPER_HOME, "Downloads"))
     out, _ = process(a.video, a.out, a.clips, a.plan, (a.min, a.max))
     print(out)
 
