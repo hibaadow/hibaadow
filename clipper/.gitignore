@@ -3,3 +3,4 @@ work/
 out/
 *.mp4
 *.mkv
+__pycache__/
