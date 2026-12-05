@@ -41,7 +41,7 @@ def ready_files():
 def handle(path):
     name = os.path.basename(path)
     try:
-        out, done = process(path)
+        out, done = process(path, log=lambda m: print(m, flush=True))
         dest = os.path.join(INBOX, "Done")
         os.makedirs(dest, exist_ok=True)
         shutil.move(path, os.path.join(dest, name))

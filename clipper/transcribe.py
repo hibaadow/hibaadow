@@ -39,23 +39,24 @@ def decode_audio(src):
     return np.frombuffer(pcm, np.float32)
 
 
-def transcribe(src):
+def transcribe(src, log=print):
     model = load_model()
     audio = decode_audio(src)
     total = len(audio) / 16000
     segs, info = model.transcribe(audio, language=os.environ.get("CLIPPER_LANG") or None,
                                   word_timestamps=True, vad_filter=False,
                                   condition_on_previous_text=False, beam_size=5)
-    words = []
+    words, last = [], -10
     for seg in segs:
         pct = 100 * seg.end / max(total, 1)
-        print(f"\r  transcribing… {pct:5.1f}%", end="", flush=True)
+        if pct - last >= 5:
+            log(f"  transcribing… {pct:3.0f}%")
+            last = pct
         for w in seg.words or []:
             t = w.word.strip()
             if t:
                 words.append({"text": t, "start": round(w.start, 3), "end": round(w.end, 3),
                               "type": "word", "prob": round(w.probability, 3)})
-    print()
     return {"language_code": info.language, "words": words}
 
 
@@ -89,17 +90,17 @@ def readable(words):
     return "\n".join(lines)
 
 
-def run(src, work):
+def run(src, work, log=print):
     os.makedirs(work, exist_ok=True)
-    res = transcribe(src)
+    res = transcribe(src, log)
     with open(os.path.join(work, "transcript.json"), "w") as f:
         json.dump(res, f)
     with open(os.path.join(work, "transcript.txt"), "w") as f:
         f.write(readable(res["words"]))
-    print("  measuring loudness…")
+    log("  measuring loudness…")
     with open(os.path.join(work, "energy.json"), "w") as f:
         json.dump(loudness_per_second(src), f)
-    print(f"  {len(res['words'])} words, language: {res['language_code']}")
+    log(f"  {len(res['words'])} words transcribed (language: {res['language_code']})")
 
 
 if __name__ == "__main__":

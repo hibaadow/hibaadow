@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipper</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #18181b; --muted: #6b6b73; --line: #e4e2dd;
+    --accent: #ff3b5c; --accent-ink: #ffffff; --ok: #12805c; --warn: #b3261e; --soft: #f1efea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111113; --card: #1b1b1f; --ink: #f2f2f3; --muted: #a0a0a8; --line: #2c2c32;
+            --soft: #232328; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+  h1 { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 32px 16px; text-align: center;
+          transition: border-color .15s, background .15s; cursor: pointer; }
+  .drop.over { border-color: var(--accent); background: var(--soft); }
+  .drop strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .drop span { color: var(--muted); font-size: 14px; }
+  .file { margin-top: 10px; font-weight: 600; word-break: break-all; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 20px; align-items: flex-end; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); min-width: 210px; }
+  button, .btn { font: inherit; font-weight: 650; border: 0; border-radius: 10px; padding: 11px 18px;
+           background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none;
+           display: inline-flex; align-items: center; gap: 8px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.secondary { background: var(--soft); color: var(--ink); border: 1px solid var(--line); }
+  .status { margin-top: 20px; display: none; }
+  .bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 6px; }
+  .step { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--soft); color: var(--muted); }
+  .step.on { background: var(--accent); color: var(--accent-ink); }
+  .step.done { background: var(--ok); color: #fff; }
+  .log { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted);
+         white-space: pre-wrap; max-height: 9.5em; overflow: hidden; }
+  .error { color: var(--warn); font-weight: 600; }
+  .note { color: var(--muted); }
+  .results { margin-top: 28px; display: none; }
+  .results-head { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+                  flex-wrap: wrap; margin-bottom: 14px; }
+  .results h2 { margin: 0; font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .clip { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+          display: flex; flex-direction: column; }
+  .clip video { width: 100%; aspect-ratio: 9 / 16; background: #000; display: block; }
+  .clip div { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .clip b { font-size: 14px; }
+  .clip .hookline { font-size: 13px; color: var(--muted); margin: 0; }
+  .clip .btn { justify-content: center; margin-top: auto; }
+  .hint { margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>✂️ Clipper</h1>
+    <p>Long video in, vertical clips out. Free and private: everything runs on this computer.</p>
+  </header>
+
+  <section class="card" aria-labelledby="up-h">
+    <h2 id="up-h" class="sr">Upload a video</h2>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a video to upload">
+      <strong>Drop your video here</strong>
+      <span>or click to choose a file (MP4, MOV, M4V, MKV or WEBM)</span>
+      <div class="file" id="fname"></div>
+    </div>
+    <input type="file" id="file" accept="video/mp4,video/quicktime,video/x-m4v,video/x-matroska,video/webm,.mp4,.mov,.m4v,.mkv,.webm" hidden>
+
+    <div class="row">
+      <label>Clip duration
+        <select id="duration">
+          <option value="30-45">30–45 seconds</option>
+          <option value="45-60">45–60 seconds</option>
+          <option value="60-90" selected>60–90 seconds (recommended)</option>
+          <option value="90-120">90–120 seconds</option>
+        </select>
+      </label>
+      <label>Up to
+        <select id="clips">
+          <option value="1">1 clip</option>
+          <option value="3">3 clips</option>
+          <option value="5" selected>5 clips</option>
+          <option value="8">8 clips</option>
+          <option value="10">10 clips</option>
+        </select>
+      </label>
+      <button id="go" disabled>Upload &amp; create clips</button>
+    </div>
+    <p class="hint">Only clips that are genuinely gripping get made, so you may get fewer than you ask for.
+      Please use footage you have the rights to.</p>
+
+    <div class="status" id="status" aria-live="polite">
+      <div class="steps">
+        <span class="step" data-s="0">Upload</span>
+        <span class="step" data-s="1">Transcribe</span>
+        <span class="step" data-s="2">Find stories</span>
+        <span class="step" data-s="3">Edit clips</span>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="log" id="log"></div>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="res-h">
+    <div class="results-head">
+      <h2 id="res-h">Your clips</h2>
+      <a class="btn" id="zip" href="#">⬇ Download all (.zip)</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let file = null, poll = null;
+
+function pick(f) {
+  if (!f) return;
+  file = f;
+  $("fname").textContent = `${f.name} · ${(f.size / 1e6).toFixed(0)} MB`;
+  $("go").disabled = false;
+}
+$("drop").onclick = () => $("file").click();
+$("drop").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } };
+$("file").onchange = (e) => pick(e.target.files[0]);
+["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => {
+  e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => {
+  e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", (e) => pick(e.dataTransfer.files[0]));
+
+function steps(active, doneUpTo) {
+  document.querySelectorAll(".step").forEach((el) => {
+    const s = +el.dataset.s;
+    el.className = "step" + (s < doneUpTo ? " done" : s === active ? " on" : "");
+  });
+}
+function setBar(p) { $("bar").style.width = Math.max(0, Math.min(100, p)) + "%"; }
+
+$("go").onclick = () => {
+  if (!file) return;
+  $("go").disabled = true;
+  $("status").style.display = "block";
+  $("results").style.display = "none";
+  $("log").textContent = "Uploading…";
+  steps(0, 0); setBar(0);
+  const q = `duration=${$("duration").value}&clips=${$("clips").value}`;
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", `/api/upload?${q}`);
+  xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
+  xhr.upload.onprogress = (e) => { if (e.lengthComputable) setBar(e.loaded / e.total * 100); };
+  xhr.onload = () => {
+    let r = {};
+    try { r = JSON.parse(xhr.responseText); } catch (e) {}
+    if (xhr.status !== 200 || !r.id) {
+      $("log").innerHTML = `<span class="error">${r.error || "Upload failed."}</span>`;
+      $("go").disabled = false; return;
+    }
+    history.replaceState(null, "", `#${r.id}`);
+    watch(r.id);
+  };
+  xhr.onerror = () => { $("log").innerHTML = '<span class="error">Upload failed. Is Clipper still running?</span>'; $("go").disabled = false; };
+  xhr.send(file);
+};
+
+function stageOf(log) {
+  const t = log.join("\n");
+  if (/Step 3\/3/.test(t)) return 3;
+  if (/Step 2\/3/.test(t)) return 2;
+  return 1;
+}
+function progress(log, stage) {
+  if (stage === 1) {
+    const m = [...log.join("\n").matchAll(/transcribing… *(\d+)%/g)].pop();
+    return m ? +m[1] : 2;
+  }
+  if (stage === 3) {
+    const m = [...log.join("\n").matchAll(/Clip (\d+)\/(\d+)/g)].pop();
+    return m ? ((+m[1] - 1) / +m[2]) * 100 + 10 : 5;
+  }
+  return 50;
+}
+
+function watch(id) {
+  clearInterval(poll);
+  $("status").style.display = "block";
+  const tick = async () => {
+    let j;
+    try { j = await (await fetch(`/api/job/${id}`)).json(); } catch (e) { return; }
+    if (j.error === "not found") { clearInterval(poll); return; }
+    const stage = j.state === "done" ? 4 : stageOf(j.log);
+    steps(stage, stage);
+    setBar(j.state === "done" ? 100 : progress(j.log, stage));
+    $("log").textContent = j.log.filter((l) => !l.startsWith("Traceback")).slice(-6).join("\n");
+    if (j.state === "failed") {
+      clearInterval(poll);
+      $("log").innerHTML += `\n<span class="error">Something went wrong: ${j.error}</span>`;
+      $("go").disabled = !file;
+    }
+    if (j.state === "done") {
+      clearInterval(poll);
+      $("go").disabled = !file;
+      show(j);
+    }
+  };
+  tick();
+  poll = setInterval(tick, 1500);
+}
+
+function show(j) {
+  const grid = $("grid");
+  grid.innerHTML = "";
+  $("results").style.display = "block";
+  if (j.note) $("log").innerHTML += `\n<span class="note">${j.note}</span>`;
+  $("zip").style.display = (j.clips && j.clips.length) ? "" : "none";
+  $("zip").href = `/zip/${j.id}`;
+  (j.clips || []).forEach((c, i) => {
+    const url = `/clip/${j.id}/${encodeURIComponent(c.file)}`;
+    const el = document.createElement("article");
+    el.className = "clip";
+    el.innerHTML = `
+      <video src="${url}" controls playsinline preload="metadata"></video>
+      <div>
+        <b></b>
+        <p class="hookline"></p>
+        <a class="btn" href="${url}?download=1" download>⬇ Download clip ${i + 1}</a>
+      </div>`;
+    el.querySelector("b").textContent = c.title || c.file;
+    el.querySelector(".hookline").textContent = c.hook ? `Opens with: “${c.hook}”` : "";
+    grid.appendChild(el);
+  });
+}
+
+if (location.hash.length > 1) watch(location.hash.slice(1));
+</script>
+</body>
+</html>

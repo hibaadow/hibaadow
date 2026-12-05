@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Automatically pick the most gripping moments and write a clip plan.
+"""Pick the most gripping *stories* in a transcript and write a clip plan.
 
-Runs entirely offline from transcript.json + energy.json (see transcribe.py).
+Rules this follows:
+  * every clip is ONE continuous stretch of the source. Sentences are never
+    reordered or stitched together from different places, so the original
+    context is preserved. Inside the stretch, only pauses and "um/uh" are trimmed.
+  * the stretch starts at the beginning of a thought (never on an answer whose
+    question was cut off) and ends on a completed beat
+  * a stretch is judged as a story, not by its keywords:
+      - opening: does an early line grab you (question, accusation, reveal)?
+      - escalation: does tension rise through the clip?
+      - payoff: is there a big moment in the final 40%?
+      - exchange: real back-and-forth (question → answer, reactions)?
+      - delivery: loudness spikes and fast speech (shouting, arguing, laughing)
+      - boring stretches (3+ flat sentences in a row) are penalised hard
+    Emotional keywords count, but are capped per sentence, so a keyword-stuffed
+    monologue can't win on vocabulary alone.
+  * quality bar: clips must clear an absolute tension level AND be close to the
+    best moment in the video. If only 2 moments are good, you get 2 clips.
+  * optional: if Ollama (a free, local AI) is running, it re-ranks the shortlist
+    as a story editor would, and writes a faithful hook title (see llm.py)
 
-How a moment is chosen:
-  * the transcript is split into sentences, and each sentence is scored for
-    emotionally loaded words, revelations ("the truth is…", "I found…"),
-    questions/accusations, exclamations, reactions ("what?!", "no way") and
-    loudness spikes (shouting, gasps, laughter)
-  * every run of whole sentences that edits down to 60–90 s is a candidate.
-    Candidates are ranked on density of tension, a strong opening, escalation
-    (second half hotter than the first) and a big payoff near the end
-  * the best non-overlapping windows win. Each gets a 1.5–3 s cold-open hook
-    cut from its hottest line, plus an on-screen hook title
-
-Usage: python3 autoplan.py WORKDIR OUT_clips.json [--clips 5]
+Usage: python3 autoplan.py WORKDIR OUT_clips.json [--clips 5] [--min 60 --max 90]
 """
 import json
 import os
@@ -25,24 +32,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import EMOTION, FILLERS, KEEP_GAP, MAX_GAP, clean, is_key, tighten  # noqa: E402
 
 REVEAL = set("""truth honestly secret secretly found admit admitted confess confessed
-realize realized realised apparently actually lied lie lying caught exposed reveal revealed
-truthfully swear knew""".split())
-CONFRONT = set("""you why how dare stop listen excuse seriously ridiculous unbelievable
-wrong fault blame shut leave""".split())
-REACT = {"what", "no", "oh", "wow", "wait", "omg", "god", "seriously", "really", "whoa"}
-WEAK_START = {"and", "but", "because", "or", "also", "then", "which"}
+realize realized realised apparently lied lie lying caught exposed reveal revealed
+truthfully swear knew pregnant""".split())
+NARRATIVE = ["and then", "that's when", "turns out", "found out", "all of a sudden",
+             "suddenly", "the next day", "i said", "he said", "she said", "they said", "told me",
+             "i asked", "she asked", "he asked", "i realized", "out of nowhere", "guess what",
+             "you know what", "the moment", "until", "finally"]
+OPENERS = ["have to tell you", "let me tell you", "can't believe", "cannot believe",
+           "won't believe", "listen to this", "guess what", "something happened",
+           "you know what happened", "the craziest thing", "never told anyone", "i need to tell you"]
+CONFRONT_WORDS = set("""ridiculous unbelievable liar lying blame fault disgusting
+pathetic selfish""".split())
+CONFRONT_PHRASES = ["how dare", "shut up", "excuse me", "are you serious", "you lied", "stop it",
+                    "listen to me", "get out", "don't you dare", "what is wrong with you",
+                    "what's wrong with you", "you never", "you always", "leave me alone"]
+REACT = {"what", "no", "oh", "wow", "wait", "omg", "god", "seriously", "really", "whoa", "huh"}
+WEAK_START = {"and", "but", "because", "or", "also", "then", "which", "so"}
 
-STORY_MIN, STORY_MAX = 56.0, 80.0     # story length; the hook adds ~2–3 s on top
-MAX_SPAN = 150.0                       # a clip never spans more than 2.5 min of source
+MIN_DENSITY = 5.0        # tension points per minute a clip must reach
+RELATIVE_BAR = 0.5       # …and at least this fraction of the best clip's score
+MAX_STORY_SPAN = 150.0   # safety cap on source length of one clip (s)
 
 TITLES = {
-    "confront": ["THIS GOT HEATED FAST…", "THINGS ESCALATED QUICKLY…",
-                 "THE MOMENT IT ALL BLEW UP…"],
-    "reveal": ["THE TRUTH FINALLY CAME OUT…", "NOBODY EXPECTED THIS ANSWER…",
-               "THEN THE SECRET CAME OUT…"],
-    "emotion": ["THIS PART BROKE EVERYONE…", "THE MOMENT IT GOT REAL…",
-                "YOU CAN HEAR THE PAIN…"],
-    "shock": ["NOBODY SAW THIS COMING…", "WAIT FOR IT…", "THE ROOM WENT SILENT…"],
+    "confront": ["THIS GOT HEATED FAST…", "THINGS ESCALATED QUICKLY…", "THE MOMENT IT ALL BLEW UP…"],
+    "reveal": ["THE TRUTH FINALLY CAME OUT…", "NOBODY EXPECTED THIS ANSWER…", "THEN THE SECRET CAME OUT…"],
+    "emotion": ["THE MOMENT IT GOT REAL…", "THIS PART HITS HARD…", "YOU CAN HEAR THE PAIN…"],
+    "story": ["WAIT FOR THE TWIST…", "THIS STORY TAKES A TURN…", "YOU WON'T SEE THE ENDING COMING…"],
     "default": ["WAIT FOR THE ENDING…", "WATCH TILL THE END…", "THIS CHANGED EVERYTHING…"],
 }
 SAD = {"cry", "crying", "sorry", "hurt", "love", "miss", "lost", "died", "death", "pain",
@@ -63,26 +78,33 @@ def sentences(words):
 
 def sentence_features(ws, energy, base):
     c = [clean(w["text"]) for w in ws]
+    low = " " + " ".join(c) + " "
     f = {
-        "emo": sum(x in EMOTION for x in c),
-        "rev": sum(x in REVEAL for x in c),
-        "con": sum(x in CONFRONT for x in c),
-        "react": sum(x in REACT for x in c[:3]),
+        "emo": min(2, sum(x in EMOTION for x in c)),
+        "rev": min(2, sum(x in REVEAL for x in c)),
+        "con": min(2, sum(x in CONFRONT_WORDS for x in c)
+                   + sum(f" {m} " in low for m in CONFRONT_PHRASES)),
+        "narr": min(2, sum(f" {m} " in low for m in NARRATIVE)),
+        "react": int(any(x in REACT for x in c[:2])),
+        "open": int(any(f" {m} " in low for m in OPENERS)),
         "q": int(ws[-1]["text"].endswith("?")),
         "ex": int(ws[-1]["text"].endswith("!")),
         "sad": sum(x in SAD for x in c),
     }
-    peak = max([energy.get(s, -70) for s in range(int(ws[0]["start"]), int(ws[-1]["end"]) + 1)])
+    span = range(int(ws[0]["start"]), int(ws[-1]["end"]) + 1)
+    peak = max(energy.get(s, -70) for s in span)
     f["loud"] = min(3.0, max(0.0, (peak - base - 4) / 3))
     dur = max(0.3, ws[-1]["end"] - ws[0]["start"])
     f["fast"] = 1 if len(ws) / dur > 3.3 else 0
-    f["score"] = (2 * f["emo"] + 2 * f["rev"] + 0.7 * f["con"] + 1.5 * f["react"]
-                  + 1.5 * f["q"] + 1.2 * f["ex"] + 1.5 * f["loud"] + 0.5 * f["fast"])
+    f["score"] = (1.2 * f["emo"] + 1.8 * f["rev"] + 1.0 * f["con"] + 1.0 * f["narr"]
+                  + 1.4 * f["react"] + 1.2 * f["q"] + 1.0 * f["ex"]
+                  + 1.8 * f["loud"] + 0.4 * f["fast"] + 2.0 * f["open"])
     return f
 
 
-def best_hook(sents, feats, words):
-    """Hottest 1.2–3.2 s phrase, preferring the later (payoff) part of the clip."""
+def best_hook(sents, feats):
+    """Hottest 1.2–3.2 s phrase from the later part of the clip. It's a flash-forward:
+    it plays again, in context, when the story reaches it."""
     best, n = None, len(sents)
     for k in range(min(2, n - 1), n):
         ws = sents[k]
@@ -97,27 +119,36 @@ def best_hook(sents, feats, words):
                 if d < 1.2:
                     continue
                 keys = sum(is_key(w["text"], set()) for w in ws[a:b + 1])
+                whole = 2.0 if (a == 0 or re.search(r"[.?!,]$", ws[a - 1]["text"])) else 0
                 punct = 1.5 if re.search(r"[.?!]$", ws[b]["text"]) else 0
-                s = (feats[k]["score"] + 1.5 * keys + punct) * late
+                s = (feats[k]["score"] + 1.0 * keys + punct + whole) * late
                 if best is None or s > best[0]:
-                    best = (s, ws[a]["start"] - 0.05, ws[b]["end"] + 0.12, k)
-    if best is None:     # fall back: first 2.5 s of the highest-scoring sentence
+                    best = (s, ws[a]["start"] - 0.05, ws[b]["end"] + 0.12)
+    if best is None:
         k = max(range(n), key=lambda i: feats[i]["score"])
-        best = (0, sents[k][0]["start"], min(sents[k][-1]["end"], sents[k][0]["start"] + 2.5), k)
+        best = (0, sents[k][0]["start"], min(sents[k][-1]["end"], sents[k][0]["start"] + 2.5))
     return [round(best[1], 3), round(best[2], 3)]
 
 
+def two_lines(t):
+    w = t.split()
+    if len(t) <= 14 or len(w) < 2:
+        return t
+    best = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))))
+    return " ".join(w[:best]) + "\n" + " ".join(w[best:])
+
+
 def title_for(feats, used):
-    tot = {k: sum(f[k] for f in feats) for k in ("con", "q", "rev", "sad", "emo", "loud")}
+    tot = {k: sum(f[k] for f in feats) for k in ("con", "q", "rev", "sad", "narr", "loud")}
     cats = []
-    if tot["con"] + tot["q"] >= 8 or tot["loud"] >= 6:
-        cats.append("confront")
     if tot["rev"] >= 2:
         cats.append("reveal")
+    if tot["narr"] >= 3:
+        cats.append("story")
+    if tot["con"] + tot["q"] >= 6 or tot["loud"] >= 6:
+        cats.append("confront")
     if tot["sad"] >= 2:
         cats.append("emotion")
-    if tot["emo"] >= 4:
-        cats.append("shock")
     cats.append("default")
     for c in cats + list(TITLES):
         for t in TITLES[c]:
@@ -125,15 +156,6 @@ def title_for(feats, used):
                 used.add(t)
                 return two_lines(t)
     return two_lines("WAIT FOR THE ENDING…")
-
-
-def two_lines(t):
-    """Balance a title over two lines (captions don't auto-wrap)."""
-    w = t.split()
-    if len(t) <= 14 or len(w) < 2:
-        return t
-    best = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))))
-    return " ".join(w[:best]) + "\n" + " ".join(w[best:])
 
 
 def slug(words, n=3):
@@ -147,7 +169,7 @@ def slug(words, n=3):
     return "_".join(seen[:n]) or "moment"
 
 
-def plan(work, n_clips=5):
+def plan(work, n_clips=5, dur_range=(60, 90), log=print, use_llm=True):
     words = [w for w in json.load(open(os.path.join(work, "transcript.json")))["words"]
              if w.get("type") == "word"]
     if not words:
@@ -157,120 +179,150 @@ def plan(work, n_clips=5):
     base = vals[len(vals) // 2] if vals else -30
     sents = sentences(words)
     feats = [sentence_features(s, energy, base) for s in sents]
-    # edited length of each sentence once pauses/fillers are trimmed
-    tdur = []
-    for s in sents:
-        ivs = tighten([s[0]["start"], s[-1]["end"]], s)
-        tdur.append(sum(b - a for a, b in ivs))
-    gaps = []      # silence kept between consecutive sentences after trimming
-    for i in range(len(sents) - 1):
-        g = sents[i + 1][0]["start"] - sents[i][-1]["end"]
-        gaps.append(g if g <= MAX_GAP else KEEP_GAP)
+    for k in range(len(sents) - 1):   # a question met with a charged answer = real exchange
+        if (feats[k]["q"] and sents[k + 1][0]["start"] - sents[k][-1]["end"] < 1.5
+                and feats[k + 1]["score"] >= 1.5):
+            feats[k]["score"] += 0.8
+            feats[k + 1]["score"] += 0.8
+    flat = [f["score"] < 1.5 for f in feats]      # small talk, filler, "yes", "okay"
 
-    total_speech = sum(tdur)
-    lo, hi = STORY_MIN, STORY_MAX
-    if total_speech < lo * 1.2:                    # short source: one clip of everything
-        lo, hi = min(20.0, total_speech * 0.6), total_speech + 1
+    tdur = [sum(b - a for a, b in tighten([s[0]["start"], s[-1]["end"]], s)) for s in sents]
+    gap_after = [sents[k + 1][0]["start"] - sents[k][-1]["end"] for k in range(len(sents) - 1)] + [9.9]
+    kept_gap = [g if g <= MAX_GAP else KEEP_GAP for g in gap_after]
 
-    # runs of 3+ consecutive flat sentences are "boring sections": skipped inside a clip
-    flat = [f["score"] < 0.5 for f in feats]
-    dull = [False] * len(sents)
-    k = 0
-    while k < len(sents):
-        if flat[k]:
-            e = k
-            while e < len(sents) and flat[e]:
-                e += 1
-            if e - k >= 3:
-                dull[k:e] = [True] * (e - k)
-            k = e
-        else:
-            k += 1
+    # story length budget: total = hook (~2.5 s) + story, plus ~3% padding from cuts
+    lo = (dur_range[0] - 3.5) / 1.03
+    hi = (dur_range[1] - 4.5) / 1.03
 
-    def candidates(strict):
-        cands = []
-        for i in range(len(sents)):
-            if dull[i] or (strict and feats[i]["score"] < 1):   # open on something gripping
-                continue
-            dur, best, keep = 0.0, None, []
-            for j in range(i, len(sents)):
-                if sents[j][-1]["end"] - sents[i][0]["start"] > MAX_SPAN:
-                    break
-                if dull[j]:
-                    continue
-                dur += tdur[j] + ((gaps[j - 1] if keep[-1] == j - 1 else KEEP_GAP) if keep else 0)
-                keep.append(j)
-                if dur > hi:
-                    break
-                if dur < lo or (strict and feats[j]["score"] < 0.5):   # end on a beat
-                    continue
-                sc = [feats[x]["score"] for x in keep]
-                m = len(sc)
-                density = sum(sc) / dur * 60
-                payoff = max(sc[int(m * 0.7):] or sc[-1:])
-                opening = sum(sc[:2])
-                half = m // 2 or 1
-                esc = sum(sc[half:]) / max(1, m - half) - sum(sc[:half]) / half
-                score = density + 0.8 * payoff + 0.4 * opening + 0.5 * max(0, esc)
-                if clean(sents[i][0]["text"]) in WEAK_START:
-                    score -= 3
-                score += 1 if re.search(r"[.?!]$", sents[j][-1]["text"]) else -1
-                if best is None or score > best[0]:
-                    best = (score, i, j, dur, list(keep))
-            if best:
-                cands.append(best)
-        return sorted(cands, key=lambda c: c[0], reverse=True)
-
-    picked = []
-    for strict in (True, False):         # relaxed pass only fills any missing clips
-        for c in candidates(strict):
-            if len(picked) == n_clips:
+    cands = []
+    for i in range(len(sents)):
+        if flat[i]:                      # never open on small talk
+            continue
+        prev_gap = gap_after[i - 1] if i else 9.9
+        # a story that begins right after a lull (flat talk) is a natural cold open
+        natural_start = prev_gap >= 0.6 or (i >= 2 and flat[i - 1] and flat[i - 2])
+        # starting on an answer whose question is cut off loses context
+        orphan_answer = i > 0 and sents[i - 1][-1]["text"].endswith("?") and prev_gap < 1.5
+        dur, best = 0.0, None
+        for j in range(i, len(sents)):
+            dur += tdur[j] + (kept_gap[j - 1] if j > i else 0)
+            if dur > hi or sents[j][-1]["end"] - sents[i][0]["start"] > MAX_STORY_SPAN:
                 break
-            a, b = sents[c[1]][0]["start"], sents[c[2]][-1]["end"]
-            if all(b + 3 < sents[p[1]][0]["start"] or a > sents[p[2]][-1]["end"] + 3
-                   for p in picked):
-                picked.append(c)
+            if dur < lo:
+                continue
+            sc = [f["score"] for f in feats[i:j + 1]]
+            m = len(sc)
+            density = sum(sc) / dur * 60
+            # tension per minute, softened so a complete story isn't beaten by
+            # a shorter, denser window that leaves out its setup or payoff
+            tension = sum(sc) * 60 / (dur * lo) ** 0.5
+            opening = max(sc[:3])
+            payoff = max(sc[int(m * 0.6):] or sc[-1:])
+            half = m // 2 or 1
+            esc = sum(sc[half:]) / max(1, m - half) - sum(sc[:half]) / half
+            runs, r = 0, 0
+            for fl in flat[i:j + 1]:
+                r = r + 1 if fl else 0
+                runs += r == 3
+            # low-tension sentences before the story gets going / after it's over
+            lead = next((x for x, v in enumerate(sc) if v >= 2), m)
+            tail = next((x for x, v in enumerate(reversed(sc)) if v >= 2), m)
+            if lead > 2 or tail > 3:      # padded with small talk: not a real story clip
+                continue
+            # the story is complete when small talk resumes right after it
+            complete = j + 2 >= len(sents) or (flat[j + 1] and flat[j + 2])
+            natural_end = bool(re.search(r"[.?!]$", sents[j][-1]["text"])) and gap_after[j] >= 0.5
+            score = (tension + 0.6 * opening + 0.8 * payoff + 0.6 * max(0, esc)
+                     - 2.5 * runs - 1.5 * lead - 1.0 * max(0, tail - 2)
+                     + (1.5 if natural_end else -1.5) + (2.5 if complete else 0)
+                     + (1.0 if natural_start else 0) - (3 if orphan_answer else 0)
+                     - (3 if clean(sents[i][0]["text"]) in WEAK_START else 0))
+            if best is None or score > best["score"]:
+                best = {"score": score, "i": i, "j": j, "dur": dur, "density": density}
+        if best:
+            cands.append(best)
+    cands.sort(key=lambda c: -c["score"])
+
+    # shortlist of non-overlapping candidates
+    short = []
+    for c in cands:
+        a, b = sents[c["i"]][0]["start"], sents[c["j"]][-1]["end"]
+        if all(b + 2 < sents[p["i"]][0]["start"] or a > sents[p["j"]][-1]["end"] + 2 for p in short):
+            short.append(c)
+        if len(short) >= max(n_clips * 2, 8):
+            break
+    if not short:
+        log("  No stretch of the right length was found. Try a shorter clip duration.")
+        return []
+
+    if use_llm:
+        try:
+            import llm
+            if llm.available():
+                log(f"  Local AI ({llm.model()}) is reviewing {len(short)} candidates…")
+                for c in short:
+                    text = " ".join(w["text"] for s in sents[c["i"]:c["j"] + 1] for w in s)
+                    r = llm.review(text)
+                    if r:
+                        c["llm"] = r
+                        c["score"] = r["score"] * 4 + c["score"] * 0.3   # AI rating dominates
+        except Exception as e:  # never let the optional AI break the pipeline
+            log(f"  (local AI skipped: {e})")
+
+    short.sort(key=lambda c: -c["score"])
+    top = short[0]["score"]
+    picked = []
+    for c in short:
+        ok = c["density"] >= MIN_DENSITY and c["score"] >= RELATIVE_BAR * top
+        if "llm" in c:
+            ok = ok and c["llm"]["score"] >= 6 and c["llm"].get("standalone", True)
+        if ok and len(picked) < n_clips:
+            picked.append(c)
+    if len(picked) < n_clips:
+        log(f"  Only {len(picked)} moment(s) were strong enough. Skipping weaker ones "
+            f"rather than making boring clips.")
 
     clips, used = [], set()
-    for k, (score, i, j, dur, keep) in enumerate(picked, 1):
-        ss, ff = [sents[x] for x in keep], [feats[x] for x in keep]
+    for k, c in enumerate(picked, 1):
+        ss, ff = sents[c["i"]:c["j"] + 1], feats[c["i"]:c["j"] + 1]
         ws = [w for s in ss for w in s]
-        hook = best_hook(ss, ff, ws)
-        emo = []
+        hook = best_hook(ss, ff)
+        sc = sorted(f["score"] for f in ff)
+        thr = max(3.0, sc[int(len(sc) * 0.7)])
+        emphasis = [[s[0]["start"], s[-1]["end"]] for s, f in zip(ss, ff) if f["score"] >= thr]
+        kw = []
         for w in ws:
-            c = clean(w["text"])
-            if (c in EMOTION or c in REVEAL) and c not in emo:
-                emo.append(c)
-        segs = []
-        for x in keep:      # merge consecutive kept sentences into segments
-            st = sents[x][0]["start"] - 0.1
-            nxt = sents[x + 1][0]["start"] - 0.02 if x + 1 < len(sents) else 1e9
-            en = min(sents[x][-1]["end"] + 0.3, nxt)
-            if segs and segs[-1][2] == x - 1:
-                segs[-1][1], segs[-1][2] = en, x
-            else:
-                segs.append([st, en, x])
+            x = clean(w["text"])
+            if (x in EMOTION or x in REVEAL) and x not in kw:
+                kw.append(x)
+        title = c.get("llm", {}).get("title") or title_for(ff, used)
+        nxt_start = sents[c["j"] + 1][0]["start"] - 0.02 if c["j"] + 1 < len(sents) else 1e9
         clips.append({
             "name": f"{k:02d}_{slug(ws)}",
-            "hook_title": title_for(ff, used),
+            "hook_title": title if "\n" in title else two_lines(title.upper()),
             "hook": hook,
-            "segments": [[round(max(0, x), 3), round(y, 3)] for x, y, _ in segs],
-            "keywords": emo[:8],
-            "score": round(score, 1),
-            "est_seconds": round(dur + hook[1] - hook[0], 1),
+            "segments": [[round(max(0, ss[0][0]["start"] - 0.1), 3),
+                          round(min(ss[-1][-1]["end"] + 0.3, nxt_start), 3)]],
+            "emphasis": [[round(a, 3), round(b, 3)] for a, b in emphasis],
+            "keywords": kw[:8],
+            "score": round(c["score"], 1),
+            "est_seconds": round(c["dur"] * 1.03 + hook[1] - hook[0] + 0.5, 1),
             "hook_text": " ".join(w["text"] for w in ws if hook[0] <= w["start"] and w["end"] <= hook[1]),
+            "why": c.get("llm", {}).get("reason", ""),
         })
     return clips
 
 
 def main():
     work, out = sys.argv[1], sys.argv[2]
-    n = int(sys.argv[sys.argv.index("--clips") + 1]) if "--clips" in sys.argv else 5
-    clips = plan(work, n)
+
+    def arg(k, d):
+        return type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
+    clips = plan(work, arg("--clips", 5), (arg("--min", 60), arg("--max", 90)))
     with open(out, "w") as f:
         json.dump(clips, f, indent=2)
     for c in clips:
-        print(f"  {c['name']}: {c['segments'][0][0]:.0f}s–{c['segments'][-1][1]:.0f}s "
+        print(f"  {c['name']}: {c['segments'][0][0]:.0f}s–{c['segments'][0][1]:.0f}s "
               f"(~{c['est_seconds']:.0f}s)  hook: \"{c['hook_text']}\"")
 
 
