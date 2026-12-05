@@ -49,7 +49,7 @@ CONFRONT_PHRASES = ["how dare", "shut up", "excuse me", "are you serious", "you 
 REACT = {"what", "no", "oh", "wow", "wait", "omg", "god", "seriously", "really", "whoa", "huh"}
 WEAK_START = {"and", "but", "because", "or", "also", "then", "which", "so"}
 
-MIN_DENSITY = 5.0        # tension points per minute a clip must reach
+MIN_DENSITY = 3.0        # absolute floor of tension points per minute
 RELATIVE_BAR = 0.5       # …and at least this fraction of the best clip's score
 MAX_STORY_SPAN = 150.0   # safety cap on source length of one clip (s)
 
@@ -58,6 +58,8 @@ TITLES = {
     "reveal": ["THE TRUTH FINALLY CAME OUT…", "NOBODY EXPECTED THIS ANSWER…", "THEN THE SECRET CAME OUT…"],
     "emotion": ["THE MOMENT IT GOT REAL…", "THIS PART HITS HARD…", "YOU CAN HEAR THE PAIN…"],
     "story": ["WAIT FOR THE TWIST…", "THIS STORY TAKES A TURN…", "YOU WON'T SEE THE ENDING COMING…"],
+    "crowd": ["WAIT FOR THE ROOM'S REACTION…", "NOBODY EXPECTED THIS RESPONSE…",
+              "THE WHOLE ROOM REACTED…"],
     "default": ["WAIT FOR THE ENDING…", "WATCH TILL THE END…", "THIS CHANGED EVERYTHING…"],
 }
 SAD = {"cry", "crying", "sorry", "hurt", "love", "miss", "lost", "died", "death", "pain",
@@ -76,6 +78,34 @@ def sentences(words):
     return out
 
 
+EVENT_WORDS = {"laughter", "laughs", "laughing", "applause", "cheering", "cheers", "clapping",
+               "gasps", "gasp", "booing", "crowd", "audience"}
+
+
+def is_event(text):
+    """Whisper tags audience sounds like 'LAUGHTER', '(applause)' or '[Laughter]'."""
+    t = text.strip()
+    if re.fullmatch(r"[\[(].*[\])]", t):
+        return True
+    c = clean(t)
+    return c in EVENT_WORDS and (t.isupper() or t[:1] in "[(")
+
+
+_vader = None
+
+
+def intensity(text):
+    """Emotional intensity 0..1 from VADER (free, offline). 0 if not installed."""
+    global _vader
+    try:
+        if _vader is None:
+            from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
+            _vader = SentimentIntensityAnalyzer()
+        return abs(_vader.polarity_scores(text)["compound"])
+    except Exception:
+        return 0.0
+
+
 def sentence_features(ws, energy, base):
     c = [clean(w["text"]) for w in ws]
     low = " " + " ".join(c) + " "
@@ -90,6 +120,9 @@ def sentence_features(ws, energy, base):
         "q": int(ws[-1]["text"].endswith("?")),
         "ex": int(ws[-1]["text"].endswith("!")),
         "sad": sum(x in SAD for x in c),
+        "event": int(any(is_event(w["text"]) for w in ws)),
+        "feel": max(0.0, intensity(" ".join(w["text"] for w in ws)) - 0.3),
+        "crowd": 0.0,
     }
     span = range(int(ws[0]["start"]), int(ws[-1]["end"]) + 1)
     peak = max(energy.get(s, -70) for s in span)
@@ -98,8 +131,28 @@ def sentence_features(ws, energy, base):
     f["fast"] = 1 if len(ws) / dur > 3.3 else 0
     f["score"] = (1.2 * f["emo"] + 1.8 * f["rev"] + 1.0 * f["con"] + 1.0 * f["narr"]
                   + 1.4 * f["react"] + 1.2 * f["q"] + 1.0 * f["ex"]
-                  + 1.8 * f["loud"] + 0.4 * f["fast"] + 2.0 * f["open"])
+                  + 1.8 * f["loud"] + 0.4 * f["fast"] + 2.0 * f["open"]
+                  + 4.0 * f["feel"] + 2.0 * f["event"])
     return f
+
+
+def add_audience_reactions(sents, feats, energy, base):
+    """Laughter/applause right after a line means that line landed: a payoff.
+    Uses Whisper's event tags plus loud stretches with no speech in them."""
+    spoken = set()
+    for s in sents:
+        for w in s:
+            if not is_event(w["text"]):
+                spoken.update(range(int(w["start"]), int(w["end"]) + 1))
+    crowd = {t for t, v in energy.items() if v > base + 6 and t not in spoken}
+    for k, s in enumerate(sents):
+        end = s[-1]["end"]
+        nxt_event = any(feats[x]["event"] and sents[x][0]["start"] - end < 3.0
+                        for x in range(k + 1, min(k + 4, len(sents))))
+        loud_after = sum(1 for t in range(int(end), int(end) + 4) if t in crowd)
+        if not feats[k]["event"] and (nxt_event or loud_after >= 2):
+            feats[k]["crowd"] = 1.0
+            feats[k]["score"] += 3.5
 
 
 def best_hook(sents, feats):
@@ -110,9 +163,12 @@ def best_hook(sents, feats):
         ws = sents[k]
         late = 1.0 + 0.6 * (k / max(1, n - 1))
         for a in range(len(ws)):
-            if clean(ws[a]["text"]) in FILLERS or clean(ws[a]["text"]) in WEAK_START:
+            if (clean(ws[a]["text"]) in FILLERS or clean(ws[a]["text"]) in WEAK_START
+                    or is_event(ws[a]["text"])):
                 continue
             for b in range(a, len(ws)):
+                if is_event(ws[b]["text"]):
+                    break
                 d = ws[b]["end"] - ws[a]["start"]
                 if d > 3.2:
                     break
@@ -139,8 +195,8 @@ def two_lines(t):
 
 
 def title_for(feats, used):
-    tot = {k: sum(f[k] for f in feats) for k in ("con", "q", "rev", "sad", "narr", "loud")}
-    cats = []
+    tot = {k: sum(f[k] for f in feats) for k in ("con", "q", "rev", "sad", "narr", "loud", "crowd")}
+    cats = ["crowd"] if tot["crowd"] else []
     if tot["rev"] >= 2:
         cats.append("reveal")
     if tot["narr"] >= 3:
@@ -179,6 +235,7 @@ def plan(work, n_clips=5, dur_range=(60, 90), log=print, use_llm=True):
     base = vals[len(vals) // 2] if vals else -30
     sents = sentences(words)
     feats = [sentence_features(s, energy, base) for s in sents]
+    add_audience_reactions(sents, feats, energy, base)
     for k in range(len(sents) - 1):   # a question met with a charged answer = real exchange
         if (feats[k]["q"] and sents[k + 1][0]["start"] - sents[k][-1]["end"] < 1.5
                 and feats[k + 1]["score"] >= 1.5):
@@ -197,6 +254,9 @@ def plan(work, n_clips=5, dur_range=(60, 90), log=print, use_llm=True):
     cands = []
     for i in range(len(sents)):
         if flat[i]:                      # never open on small talk
+            continue
+        # only start at a real sentence boundary (never mid-sentence)
+        if i and not re.search(r"[.?!]$", sents[i - 1][-1]["text"]) and gap_after[i - 1] < 0.6:
             continue
         prev_gap = gap_after[i - 1] if i else 9.9
         # a story that begins right after a lull (flat talk) is a natural cold open
@@ -227,13 +287,15 @@ def plan(work, n_clips=5, dur_range=(60, 90), log=print, use_llm=True):
             # low-tension sentences before the story gets going / after it's over
             lead = next((x for x, v in enumerate(sc) if v >= 2), m)
             tail = next((x for x, v in enumerate(reversed(sc)) if v >= 2), m)
-            if lead > 2 or tail > 3:      # padded with small talk: not a real story clip
+            lead_s = sum(tdur[i:i + lead])
+            tail_s = sum(tdur[j - tail + 1:j + 1]) if tail else 0
+            if tail_s > max(12, 0.15 * dur):   # trails off after the payoff: not a clean ending
                 continue
             # the story is complete when small talk resumes right after it
             complete = j + 2 >= len(sents) or (flat[j + 1] and flat[j + 2])
             natural_end = bool(re.search(r"[.?!]$", sents[j][-1]["text"])) and gap_after[j] >= 0.5
             score = (tension + 0.6 * opening + 0.8 * payoff + 0.6 * max(0, esc)
-                     - 2.5 * runs - 1.5 * lead - 1.0 * max(0, tail - 2)
+                     - 2.5 * runs - 0.1 * lead_s - 0.1 * max(0, tail_s - 6)
                      + (1.5 if natural_end else -1.5) + (2.5 if complete else 0)
                      + (1.0 if natural_start else 0) - (3 if orphan_answer else 0)
                      - (3 if clean(sents[i][0]["text"]) in WEAK_START else 0))
@@ -271,9 +333,12 @@ def plan(work, n_clips=5, dur_range=(60, 90), log=print, use_llm=True):
 
     short.sort(key=lambda c: -c["score"])
     top = short[0]["score"]
+    # a clip must clearly stand out from this video's typical tension
+    video_density = sum(f["score"] for f in feats) / max(1.0, sum(tdur)) * 60
+    bar = max(MIN_DENSITY, 1.3 * video_density)
     picked = []
     for c in short:
-        ok = c["density"] >= MIN_DENSITY and c["score"] >= RELATIVE_BAR * top
+        ok = c["density"] >= bar and c["score"] >= RELATIVE_BAR * top
         if "llm" in c:
             ok = ok and c["llm"]["score"] >= 6 and c["llm"].get("standalone", True)
         if ok and len(picked) < n_clips:
@@ -307,7 +372,8 @@ def plan(work, n_clips=5, dur_range=(60, 90), log=print, use_llm=True):
             "keywords": kw[:8],
             "score": round(c["score"], 1),
             "est_seconds": round(c["dur"] * 1.03 + hook[1] - hook[0] + 0.5, 1),
-            "hook_text": " ".join(w["text"] for w in ws if hook[0] <= w["start"] and w["end"] <= hook[1]),
+            "hook_text": " ".join(w["text"] for w in ws if hook[0] <= w["start"] and w["end"] <= hook[1]
+                                  and not is_event(w["text"])),
             "why": c.get("llm", {}).get("reason", ""),
         })
     return clips

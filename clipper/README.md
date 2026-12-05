@@ -17,8 +17,11 @@ through Ollama. No accounts, no API keys, no paid services.
   - genuine back-and-forth
   - shouting, gasps and reactions
 
-  Small talk is penalised. If only two moments in a video are good, you get two clips,
-  never padding.
+  It also listens for **audience reactions**: laughter or applause after a line marks a
+  payoff. Emotional intensity is measured with VADER, a free offline sentiment model, so
+  plain-but-powerful lines like "I think it's wonderful" count. Small talk is penalised.
+  A clip must clearly stand out from the rest of its video. If only two moments are good,
+  you get two clips, never padding.
 - **Original context preserved.** Each clip is one continuous stretch of the source.
   Sentences are never reordered or stitched together from different places; only
   pauses and "um/uh" are trimmed.

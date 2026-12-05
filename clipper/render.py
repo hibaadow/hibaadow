@@ -31,8 +31,8 @@ sys.path.insert(0, HERE)
 import reframe  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-MAX_GAP = 0.35        # longest silence allowed between words (s)
-KEEP_GAP = 0.12       # silence kept where a longer one was cut (s)
+MAX_GAP = 0.6         # pauses up to this long are kept as-is (natural rhythm)
+KEEP_GAP = 0.3        # longer dead air is shortened to this, never removed entirely
 PAD = 0.06            # padding around words at interval edges (s)
 FILLERS = {"um", "uh", "uhm", "erm", "er", "ah", "hmm", "mm", "umm", "uhh"}
 FONT = "Montserrat Black"
@@ -86,6 +86,18 @@ def clean(t):
     return re.sub(r"[^\w']", "", t.lower())
 
 
+SOUND_TAGS = {"laughter", "laughs", "laughing", "applause", "cheering", "cheers", "clapping",
+              "gasps", "gasp", "booing", "music", "crowd", "audience", "inaudible", "crosstalk"}
+
+
+def is_sound_tag(text):
+    """Whisper's audio-event tags ('LAUGHTER', '(applause)'): kept in the audio, not captioned."""
+    t = text.strip()
+    if re.fullmatch(r"[\[(].*[\])]", t):
+        return True
+    return clean(t) in SOUND_TAGS and (t.isupper() or t[:1] in "[(")
+
+
 # ───────────────────── 1. keep-intervals ─────────────────────
 
 def tighten(seg, words):
@@ -133,7 +145,8 @@ def remap_words(ivs, words):
     out, t0 = [], 0.0
     for a, b in ivs:
         for w in words:
-            if w["start"] >= a - 0.02 and w["end"] <= b + 0.05 and clean(w["text"]) not in FILLERS:
+            if (w["start"] >= a - 0.02 and w["end"] <= b + 0.05 and clean(w["text"]) not in FILLERS
+                    and not is_sound_tag(w["text"])):
                 out.append({"text": w["text"], "start": t0 + max(0, w["start"] - a),
                             "end": t0 + min(b, w["end"]) - a})
         t0 += b - a
@@ -328,6 +341,8 @@ def render_clip(src, clip, words, work, outdir, log=print):
     # ffmpeg filter args break on spaces/colons in paths: run inside tmp with relative names
     shutil.copytree(os.path.join(HERE, "fonts"), os.path.join(tmp, "fonts"), dirs_exist_ok=True)
     vf = "ass=subs.ass:fontsdir=fonts"
+    if sh < 900:        # low-res source enlarged a lot: light sharpening before subtitles
+        vf = "unsharp=5:5:0.6:5:5:0.0," + vf
     if story_start:     # quick white flash marks the jump from teaser to the story
         vf += (f",drawbox=enable='between(t,{story_start - 0.04:.3f},{story_start + 0.08:.3f})'"
                ":x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill")

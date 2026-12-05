@@ -78,11 +78,21 @@ def analyse(path, sw, sh, fps, speech, jumps, emph, log=print):
     def detect(img):
         net.setInput(cv2.dnn.blobFromImage(img, 1.0, (aw, ah), (104, 177, 123)))
         res = []
-        for d in net.forward()[0, 0]:
+        for d in sorted(net.forward()[0, 0], key=lambda d: -d[2]):   # most confident first
             if d[2] < 0.55:
                 continue
             x1, y1, x2, y2 = d[3] * aw, d[4] * ah, d[5] * aw, d[6] * ah
-            if x2 - x1 >= 12 and y2 - y1 >= 12:
+            if x2 - x1 < 12 or y2 - y1 < 12:
+                continue
+            # one face often yields several overlapping boxes: keep only the best one
+            dup = False
+            for (rx, ry, rw, rh) in res:
+                ix = max(0, min(x2, rx + rw) - max(x1, rx))
+                iy = max(0, min(y2, ry + rh) - max(y1, ry))
+                if ix * iy > 0.25 * min((x2 - x1) * (y2 - y1), rw * rh):
+                    dup = True
+                    break
+            if not dup:
                 res.append((x1, y1, x2 - x1, y2 - y1))
         return res
 
@@ -151,6 +161,8 @@ def analyse(path, sw, sh, fps, speech, jumps, emph, log=print):
     emph = np.resize(np.asarray(emph, bool), n) if len(emph) else np.zeros(n, bool)
 
     crop_w = sh * 9 / 16
+    # never enlarge more than ~2.6x overall: low-res sources get no extra face zoom
+    zmax = float(np.clip(2.6 * sh / H, 1.0, 1.3))
     mode = ["crop"] * n
     cx = np.full(n, sw / 2.0)
     cy = np.full(n, sh / 2.0)
@@ -254,9 +266,9 @@ def analyse(path, sw, sh, fps, speech, jumps, emph, log=print):
                 fh = max(P[pair[0]]["fh"][j], P[pair[1]]["fh"][j])
                 span = (max(P[t]["cx"][j] + P[t]["fw"][j] for t in pair)
                         - min(P[t]["cx"][j] - P[t]["fw"][j] for t in pair))
-                tz[j] = min(np.clip(0.20 * sh / fh, 1.0, 1.3), max(1.0, crop_w / max(span, 1)))
+                tz[j] = min(np.clip(0.20 * sh / fh, 1.0, zmax), max(1.0, crop_w / max(span, 1)))
             else:
-                tz[j] = np.clip(0.20 * sh / P[spk[j]]["fh"][j], 1.0, 1.3)
+                tz[j] = np.clip(0.20 * sh / P[spk[j]]["fh"][j], 1.0, zmax)
         # virtual camera: hard cut for big jumps, eased deadzone otherwise
         curx, cury, curz = tx[0], ty[0], tz[0]
         for j in range(L):
