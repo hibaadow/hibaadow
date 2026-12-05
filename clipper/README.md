@@ -1,55 +1,125 @@
-# clipper — long video → viral vertical clips
+# Clipper: long video in, viral vertical clips out
 
-Turns one long, authorised source video into 60–90 s, 1080×1920 TikTok/Reels/Shorts
-clips with a cold-open hook, jump-cut pacing, face-tracked 9:16 reframing and
-animated word-by-word captions (key words in yellow). Original voices and audio
-are kept: only loudness is normalised to −14 LUFS.
+Free, private and automatic. Everything runs on your Mac: FFmpeg for video,
+Whisper for subtitles, OpenCV for face tracking. No accounts, no API keys, no paid services.
 
-## Workflow
+Drop in a long video and get **5 finished TikTok/Reels/Shorts clips**:
+
+- **The 5 most gripping moments, picked automatically.** It looks for revelations,
+  confrontations, emotional reactions and twists.
+- **A 60–90 s story for each clip.** Each one opens with a **cold-open hook**: the hottest
+  line plays in the first 2 seconds under a bold title. Then it builds up and ends on a beat.
+- **Tight pacing.** Pauses, "um"/"uh" and boring stretches are cut out.
+- **Automatic 9:16 reframing.** The frame follows the speaker. When two people argue, it
+  switches to a top/bottom **split-screen**.
+- **Animated word-by-word subtitles**, with important words in **yellow**.
+- **The original voices and audio**, just levelled to TikTok loudness.
+- **1080 × 1920 MP4 files**, ready to upload.
+
+---
+
+## 1. Install (once, ~10 minutes)
+
+Open **Terminal** (press ⌘-Space, type "Terminal", then press Enter) and paste:
 
 ```bash
-./setup.sh                                         # deps + models (once)
-python3 transcribe.py source.mp4 work              # word-timed transcript + loudness
-python3 candidates.py work                         # ranked high-tension windows
-#  → read work/transcript.txt around the top windows, write clips.json
-python3 render.py source.mp4 work clips.json out   # renders out/*.mp4
-python3 render.py source.mp4 work clips.json out --only 03   # re-render one clip
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"   # skip if you already have Homebrew
+git clone -b claude/tiktok-clipping-account-0ni173 https://github.com/hibaadow/hibaadow.git ~/clipper-app
+cd ~/clipper-app/clipper
+./install.sh --autostart
 ```
 
-## clips.json
+This installs FFmpeg and Python and downloads the free speech model (~480 MB, once).
+It also creates a **Clipper** folder in your home folder, and `--autostart` keeps
+Clipper running in the background, even after a restart.
 
-```json
-[{
-  "name": "01_the_reveal",
-  "hook_title": "SHE HAD NO IDEA\nHE WAS LISTENING…",
-  "hook": [1234.2, 1236.4],
-  "segments": [[1180.0, 1215.5], [1222.0, 1262.0]],
-  "keywords": ["lied", "pregnant"]
-}]
+## 2. Provide the source video
+
+1. Get your **authorised** source video as an MP4 file (MOV, M4V, MKV and WEBM also work).
+2. Open Finder, press **⌘-Shift-H** (your home folder), then open **Clipper → Inbox**.
+3. **Drag the video into `Inbox`.** That's it.
+
+## 3. Collect your clips
+
+When the clips are ready, you get a Mac notification and the folder opens by itself:
+
+```
+Clipper/Clips/<your video name>/
+    01_<keywords>.mp4     ← best clip first
+    02_<keywords>.mp4
+    ...
+    clips.txt             ← hook, source timestamps and a ready-to-paste post caption for each clip
+    clips.json            ← the edit plan (optional tweaking, see below)
 ```
 
-* `hook`: a 1.5–3 s cold open, usually the payoff line or the loudest reaction,
-  played first, then a white flash cuts to the story.
-* `segments`: the story in order (setup → escalation → payoff). Pauses longer than
-  0.35 s and filler words (um, uh, …) are removed automatically.
-* `hook_title`: on-screen text for the first ~3 s.
-* `keywords`: extra words to highlight in yellow. Emotional words, numbers and
-  strong content words are highlighted automatically.
+The source video moves to `Inbox/Done`. If something goes wrong, it moves to
+`Inbox/Failed` with a `.log` file that explains why.
 
-## Reframing
+**How long does it take?** On an Apple Silicon Mac, a 1-hour video takes roughly
+15–25 minutes in total: transcription first, then about 1–2 minutes per clip.
 
-Each shot is analysed with OpenCV's DNN face detector:
+---
 
-* **one speaker** → a smooth virtual camera follows the face (deadzone + easing)
-* **two speakers too far apart for one crop** → stacked split-screen, captions on the divider
-* **groups / wide shots** → full frame on a blurred background
-* **no face** → centre crop
+## Other ways to run it
 
-Layout changes are held for at least 1 s, so the layout doesn't flicker.
+- **Without auto-start:** double-click **`Start Clipper`** in the Clipper folder and leave
+  that Terminal window open while it works.
+- **One video, from Terminal:**
+  ```bash
+  cd ~/clipper-app/clipper
+  ./clip ~/Downloads/my-video.mp4               # 5 clips
+  ./clip ~/Downloads/my-video.mp4 --clips 3     # a different number of clips
+  ```
 
-## Transcription engines
+## Tweaking a clip (optional)
 
-`transcribe.py` uses local faster-whisper (`models/whisper-small`) by default.
-`--engine elevenlabs` uses ElevenLabs Scribe instead: it adds speaker labels, which
-make `candidates.py` better at spotting back-and-forth arguments, but it uses
-ElevenLabs credits.
+Open `clips.json` in the clip folder in TextEdit. Change a `hook_title`, the `hook`
+times or the `segments` times (in seconds of the source video), or add `keywords` to
+highlight in yellow. Then re-render:
+
+```bash
+./clip ~/Clipper/Inbox/Done/my-video.mp4 --plan
+```
+
+The transcript is cached, so this goes straight to rendering.
+
+## Settings
+
+| Setting | How |
+|---|---|
+| More accurate subtitles (slower) | `CLIPPER_MODEL=medium ./clip video.mp4` |
+| Force a language | `CLIPPER_LANG=en ./clip video.mp4` |
+| Turn off auto-start | `launchctl unload ~/Library/LaunchAgents/com.clipper.watch.plist` |
+
+## How it picks moments
+
+`autoplan.py` splits the transcript into sentences and scores each one on these signals:
+
+- emotional words
+- revelations ("the truth is", "I found…")
+- accusations and questions
+- exclamations
+- reactions ("what?!", "no way")
+- loudness spikes (shouting, gasps, laughter)
+
+Runs of 3 or more flat sentences count as boring and are cut out of clips. Every 60–90 s
+stretch is then ranked by:
+
+- how dense the tension is
+- how strong the opening is
+- whether it escalates
+- whether it has a big payoff near the end
+
+The best non-overlapping stretches become clips, and each clip's hottest 1.5–3 s line
+becomes its cold-open hook.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `install.sh` | one-time setup |
+| `watch.py` | watches `~/Clipper/Inbox` |
+| `clip.py` | runs the whole pipeline for one video |
+| `transcribe.py` | local Whisper transcription with word timings |
+| `autoplan.py` | automatic moment picking, hooks and titles |
+| `render.py` | cutting, reframing, subtitles and export |

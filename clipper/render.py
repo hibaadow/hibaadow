@@ -134,10 +134,7 @@ def cut_concat(src, ivs, out):
                   f"afade=t=in:d={fade},afade=t=out:st={max(0, d - fade):.3f}:d={fade}[a{i}]")
         parts.append(f"[v{i}][a{i}]")
     fc.append("".join(parts) + f"concat=n={len(ivs)}:v=1:a=1[v][a]")
-    script = out + ".filter"
-    with open(script, "w") as f:
-        f.write(";\n".join(fc))
-    run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-filter_complex_script", script,
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-filter_complex", ";".join(fc),
          "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
          "-c:a", "pcm_s16le", out])
 
@@ -287,7 +284,7 @@ def split_frame(fr, faces, sw, sh):
         if cw > sw:
             cw = sw; ch = int(cw * (H / 2) / W)
         x0 = int(np.clip(cx - cw / 2, 0, sw - cw))
-        y0 = int(np.clip(cy - ch * 0.42, 0, sh - ch))
+        y0 = int(np.clip(cy - ch * 0.55, 0, sh - ch))   # face low enough to clear the title
         out[k * H // 2:(k + 1) * H // 2] = cv2.resize(fr[y0:y0 + ch, x0:x0 + cw], (W, H // 2),
                                                      interpolation=cv2.INTER_LANCZOS4)
     out[H // 2 - 3:H // 2 + 3] = 0                       # thin divider
@@ -359,7 +356,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         cur.append(w)
         nxt = words[i + 1] if i + 1 < len(words) else None
         brk = (len(cur) >= 3 or re.search(r"[.?!,]$", w["text"]) or nxt is None
-               or nxt["start"] - w["end"] > 0.3 or len(" ".join(x["text"] for x in cur)) > 16
+               or nxt["start"] - w["end"] > 0.3
+               or len(" ".join(x["text"] for x in cur + [nxt])) > 15
                or (story_start and w["start"] < story_start <= nxt["start"]))
         if brk:
             chunks.append(cur)
@@ -424,30 +422,37 @@ def render_clip(src, clip, words, work, outdir):
     build_ass(cap_words, dur, clip.get("hook_title"), clip.get("keywords", []), ass,
               story_start, ypos)
 
-    out = os.path.join(outdir, f"{name}.mp4")
+    out = os.path.abspath(os.path.join(outdir, f"{name}.mp4"))
+    # ffmpeg filter args break on spaces/colons in paths: run inside tmp with relative names
+    import shutil
+    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"),
+                    os.path.join(tmp, "fonts"), dirs_exist_ok=True)
     # quick white flash at the hook→story join
-    vf = (f"ass={ass}:fontsdir={os.path.dirname(os.path.abspath(__file__))}/fonts"
+    vf = ("ass=subs.ass:fontsdir=fonts"
           + (f",drawbox=enable='between(t,{story_start - 0.04:.3f},{story_start + 0.08:.3f})'"
              ":x=0:y=0:w=iw:h=ih:color=white@0.85:t=fill" if story_start else "")
           + ",format=yuv420p")
     enc = subprocess.Popen(
         ["ffmpeg", "-loglevel", "error", "-y",
          "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-         "-i", edit, "-map", "0:v", "-map", "1:a",
+         "-i", os.path.abspath(edit), "-map", "0:v", "-map", "1:a",
          "-vf", vf,
          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-profile:v", "high",
          "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-movflags", "+faststart", "-shortest", out],
-        stdin=subprocess.PIPE)
+        stdin=subprocess.PIPE, cwd=tmp)
     for i, fr in enumerate(read_frames(edit, sw, sh)):
         j = min(i, len(centers) - 1)
         enc.stdin.write(reframe_frame(fr, centers[j], layout[j], sw, sh, faces2[:, j]).tobytes())
     enc.stdin.close()
     enc.wait()
     if enc.returncode:
-        raise SystemExit(f"encode failed for {name}")
+        raise RuntimeError(f"encode failed for {name}")
+    if not os.environ.get("CLIPPER_KEEP_TEMP"):
+        shutil.rmtree(tmp, ignore_errors=True)
     print(f"[{name}] → {out}")
+    return out
 
 
 def main():
