@@ -5,11 +5,14 @@
   python3 server.py --no-open  → don't open a browser (used by auto-start)
 
 Runs only on this computer (127.0.0.1); nothing is uploaded to the internet.
+Phone mode (switched on from the page, off by default) also lets phones on the same Wi-Fi
+use it, after entering a PIN.
 """
 import json
 import os
 import re
 import shutil
+import socket
 import sys
 import threading
 import time
@@ -22,6 +25,7 @@ from urllib.parse import parse_qs, quote, unquote, urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from clip import CLIPPER_HOME, process  # noqa: E402
+import phone  # noqa: E402
 
 PORT = int(os.environ.get("CLIPPER_PORT", "8765"))
 UPLOADS = os.path.join(CLIPPER_HOME, "Uploads")
@@ -89,9 +93,69 @@ def run_job(job):
         save_job(job)
 
 
+def busy():
+    return any(j.get("state") in ("queued", "working") for j in JOBS.values())
+
+
+def restart():
+    """Re-launch the server so it listens on the new address (phone mode on/off)."""
+    time.sleep(0.6)
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), "--no-open"])
+
+
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "[::1]")
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    # ---- who is asking -------------------------------------------------
+    def ip(self):
+        return self.client_address[0]
+
+    def from_mac(self):
+        """A request from this Mac's own browser (never a web page pretending to be one)."""
+        if not phone.is_loopback(self.ip()):
+            return False
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].lower()
+        return host in LOCAL_HOSTS          # blocks DNS-rebinding tricks
+
+    def from_phone(self):
+        return (phone.enabled() and not phone.is_loopback(self.ip())
+                and phone.is_private(self.ip()))
+
+    def authorised(self):
+        if self.from_mac():
+            return True
+        return self.from_phone() and phone.session_ok(self.headers.get("Cookie"))
+
+    def send_page(self, name, code=200):
+        body = open(os.path.join(HERE, name), "rb").read()
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def redirect(self, where):
+        self.send_response(303)
+        self.send_header("Location", where)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def gate(self, path):
+        """Return True when the request may go on; otherwise answer it here."""
+        if self.authorised():
+            return True
+        if not (self.from_mac() or self.from_phone()):
+            self.send_error(403)
+        elif path in ("", "/"):
+            self.redirect("/login")
+        else:
+            self.send_json({"error": "Enter your PIN first.", "login": True}, 401)
+        return False
 
     def send_json(self, obj, code=200):
         body = json.dumps(obj).encode()
@@ -104,11 +168,28 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         parts = [unquote(p) for p in u.path.strip("/").split("/") if p]
+        if parts == ["login"]:
+            if self.authorised():
+                return self.redirect("/")
+            if not self.from_phone():
+                return self.send_error(403)
+            return self.send_page("login.html")
+        if not self.gate(u.path):
+            return
         if not parts:
-            body = open(os.path.join(HERE, "ui.html"), "rb").read()
+            self.send_page("ui.html")
+        elif parts == ["api", "phone"] and self.from_mac():
+            st = phone.settings()
+            self.send_json({"enabled": phone.enabled(), "pin": st["pin"], "busy": busy()}
+                           | phone.addresses(PORT))
+        elif parts == ["api", "phone", "qr.svg"] and self.from_mac():
+            url = phone.addresses(PORT)["ip_url"] or phone.addresses(PORT)["name_url"] or ""
+            svg = phone.qr_svg(url)
+            body = svg.encode() if isinstance(svg, str) else svg
             self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", "image/svg+xml")
             self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(body)
         elif parts[0] == "api" and len(parts) == 3 and parts[1] == "job":
@@ -193,15 +274,59 @@ class Handler(BaseHTTPRequestHandler):
         threading.Thread(target=run_job, args=(job,), daemon=True).start()
         self.send_json({"id": jid})
 
+    def read_json(self, limit=1 << 16):
+        n = int(self.headers.get("Content-Length", 0) or 0)
+        if n > limit:
+            return {}
+        try:
+            return json.loads(self.rfile.read(n) or b"{}")
+        except ValueError:
+            return {}
+
     def do_POST(self):
         u = urlparse(self.path)
         q = parse_qs(u.query)
+        # Every real request from Clipper's page carries this header. Other websites can't
+        # add it without the browser asking first (and Clipper never says yes).
+        if self.headers.get("X-Clipper") != "1":
+            return self.send_error(403)
+        if u.path == "/api/login":
+            if not self.from_phone():
+                return self.send_error(403)
+            wait = phone.locked_for(self.ip())
+            if wait:
+                return self.send_json({"error": f"Too many wrong PINs. Try again in {(wait + 59) // 60} min."}, 429)
+            token = phone.check_pin(self.ip(), self.read_json().get("pin", ""))
+            if not token:
+                return self.send_json({"error": "Wrong PIN. Check the Clipper page on your Mac."}, 401)
+            body = b'{"ok": true}'
+            self.send_response(200)
+            self.send_header("Set-Cookie", f"{phone.COOKIE}={token}; Path=/; Max-Age=31536000; "
+                                           "HttpOnly; SameSite=Strict")
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
+        if u.path == "/api/phone":
+            if not self.from_mac():
+                return self.send_error(403)
+            body = self.read_json()
+            if body.get("new_pin"):
+                return self.send_json({"pin": phone.new_pin()})
+            on = bool(body.get("enabled"))
+            if on == phone.enabled():
+                return self.send_json({"enabled": on})
+            if busy():
+                return self.send_json({"error": "Wait until the current video has finished."}, 409)
+            phone.set_enabled(on)
+            self.send_json({"enabled": on, "restarting": True})
+            threading.Thread(target=restart, daemon=True).start()
+            return
+        if not self.gate(u.path):
+            return
         if u.path == "/api/link":
             import fetch
-            try:
-                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-            except ValueError:
-                body = {}
+            body = self.read_json()
             url = str(body.get("url", "")).strip()
             if not fetch.is_url(url):
                 return self.send_json({"error": "Paste a full link, starting with https://"}, 400)
@@ -233,12 +358,38 @@ class Handler(BaseHTTPRequestHandler):
         self.start_job(jid, q, os.path.splitext(name)[0], source=src)
 
 
+class DualStackServer(ThreadingHTTPServer):
+    address_family = socket.AF_INET6
+    daemon_threads = True
+
+    def server_bind(self):
+        self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        super().server_bind()
+
+
+class LocalServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+
+def make_server(on_wifi):
+    if not on_wifi:
+        return LocalServer(("127.0.0.1", PORT), Handler)
+    try:
+        return DualStackServer(("::", PORT), Handler)   # Wi-Fi + this Mac, IPv4 and IPv6
+    except OSError:
+        return LocalServer(("0.0.0.0", PORT), Handler)
+
+
 def main():
     os.makedirs(UPLOADS, exist_ok=True)
     load_jobs()
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    srv = make_server(phone.enabled())
     url = f"http://localhost:{PORT}"
     print(f"Clipper is running at {url}  (Ctrl+C to stop)", flush=True)
+    if phone.enabled():
+        a = phone.addresses(PORT)
+        print(f"Phone mode is on: open {a['name_url'] or a['ip_url']} on your phone "
+              f"(same Wi-Fi), PIN {phone.settings()['pin']}", flush=True)
     if "--no-open" not in sys.argv:
         import webbrowser
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()

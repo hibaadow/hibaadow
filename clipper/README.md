@@ -90,6 +90,30 @@ the clips' own resolution.
 15–25 minutes: transcription first, then 1–2 minutes per clip. That's an estimate,
 not yet timed on a Mac.
 
+## 3. Use it from your phone (optional)
+
+Your phone sends links and videos to your Mac, and the Mac does the editing.
+
+1. On your **Mac**, open http://localhost:8765, scroll down to **Use Clipper from your phone**
+   and switch it **On**. The first time, your Mac may ask whether Python may accept
+   incoming connections: click **Allow**.
+2. Connect your phone to the **same Wi-Fi** as your Mac.
+3. Point the phone's camera at the QR code (or type the address shown), then enter the
+   6-digit **PIN** shown on the Mac.
+4. Paste a YouTube link (YouTube app → Share → Copy link), or choose a video from Photos.
+5. When the clips are ready, tap **Save clip**, then **Share → Save Video** to put it
+   in Photos, ready for TikTok.
+
+Tips:
+- In Safari, tap **Share → Add to Home Screen** for a Clipper icon.
+- Keep the page open while a video uploads from your phone. After that the Mac works on its
+  own; find the results later under **Recent videos**.
+- Your Mac must be awake. To stop it sleeping while plugged in: System Settings → Battery →
+  Options → "Prevent automatic sleeping when the display is off".
+- Only devices on your own network, with the PIN, can get in. **Change PIN** signs every
+  phone out. Switch phone mode off and Clipper only accepts connections from the Mac again.
+- It works on your home Wi-Fi, not over mobile data.
+
 ---
 
 ## Other ways to run it
@@ -142,4 +166,5 @@ Then re-render without re-picking:
 | `autoplan.py` | picks stories, hooks and titles (`llm.py` adds the optional AI review) |
 | `reframe.py` | speaker tracking, split-screen, zooms |
 | `render.py` | cutting, safe-zone subtitles, export |
+| `phone.py` + `login.html` | phone mode: Wi-Fi access, PIN and sign-in |
 | `watch.py` | optional drop-folder mode |

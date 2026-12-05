@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clipper">
+<meta name="theme-color" content="#ff3b5c">
 <title>Clipper</title>
 <style>
   :root {
@@ -67,6 +70,47 @@
   input[type=url]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; margin: 18px 0 12px; }
   .or::before, .or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  .phone { margin-top: 28px; display: none; }
+  .phone h2, .recent h2 { margin: 0 0 6px; font-size: 20px; }
+  .phone-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .phone-body { display: none; gap: 24px; align-items: center; margin-top: 18px; flex-wrap: wrap; }
+  .phone-body.on { display: flex; }
+  .qr { width: 180px; height: 180px; background: #fff; border-radius: 12px; padding: 6px; flex: none; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .pin { font: 700 34px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; }
+  .addr { font-weight: 650; word-break: break-all; }
+  .small { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  .switch { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; cursor: pointer; }
+  .switch input { width: 46px; height: 28px; appearance: none; -webkit-appearance: none; border-radius: 99px;
+                  background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+                         border-radius: 50%; background: #fff; transition: left .15s; box-shadow: 0 1px 2px #0003; }
+  .switch input:checked { background: var(--ok); }
+  .switch input:checked::after { left: 21px; }
+  .switch input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .recent { margin-top: 28px; display: none; }
+  .recent ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .recent li a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 2px;
+                 border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .recent li span { color: var(--muted); font-size: 14px; flex: none; }
+  .save-hint { font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
+  @media (max-width: 600px) {
+    main { padding: 20px 14px calc(40px + env(safe-area-inset-bottom)); }
+    header { flex-direction: column; gap: 2px; margin-bottom: 16px; }
+    header p { font-size: 14px; }
+    .card { padding: 18px 16px; border-radius: 14px; }
+    .row label, select, #go { width: 100%; min-width: 0; }
+    #go { justify-content: center; padding: 15px; font-size: 17px; }
+    input[type=url], select { font-size: 16px; }      /* stops iPhone zooming in */
+    .drop { padding: 22px 12px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .clip div { padding: 10px; }
+    .clip .btn { padding: 11px 8px; font-size: 14px; }
+  }
+  .mob { display: none !important; }
+  body.touch .mob { display: block !important; }
+  body.touch span.mob { display: inline !important; }
+  body.touch .desk { display: none !important; }
   .sr { position: absolute; left: -9999px; }
 </style>
 </head>
@@ -74,7 +118,7 @@
 <main>
   <header>
     <h1>✂️ Clipper</h1>
-    <p>Long video in, vertical clips out. Free and private: everything runs on this computer.</p>
+    <p>Long video in, vertical clips out. Free and private: <span class="desk">everything runs on this computer.</span><span class="mob">your Mac does all the work.</span></p>
   </header>
 
   <section class="card" aria-labelledby="up-h">
@@ -86,8 +130,10 @@
     </form>
     <div class="or"><span>or upload a video file</span></div>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a video to upload">
-      <strong>Drop your video here</strong>
-      <span>or click to choose a file (MP4, MOV, M4V, MKV or WEBM)</span>
+      <strong class="desk">Drop your video here</strong>
+      <span class="desk">or click to choose a file (MP4, MOV, M4V, MKV or WEBM)</span>
+      <strong class="mob">Choose a video</strong>
+      <span class="mob">from Photos or Files</span>
       <div class="file" id="fname"></div>
     </div>
     <input type="file" id="file" accept="video/mp4,video/quicktime,video/x-m4v,video/x-matroska,video/webm,.mp4,.mov,.m4v,.mkv,.webm" hidden>
@@ -126,6 +172,8 @@
       <div class="bar"><i id="bar"></i></div>
       <div class="log" id="log"></div>
     </div>
+    <p class="hint mob" id="keepopen">On a phone, keep this page open until the upload has finished.
+      After that, your Mac does the work, and you can come back any time under “Recent videos”.</p>
   </section>
 
   <section class="results" id="results" aria-labelledby="res-h">
@@ -135,11 +183,49 @@
     </div>
     <div class="grid" id="grid"></div>
   </section>
+
+  <section class="card recent" id="recent" aria-labelledby="rec-h">
+    <h2 id="rec-h">Recent videos</h2>
+    <ul id="recent-list"></ul>
+  </section>
+
+  <section class="card phone" id="phone" aria-labelledby="ph-h">
+    <div class="phone-head">
+      <div>
+        <h2 id="ph-h">📱 Use Clipper from your phone</h2>
+        <p class="small">Your phone sends links and videos to this Mac, and the Mac does the editing.
+          Only devices on your Wi-Fi with the PIN can get in.</p>
+      </div>
+      <label class="switch"><input type="checkbox" id="phone-on" role="switch"> <span id="phone-state">Off</span></label>
+    </div>
+    <div class="phone-body" id="phone-body">
+      <div class="qr"><img id="qr" alt="QR code with Clipper's phone address"></div>
+      <div>
+        <p class="small">1. Connect your phone to the same Wi-Fi as this Mac.</p>
+        <p class="small">2. Point your phone's camera at the code, or open:</p>
+        <p class="addr" id="addr"></p>
+        <p class="small">3. Enter this PIN:</p>
+        <p class="pin" id="pin"></p>
+        <p class="small"><a href="#" id="newpin">Change PIN</a> (this signs out every phone)</p>
+        <p class="small">Tip: in Safari, tap Share → Add to Home Screen to get a Clipper app icon.</p>
+        <p class="small">Your Mac needs to stay awake and connected while Clipper works.</p>
+      </div>
+    </div>
+    <p class="small error" id="phone-err"></p>
+  </section>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
 let file = null, poll = null;
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (TOUCH) document.body.classList.add("touch");
+async function api(url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { "X-Clipper": "1", ...(opts.headers || {}) } });
+  if (r.status === 401) { location.href = "/login"; throw new Error("login"); }
+  return r;
+}
 
 const linkOk = () => /^https?:\/\/\S+$/i.test($("link").value.trim());
 function ready() { $("go").disabled = !(file || linkOk()); }
@@ -176,6 +262,7 @@ function setBar(p) { $("bar").style.width = Math.max(0, Math.min(100, p)) + "%";
 function started(xhr) {
   let r = {};
   try { r = JSON.parse(xhr.responseText); } catch (e) {}
+  if (xhr.status === 401) { location.href = "/login"; return; }
   if (xhr.status !== 200 || !r.id) {
     $("log").innerHTML = "";
     const err = document.createElement("span");
@@ -198,6 +285,7 @@ $("go").onclick = () => {
   if (!file) {
     $("log").textContent = "Fetching the video…";
     xhr.open("POST", `/api/link?${q}`);
+    xhr.setRequestHeader("X-Clipper", "1");
     xhr.setRequestHeader("Content-Type", "application/json");
     xhr.onload = () => started(xhr);
     xhr.onerror = () => { $("log").innerHTML = '<span class="error">Clipper isn\'t responding. Is it still running?</span>'; ready(); };
@@ -206,6 +294,7 @@ $("go").onclick = () => {
   }
   $("log").textContent = "Uploading…";
   xhr.open("POST", `/api/upload?${q}`);
+  xhr.setRequestHeader("X-Clipper", "1");
   xhr.setRequestHeader("X-Filename", encodeURIComponent(file.name));
   xhr.upload.onprogress = (e) => { if (e.lengthComputable) setBar(e.loaded / e.total * 100); };
   xhr.onload = () => started(xhr);
@@ -241,7 +330,7 @@ function watch(id) {
   $("status").style.display = "block";
   const tick = async () => {
     let j;
-    try { j = await (await fetch(`/api/job/${id}`)).json(); } catch (e) { return; }
+    try { j = await (await api(`/api/job/${id}`)).json(); } catch (e) { return; }
     if (j.error === "not found") { clearInterval(poll); return; }
     const stage = j.state === "done" ? 4 : stageOf(j.log);
     steps(stage, stage);
@@ -258,6 +347,7 @@ function watch(id) {
       clearInterval(poll);
       ready();
       show(j);
+      recent();
     }
   };
   tick();
@@ -280,7 +370,10 @@ function show(j) {
       <div>
         <b></b>
         <p class="hookline"></p>
-        <a class="btn" href="${url}?download=1" download>⬇ Download clip ${i + 1}</a>
+        ${IOS
+          ? `<a class="btn" href="${url}" target="_blank" rel="noopener">⬇ Save clip ${i + 1}</a>
+             <p class="save-hint">Then tap Share → Save Video</p>`
+          : `<a class="btn" href="${url}?download=1" download>⬇ Download clip ${i + 1}</a>`}
       </div>`;
     el.querySelector("b").textContent = c.title || c.file;
     el.querySelector(".hookline").textContent = c.hook ? `Opens with: “${c.hook}”` : "";
@@ -289,6 +382,67 @@ function show(j) {
 }
 
 if (location.hash.length > 1) watch(location.hash.slice(1));
+
+const STATE = { done: "✓ ready", failed: "failed", working: "working…", queued: "waiting…" };
+async function recent() {
+  let list = [];
+  try { list = await (await api("/api/jobs")).json(); } catch (e) { return; }
+  const ul = $("recent-list");
+  ul.innerHTML = "";
+  list.slice(0, 8).forEach((j) => {
+    const li = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span");
+    a.href = `#${j.id}`;
+    a.textContent = j.name;
+    s.textContent = STATE[j.state] || j.state;
+    a.appendChild(s);
+    a.onclick = () => { $("results").style.display = "none"; watch(j.id); scrollTo({ top: 0, behavior: "smooth" }); };
+    li.appendChild(a); ul.appendChild(li);
+  });
+  $("recent").style.display = list.length ? "block" : "none";
+}
+recent();
+
+// ---- Phone mode (shown only on the Mac itself) ----
+async function phoneCard() {
+  let r;
+  try { r = await fetch("/api/phone"); } catch (e) { return; }
+  if (!r.ok) return;                      // on a phone: this card doesn't exist
+  const p = await r.json();
+  $("phone").style.display = "block";
+  $("phone-on").checked = p.enabled;
+  $("phone-state").textContent = p.enabled ? "On" : "Off";
+  $("phone-body").classList.toggle("on", p.enabled);
+  if (p.enabled) {
+    $("addr").textContent = p.name_url && p.ip_url ? `${p.name_url}  or  ${p.ip_url}` : (p.name_url || p.ip_url || "");
+    $("pin").textContent = p.pin;
+    $("qr").src = `/api/phone/qr.svg?t=${Date.now()}`;
+    if (!p.ip_url) $("phone-err").textContent = "This Mac doesn't seem to be on a Wi-Fi network right now.";
+  }
+}
+$("phone-on").onchange = async (e) => {
+  const on = e.target.checked;
+  $("phone-err").textContent = "";
+  $("phone-state").textContent = on ? "Turning on…" : "Turning off…";
+  e.target.disabled = true;
+  let j = {};
+  try { j = await (await api("/api/phone", { method: "POST", headers: { "Content-Type": "application/json" },
+                                             body: JSON.stringify({ enabled: on }) })).json(); } catch (err) {}
+  if (j.error) { $("phone-err").textContent = j.error; e.target.disabled = false; return phoneCard(); }
+  for (let i = 0; i < 40; i++) {           // Clipper restarts to listen on the Wi-Fi; wait for it
+    await new Promise((res) => setTimeout(res, 500));
+    try { const r = await fetch("/api/phone"); if (r.ok && (await r.json()).enabled === on) break; } catch (err) {}
+  }
+  e.target.disabled = false;
+  phoneCard();
+};
+$("newpin").onclick = async (e) => {
+  e.preventDefault();
+  if (!confirm("Make a new PIN? Phones that are signed in will need the new one.")) return;
+  try { await api("/api/phone", { method: "POST", headers: { "Content-Type": "application/json" },
+                                  body: JSON.stringify({ new_pin: true }) }); } catch (err) {}
+  phoneCard();
+};
+phoneCard();
 </script>
 </body>
 </html>

@@ -4,3 +4,4 @@ pillow
 numpy
 vaderSentiment
 yt-dlp[default]
+qrcode>=7
