@@ -27,6 +27,8 @@ def _yt_dlp(args, log):
         m = re.match(r"^progress\s+(\d+(?:\.\d+)?)%", line)
         if m:
             pct = int(float(m.group(1)))
+            if pct < last:                       # video done, now the audio track
+                last = -10
             if pct >= last + 5:                  # log every 5%, like transcription
                 log(f"  downloading… {pct}%")
                 last = pct
