@@ -73,7 +73,10 @@ def download(url, dest, log=print):
         raise SystemExit("That doesn't look like a link. Copy the full address, starting with https://")
     os.makedirs(dest, exist_ok=True)
     t0 = time.time()
-    fmt = (f"bv*[height<={MAX_HEIGHT}][ext=mp4]+ba[ext=m4a]/"
+    # Prefer H.264 ("avc1"): it plays everywhere, including QuickTime on Intel Macs, and is
+    # fast to decode. YouTube's AV1/VP9 versions are only used when there's no H.264.
+    fmt = (f"bv*[height<={MAX_HEIGHT}][vcodec^=avc1]+ba[ext=m4a]/"
+           f"bv*[height<={MAX_HEIGHT}][ext=mp4]+ba[ext=m4a]/"
            f"bv*[height<={MAX_HEIGHT}]+ba/b[height<={MAX_HEIGHT}]/b")
     args = [
         "--no-playlist", "--no-part", "--no-mtime", "--restrict-filenames",
