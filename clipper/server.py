@@ -93,6 +93,27 @@ def run_job(job):
         save_job(job)
 
 
+def progress_of(job):
+    """Which step a job is on (0 get video … 3 edit clips) and how far through it, from the
+    whole log, so the page stays right however long the log gets."""
+    stage, pct = 0, 2
+    for line in job["log"]:
+        if "Step 3/3" in line:
+            stage, pct = 3, 3
+        elif "Step 2/3" in line:
+            stage, pct = 2, 50
+        elif "Step 1/3" in line:
+            stage, pct = 1, 2
+        m = re.search(r"(?:downloading|transcribing)… *(\d+)%", line)
+        if m and stage <= 1:
+            pct = int(m.group(1))
+        m = re.match(r"\s*Clip (\d+)/(\d+)", line)
+        if m and stage == 3:
+            pct = (int(m.group(1)) - 1) / int(m.group(2)) * 100 + 3
+    ready = [m.group(1) for m in (re.search(r"✓ (\S+\.mp4)$", l) for l in job["log"]) if m]
+    return {"stage": stage, "pct": round(pct), "ready": ready}
+
+
 def busy():
     return any(j.get("state") in ("queued", "working") for j in JOBS.values())
 
@@ -198,7 +219,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"error": "not found"}, 404)
             self.send_json({k: job.get(k) for k in
                             ("id", "name", "state", "clips", "error", "note", "range")}
-                           | {"log": job["log"][-12:]})
+                           | {"log": job["log"][-12:]} | progress_of(job))
         elif parts[0] == "api" and parts[1:] == ["jobs"]:
             self.send_json(sorted(({"id": j["id"], "name": j["name"], "state": j["state"],
                                     "created": j.get("created", 0)} for j in JOBS.values()),

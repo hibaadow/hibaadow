@@ -278,7 +278,7 @@ $("go").onclick = () => {
   if (!file && !linkOk()) return;
   $("go").disabled = true;
   $("status").style.display = "block";
-  $("results").style.display = "none";
+  $("results").style.display = "none"; shown = "";
   steps(0, 0); setBar(0);
   const q = `duration=${$("duration").value}&clips=${$("clips").value}`;
   const xhr = new XMLHttpRequest();
@@ -332,10 +332,13 @@ function watch(id) {
     let j;
     try { j = await (await api(`/api/job/${id}`)).json(); } catch (e) { return; }
     if (j.error === "not found") { clearInterval(poll); return; }
-    const stage = j.state === "done" ? 4 : stageOf(j.log);
+    const stage = j.state === "done" ? 4 : (j.stage ?? stageOf(j.log));
     steps(stage, stage);
-    setBar(j.state === "done" ? 100 : progress(j.log, stage));
+    setBar(j.state === "done" ? 100 : (j.pct ?? progress(j.log, stage)));
     $("log").textContent = j.log.filter((l) => !l.startsWith("Traceback")).slice(-6).join("\n");
+    if (j.state === "working" && j.ready && j.ready.length) {
+      show({ id: j.id, partial: true, clips: j.ready.map((f) => ({ file: f, title: f.replace(/^\d+_|\.mp4$/g, "").replace(/_/g, " ") })) });
+    }
     if (j.state === "failed") {
       clearInterval(poll);
       const err = document.createElement("span");
@@ -354,12 +357,17 @@ function watch(id) {
   poll = setInterval(tick, 1500);
 }
 
+let shown = "";
 function show(j) {
   const grid = $("grid");
+  const key = j.id + (j.partial ? "p" : "d") + (j.clips || []).map((c) => c.file).join();
+  if (key === shown) return;              // nothing new: don't restart videos being watched
+  shown = key;
   grid.innerHTML = "";
   $("results").style.display = "block";
+  $("res-h").textContent = j.partial ? `Ready so far (${j.clips.length})…` : "Your clips";
   if (j.note) $("log").innerHTML += `\n<span class="note">${j.note}</span>`;
-  $("zip").style.display = (j.clips && j.clips.length) ? "" : "none";
+  $("zip").style.display = (!j.partial && j.clips && j.clips.length) ? "" : "none";
   $("zip").href = `/zip/${j.id}`;
   (j.clips || []).forEach((c, i) => {
     const url = `/clip/${j.id}/${encodeURIComponent(c.file)}`;
@@ -395,7 +403,7 @@ async function recent() {
     a.textContent = j.name;
     s.textContent = STATE[j.state] || j.state;
     a.appendChild(s);
-    a.onclick = () => { $("results").style.display = "none"; watch(j.id); scrollTo({ top: 0, behavior: "smooth" }); };
+    a.onclick = () => { $("results").style.display = "none"; shown = ""; watch(j.id); scrollTo({ top: 0, behavior: "smooth" }); };
     li.appendChild(a); ul.appendChild(li);
   });
   $("recent").style.display = list.length ? "block" : "none";
