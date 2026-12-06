@@ -46,11 +46,16 @@ through Ollama. No accounts, no API keys, no paid services.
 Open **Terminal** (press ⌘-Space, type "Terminal", press Enter) and paste these lines:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"   # skip if you have Homebrew
-git clone -b claude/tiktok-clipping-account-0ni173 https://github.com/hibaadow/hibaadow.git ~/clipper-app
-cd ~/clipper-app/clipper
-./install.sh --autostart
+cd ~/Downloads
+curl -fsSL -o clipper.zip https://github.com/hibaadow/hibaadow/archive/refs/heads/claude/tiktok-clipping-account-0ni173.zip
+unzip -oq clipper.zip && cd hibaadow-claude-tiktok-clipping-account-0ni173/clipper
+bash install.sh --autostart
 ```
+
+You don't need Homebrew. If you have it, Clipper uses it; otherwise it downloads Python, ffmpeg
+and Deno from [conda-forge](https://conda-forge.org) (free and open source) into its own
+folder, which needs no password. That's also how it works on **Intel Macs**, which Homebrew no
+longer supports. It needs macOS 11 or newer. To update later, run the same lines again.
 
 Clipper then opens in your browser at **http://localhost:8765**. Bookmark it. With
 `--autostart`, it is always running, even after a restart.

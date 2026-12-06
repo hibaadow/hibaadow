@@ -20,6 +20,9 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+_TOOLS = os.path.join(HERE, ".tools", "env", "bin")      # ffmpeg/deno when installed without Homebrew
+if os.path.isdir(_TOOLS) and _TOOLS not in os.environ.get("PATH", "").split(os.pathsep):
+    os.environ["PATH"] = _TOOLS + os.pathsep + os.environ.get("PATH", "")
 CLIPPER_HOME = os.path.expanduser(os.environ.get("CLIPPER_HOME", "~/Clipper"))
 
 
