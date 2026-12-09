@@ -25,7 +25,20 @@ jar:()=>`<svg viewBox="0 0 260 240" role="img" aria-label="Dear Sunday The Compl
 <path d="M42 106v88" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
 </svg>`,
 scrunchie:()=>`<svg viewBox="0 0 600 500" role="img" aria-label="Cream silk scrunchie with a DS. tag"><defs><radialGradient id="sh-scr"><stop offset="0" stop-color="#1c2a52" stop-opacity=".22"/><stop offset="1" stop-color="#1c2a52" stop-opacity="0"/></radialGradient></defs><ellipse cx="300" cy="452" rx="270" ry="34" fill="url(#sh-scr)"/><image href="scrunchie.webp" x="0" y="0" width="600" height="456"/></svg>`,
-candle:()=>`<svg viewBox="0 0 384 540" role="img" aria-label="A lit Dear Sunday candle in a frosted glass"><defs><radialGradient id="sh-can"><stop offset="0" stop-color="#1c2a52" stop-opacity=".22"/><stop offset="1" stop-color="#1c2a52" stop-opacity="0"/></radialGradient></defs><ellipse cx="192" cy="506" rx="180" ry="26" fill="url(#sh-can)"/><image href="candle.webp" x="0" y="0" width="384" height="510"/></svg>`,
+candle:()=>`<svg viewBox="0 0 170 230" role="img" aria-label="Lit candle in a glass tumbler">
+<defs><radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a23c"/></radialGradient>
+<radialGradient id="glow" r=".5"><stop offset="0" stop-color="#ffe6a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#dbe4f2"/><stop offset=".4" stop-color="#f8fafd"/><stop offset="1" stop-color="#c8d4ea"/></linearGradient></defs>
+<circle cx="85" cy="60" r="62" fill="url(#glow)"/>
+<ellipse cx="85" cy="218" rx="66" ry="8" fill="${NAVY}" opacity=".12"/>
+<path d="M30 90h110v112c0 10-8 16-18 16H48c-10 0-18-6-18-16z" fill="url(#gl)" stroke="#b7c5df"/>
+<path d="M36 112h98v88c0 8-6 12-14 12H50c-8 0-14-4-14-12z" fill="#f7f0e1"/>
+<ellipse cx="85" cy="112" rx="49" ry="6" fill="#efe5d0"/>
+<rect x="46" y="146" width="78" height="40" fill="${NAVY}"/>
+<text x="85" y="171" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="15" fill="${CREAM}">Sunday</text>
+<line x1="85" y1="112" x2="85" y2="96" stroke="#3a2e22" stroke-width="2"/>
+<path class="flame" d="M85 52c10 14 14 24 14 32 0 8-6 14-14 14s-14-6-14-14c0-8 4-18 14-32z" fill="url(#fl)"/>
+<path d="M40 98v100" stroke="#fff" stroke-width="5" stroke-opacity=".7" stroke-linecap="round"/></svg>`,
 flowers:()=>{let s=1234,f='';const R=()=>(s=s*16807%2147483647)/2147483647;const heads=[[70,70,38],[128,58,40],[100,104,34]];
  for(const [cx,cy,rad] of heads){for(let i=0;i<26;i++){const a=R()*6.283,d=Math.sqrt(R())*rad,x=cx+d*Math.cos(a),y=cy+d*Math.sin(a)*.85,c=['#7f9bd0','#9db4df','#b9cbea','#6e8cc6'][i%4],t=(R()*90).toFixed(0);
  f+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${t})"><path d="M0 0c-4-8 4-8 0 0c8-4 8 4 0 0c4 8-4 8 0 0c-8 4-8-4 0 0z" fill="${c}" transform="scale(1.6)"/><circle r="1.4" fill="#f6f0e4"/></g>`}}
