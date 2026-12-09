@@ -80,6 +80,10 @@ details p,details ul{margin:8px 0 0}
    <p class="lines">Targets hyperpigmentation and dark spots · Deep hydration · Long-lasting moisture · Softens · Strengthens skin.</p>
    <p><span class="price" style="font-size:28px">€65</span> &nbsp;<span class="note" style="font-size:16px">250 ml / 8.4 fl. oz.</span></p>
    <p>A rich, thick body cream that targets hyperpigmentation and dark spots on the body, while it deeply hydrates, softens and nourishes from head to toe. Smooth it on after the shower and let your skin drink it in, every day.</p>
+   <fieldset class="skin"><legend>Your skin type</legend>
+    <label><input type="radio" name="skin" value="dry" checked> <span><b>Dry to normal skin</b> For skin that feels tight, rough or dry after the shower</span></label>
+    <label><input type="radio" name="skin" value="oily"> <span><b>Oily to normal skin</b> For skin that gets shiny or breaks out easily</span></label>
+   </fieldset>
    <div class="buy">
     <div><label for="qty-out" style="font-size:15px">Quantity</label>
      <div class="qty"><button type="button" id="minus" aria-label="One fewer">−</button><output id="qty-out" aria-live="polite">1</output><button type="button" id="plus" aria-label="One more">+</button></div></div>
@@ -107,6 +111,7 @@ details p,details ul{margin:8px 0 0}
    <details><summary>How often should I use it?</summary><p>Every day, once or twice: after your shower or bath is best.</p></details>
    <details><summary>Where can I use it?</summary><p>Anywhere on the body with hyperpigmentation or dark spots: arms, legs, back, chest, underarms, knees and elbows. Avoid broken or irritated skin.</p></details>
    <details><summary>When will I see a difference?</summary><p>Results vary from person to person. Use it every day, and use SPF on exposed skin to help keep dark spots from coming back.</p></details>
+   <details><summary>Dry to normal or oily to normal: which one is mine?</summary><p>If the skin on your body often feels tight, rough or dry, choose dry to normal skin. If it gets shiny or breaks out easily, for example on your back or chest, choose oily to normal skin.</p></details>
    <details><summary>Can I use it on my face?</summary><p>It is made for the body. For your face, use The Complexion Reset.</p></details>
    <details><summary>Is it greasy?</summary><p>It is rich and thick, so massage it in until absorbed and give it a minute before dressing.</p></details>
       <details><summary>Can I use it on sensitive skin?</summary><p>Patch test first, and if you have a skin condition or are unsure, check with a pharmacist or dermatologist before use.</p></details>
@@ -140,7 +145,7 @@ details p,details ul{margin:8px 0 0}
 let q=1;const $=id=>document.getElementById(id);
 const setQ=n=>{q=Math.min(9,Math.max(1,n));$('qty-out').textContent=q;$('add-price').textContent=DSBag.eur(q*65);};
 $('minus').onclick=()=>setQ(q-1);$('plus').onclick=()=>setQ(q+1);
-$('add').onclick=()=>{DSBag.add('souffle',q);DSBag.paint();setQ(1);};
+$('add').onclick=()=>{DSBag.add('souffle-'+document.querySelector('input[name=skin]:checked').value,q);DSBag.paint();setQ(1);};
 }</script>
 </body>
 </html>
