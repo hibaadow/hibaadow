@@ -1,0 +1,138 @@
+<meta charset="utf-8">
+<title>Dear Sunday</title>
+<meta name="claude:search" content="Home page of Dear Sunday, a skincare brand website laid out like a weekend magazine cover. Under a large italic masthead, a drawn plaid-lidded cream jar is surrounded by a silk scrunchie, a candle, hydrangeas, a coffee cup and pearls with short heart captions, a price and Shop button. Below, a cut-out photo of the real jar and box with handwritten notes and arrows sits beside the cover story, then how-to-use steps and a newsletter sign-up.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Dear Sunday. Skincare for slow mornings. Meet The Complexion Reset: targets hyperpigmentation and dark spots, restores glow and leaves skin soft.">
+<meta property="og:title" content="Dear Sunday.">
+<meta property="og:description" content="Dear Sunday. Skincare for slow mornings. Meet The Complexion Reset: targets hyperpigmentation and dark spots, restores glow and leaves skin soft.">
+<meta property="og:image" content="the-complexion-reset.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,400;1,500;1,600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.spread{grid-template-areas:"scr scr scr jar jar jar jar jar jar flo flo flo" "can can can jar jar jar jar jar jar flo flo flo" "can can can cap cap cap cap cap cap pea pea pea" "cof cof cof cap cap cap cap cap cap pea pea pea"}
+.a-jar{grid-area:jar;align-self:end}.a-jar>svg{max-width:520px}
+.a-cap{grid-area:cap;align-self:start}
+.a-scr{grid-area:scr}.a-scr>svg{max-width:190px}
+.a-flo{grid-area:flo}.a-flo>svg{max-width:210px}
+.a-can{grid-area:can;align-self:center}.a-can>svg{max-width:150px}
+.a-cof{grid-area:cof}.a-cof>svg{max-width:190px}
+.a-pea{grid-area:pea;align-self:center}.a-pea>svg{max-width:220px}
+.hero-cap p{margin:6px 0 14px}
+@media (max-width:700px){
+ .spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"jar jar" "cap cap" "scr flo" "can cof" "pea pea"}
+ .a-pea>svg{max-width:200px}
+}
+
+.feature .cutwrap{position:relative;padding:44px 0 56px}
+.cutwrap .n-lid{position:absolute;right:0;top:0;text-align:right}
+.cutwrap .n-lid .arr{right:150px;top:14px}
+.cutwrap .n-tex{position:absolute;left:4%;bottom:0}
+.cutwrap .n-tex .arr{left:150px;top:-40px}
+@media (max-width:500px){.cutwrap .arr{display:none}}
+.souffle{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.tubewrap{position:relative;min-height:440px;display:flex;justify-content:center;padding-block:10px 20px}
+.tubewrap .cutout{width:min(220px,40%)}
+.tw-flo{position:absolute;right:2%;top:0;width:24%}
+.tw-pea{position:absolute;left:4%;bottom:6%;width:28%}
+.tw-n1{position:absolute;left:2%;top:10%}
+.tw-n2{position:absolute;right:4%;bottom:10%;text-align:right}
+@media (max-width:900px){.souffle{grid-template-columns:minmax(0,1fr)}.souffle figure{order:-1}}
+@media (max-width:500px){.tw-n1 .arr{display:none}.tubewrap{min-height:380px}}
+</style>
+
+<header>
+ <div class="wrap top"><span>Issue No. 1</span><span>Winter 2026</span><span class="bagcount">Bag (0)</span></div>
+ <div class="wrap mast"><h1 class="name">Dear Sunday.</h1><p>Slow mornings, good skin and the Sunday edition.</p></div>
+ <div class="plaid" role="presentation"></div>
+ <div class="wrap"><nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="shop.html">Shop</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a></nav></div>
+ <div class="wrap"><hr class="rule double"></div>
+</header>
+
+<main>
+ <section class="wrap spread" aria-label="This week's still life">
+  <div class="obj a-scr tilt-l" data-obj="scrunchie"><p class="cap"><b>Silk scrunchie</b> <span class="h">♡</span> cream silk, kind to hair on lazy mornings.</p></div>
+  <div class="obj a-jar" data-obj="jar"></div>
+  <div class="obj a-flo tilt-r" data-obj="flowers"><p class="cap"><b>Hydrangeas</b> <span class="h">♡</span> from the market, in the good vase.</p></div>
+  <div class="obj a-can" data-obj="candle"><p class="cap"><b>The candle</b> <span class="h">♡</span> lit at nine, still going at noon.</p></div>
+  <div class="a-cap hero-cap cap" style="margin:0 auto">
+   <b>The Complexion Reset</b> <span class="h">♡</span>
+   <p>Targets hyperpigmentation and dark spots · Restores glow · Leaves skin soft.</p>
+   <p>For dry skin or oily skin.</p>
+   <p><span class="price">€55</span> &nbsp;·&nbsp; 100 ml</p>
+   <a class="btn" href="complexion-reset.html">Shop the mask</a>
+  </div>
+  <div class="obj a-cof tilt-l" data-obj="coffee"><p class="cap"><b>Flat white</b> <span class="h">♡</span> the first one, taken slowly.</p></div>
+  <div class="obj a-pea tilt-r" data-obj="pearls"><p class="cap"><b>Pearls</b> <span class="h">♡</span> borrowed, never quite returned.</p></div>
+ </section>
+
+ <div class="wrap"><hr class="rule"></div>
+
+ <section class="wrap section feature">
+  <figure class="cutwrap" style="margin:0">
+   <div class="cutout"><img src="mask-cutout.webp" alt="Dear Sunday The Complexion Reset: a frosted cream jar with a navy plaid lid stamped with a gold DS., beside its plaid box and a swirl of cream" width="1303" height="853"></div>
+   <div class="note n-tex"><p class="hand">rich, silky texture <span class="h">♡</span></p><svg class="arr" width="50" height="44" style="position:absolute"><path d="M6 40C8 26 16 12 40 4M32 1l8 3-5 8"/></svg></div>
+  </figure>
+  <div>
+   <p class="kicker">The cover story</p>
+   <h2>Put it on, then take your time</h2>
+   <div class="cols" style="columns:1">
+    <p>Our first product is a rich cream mask that brings a little Sunday to every day. Use it once a day: wash your face, smooth it on while your skin is still damp, and get on with your Sunday: brunch, the papers, a long walk.</p>
+    <p>Leave it on for three to four hours. The longer it stays on, the better. It is made to target hyperpigmentation and dark spots, bring back your glow and leave skin soft. Choose the formula for dry skin or for oily skin.</p>
+   </div>
+   <p style="margin-top:18px"><a class="btn" href="complexion-reset.html">€55 · See the mask</a> &nbsp; <a href="story.html">Read our story</a></p>
+  </div>
+ </section>
+
+ <div class="wrap"><hr class="rule"></div>
+
+ <section class="wrap section feature souffle">
+  <div>
+   <p class="kicker">Also in this issue</p>
+   <h2>The Body Soufflé</h2>
+   <div class="cols" style="columns:1">
+    <p>Our second product is a rich, thick body cream, whipped light like its namesake. After the shower, while your skin is still a little damp, smooth it on from shoulders to heels.</p>
+    <p>It targets hyperpigmentation and dark spots on the body, and gives deep, long-lasting moisture that nourishes, softens and helps keep skin strong. Use it every day, once or twice.</p>
+   </div>
+   <p style="margin-top:18px"><a class="btn" href="body-souffle.html">€65 · See the body cream</a> &nbsp; <a href="shop.html">See the whole edit</a></p>
+  </div>
+  <figure class="tubewrap" style="margin:0">
+   <div class="cutout"><img src="body-souffle-cutout.webp" alt="The Body Soufflé by Dear Sunday: a cream tube with navy plaid bands and a navy cap" width="384" height="780" loading="lazy"></div>
+   <div class="obj tw-flo" data-obj="dflowers"></div>
+   <div class="obj tw-pea" data-obj="dpearls"></div>
+   <div class="note tw-n1"><p class="hand">rich &amp; thick <span class="h">♡</span><br>whipped like a soufflé</p><svg class="arr" width="60" height="40" style="position:absolute;right:-56px;top:10px"><path d="M4 8C20 8 38 14 54 30M55 19l-1 11-10-2"/></svg></div>
+   <div class="note tw-n2"><p class="hand">for dark spots <span class="h">♡</span> head to toe</p></div>
+  </figure>
+ </section>
+
+ <div class="wrap"><hr class="rule"></div>
+
+ <section class="wrap section">
+  <p class="kicker">The Sunday ritual</p>
+  <h2>How to use it</h2>
+  <div class="three">
+   <div><span class="when">First</span><p>Wash your face. Don't dry it: the mask goes on while your skin is still wet.</p></div>
+   <div><span class="when">Then</span><p>Smooth an even layer over your face and under your chin, avoiding the eyes. Keep it off your neck.</p></div>
+   <div><span class="when">After</span><p>Leave it on for 3 to 4 hours (180 minutes or more). The longer, the better, but never overnight. Rinse with lukewarm water. Use once a day.</p></div>
+  </div>
+ </section>
+</main>
+
+<section class="letterband" aria-label="The Sunday letter">
+ <div class="wrap in">
+  <div><p class="kicker" style="color:#b9c9e6">Subscribe</p><h2>The Sunday letter</h2><p>One short note on Sunday mornings: new products, slow rituals, nothing else.</p></div>
+  <form class="nl" novalidate><label for="nl-email" style="position:absolute;left:-9999px">Email</label><input id="nl-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Sign me up</button><p class="msg" hidden></p></form>
+ </div>
+</section>
+<footer>
+ <div class="wrap"><hr class="rule double" style="margin-bottom:24px"></div>
+ <div class="wrap foot">
+  <div><p class="name">Dear Sunday.</p><p class="note">Skincare for slow mornings.</p></div>
+  <div><h4>Visit</h4><ul><li><a href="shop.html">Shop</a></li><li><a href="story.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Write to us</h4><ul><li><a href="mailto:hi@hellodearsunday.com">hi@hellodearsunday.com</a></li><li><a href="contact.html">Contact form</a></li></ul></div>
+  <div><h4>The small print</h4><ul><li>Prices in euro</li><li>© 2026 Dear Sunday</li></ul></div>
+ </div>
+ <div class="wrap"><p class="note" style="margin-top:18px">Preview site: the shop doesn't take payments yet.</p></div>
+</footer>
+<script src="site.js"></script>

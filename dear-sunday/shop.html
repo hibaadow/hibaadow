@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dear Sunday Shop</title>
+<meta name="claude:search" content="Shop page of the Dear Sunday skincare site, styled like a magazine spread. Two cut-out products sit side by side on cream paper: The Complexion Reset face mask at 55 euro and The Body Soufflé body cream at 65 euro, with handwritten notes, ink drawings and a bag summary.">
+<meta name="description" content="Shop Dear Sunday: The Complexion Reset face mask, €55, and The Body Soufflé body cream, €65. Both target hyperpigmentation and dark spots.">
+<meta property="og:title" content="Dear Sunday.">
+<meta property="og:description" content="Shop Dear Sunday: The Complexion Reset face mask, €55, and The Body Soufflé body cream, €65. Both target hyperpigmentation and dark spots.">
+<meta property="og:image" content="the-complexion-reset.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,400;1,500;1,600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>.lead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:clamp(24px,3vw,40px) 8px}
+.lead h1{font:italic 600 clamp(40px,5vw,64px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0}
+.lead p{margin:0;color:var(--soft);font-style:italic}
+.grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:clamp(20px,3vw,40px)}
+.card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(16px,3vw,40px)}
+.card+.card{border-left:1px solid var(--line)}
+.pic{position:relative;height:clamp(260px,34vw,400px);width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:22px}
+.pic .cutout{height:100%;display:flex;align-items:flex-end;justify-content:center}
+.pic .cutout img{width:auto;height:100%;max-width:100%;object-fit:contain}
+.pic.jarpic .cutout{height:auto;width:100%}
+.pic.jarpic .cutout img{height:auto;width:100%}
+.pic .note{position:absolute}
+.card h2{font:italic 600 clamp(28px,3vw,38px)/1.1 "Playfair Display",Georgia,serif;margin:0 0 6px}
+.card .claims{margin:0 0 12px;color:var(--soft);max-width:34ch}
+.card .pr{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:auto}
+.card .pr .price{font-size:30px}
+.deco{position:absolute;pointer-events:none}
+.d1{left:47%;top:-10px;width:7%;transform:translateX(-50%) rotate(-8deg)}
+.bagrow{max-width:520px;margin:0 auto;padding-bottom:clamp(28px,4vw,48px)}
+@media (max-width:760px){.pic{padding-top:34px}.pic .note{top:0!important}.grid{grid-template-columns:minmax(0,1fr)}.card+.card{border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}.d1{display:none}}.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-block:clamp(28px,4vw,48px)}
+.side .obj>svg{max-width:160px}
+.side .hand{text-align:center}
+@media (max-width:560px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .obj:last-child{grid-column:1/-1}}</style>
+</head>
+<body>
+<header>
+ <div class="wrap top"><span>Issue No. 1</span><span>Winter 2026</span><span class="bagcount">Bag (0)</span></div>
+ <div class="wrap mast small"><a href="index.html" class="name">Dear Sunday.</a><p>Slow mornings, good skin and the Sunday edition.</p></div>
+ <div class="plaid" role="presentation"></div>
+ <div class="wrap"><nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="shop.html" aria-current="page">Shop</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a></nav></div>
+ <div class="wrap"><hr class="rule double"></div>
+</header>
+<main>
+ <section class="wrap lead"><h1>The Sunday edit</h1><p>Issue No. 1 · two products, one slow ritual.</p></section>
+ <div class="wrap"><hr class="rule"></div>
+ <section class="wrap grid" aria-label="Products">
+  <div class="obj deco d1" data-obj="dflowers"></div>
+  <article class="card">
+   <div class="pic jarpic"><div class="cutout"><img src="mask-cutout.webp" alt="The Complexion Reset jar with a DS. lid beside its plaid box" width="1303" height="853"></div>
+    <div class="note" style="left:0;top:4%"><p class="hand">for the face <span class="h">♡</span></p></div></div>
+   <p class="kicker">The face mask · 100 ml</p>
+   <h2>The Complexion Reset</h2>
+   <p class="claims">Targets hyperpigmentation and dark spots · Restores glow · Leaves skin soft. For dry skin or oily skin.</p>
+   <div class="pr"><span class="price">€55</span><a class="btn" href="complexion-reset.html">Shop the face mask</a></div>
+  </article>
+  <article class="card">
+   <div class="pic"><div class="cutout"><img src="body-souffle-cutout.webp" alt="The Body Soufflé tube with plaid bands and a navy cap" width="384" height="780"></div>
+    <div class="note" style="right:0;top:4%"><p class="hand">for the body <span class="h">♡</span></p></div></div>
+   <p class="kicker">The body cream · 250 ml</p>
+   <h2>The Body Soufflé</h2>
+   <p class="claims">Targets hyperpigmentation and dark spots on the body · Deeply hydrates, softens and nourishes from head to toe.</p>
+   <div class="pr"><span class="price">€65</span><a class="btn" href="body-souffle.html">Shop the body cream</a></div>
+  </article>
+ </section>
+ <div class="wrap"><hr class="rule"></div>
+ <section class="wrap side" aria-label="The ritual">
+  <div class="obj" data-obj="dcoffee"><p class="hand">morning <span class="h">♡</span> wash, mask, coffee</p></div>
+  <div class="obj" data-obj="dpearls"><p class="hand">afternoon <span class="h">♡</span> rinse, glow</p></div>
+  <div class="obj" data-obj="candle"><p class="hand">evening <span class="h">♡</span> shower, soufflé, candle</p></div>
+ </section>
+ <div class="wrap bagrow"><div class="bagbox" aria-live="polite"></div></div>
+</main>
+<section class="letterband" aria-label="The Sunday letter">
+ <div class="wrap in">
+  <div><p class="kicker" style="color:#b9c9e6">Subscribe</p><h2>The Sunday letter</h2><p>One short note on Sunday mornings: new products, slow rituals, nothing else.</p></div>
+  <form class="nl" novalidate><label for="nl-email" style="position:absolute;left:-9999px">Email</label><input id="nl-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Sign me up</button><p class="msg" hidden></p></form>
+ </div>
+</section>
+<footer>
+ <div class="wrap"><hr class="rule double" style="margin-bottom:24px"></div>
+ <div class="wrap foot">
+  <div><p class="name">Dear Sunday.</p><p class="note">Skincare for slow mornings.</p></div>
+  <div><h4>Visit</h4><ul><li><a href="shop.html">Shop</a></li><li><a href="story.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Write to us</h4><ul><li><a href="mailto:hi@hellodearsunday.com">hi@hellodearsunday.com</a></li><li><a href="contact.html">Contact form</a></li></ul></div>
+  <div><h4>The small print</h4><ul><li>Prices in euro</li><li>© 2026 Dear Sunday</li></ul></div>
+ </div>
+ <div class="wrap"><p class="note" style="margin-top:18px">Preview site: the shop doesn't take payments yet.</p></div>
+</footer>
+<script src="site.js"></script>
+
+</body>
+</html>
