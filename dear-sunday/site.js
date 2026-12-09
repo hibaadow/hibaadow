@@ -91,7 +91,8 @@ document.querySelectorAll('[data-obj]').forEach(el=>{const f=OBJ[el.dataset.obj]
 const PRODUCTS={
  'reset-dry':{name:'The Complexion Reset',variant:'for dry skin',price:55,url:'complexion-reset.html'},
  'reset-oily':{name:'The Complexion Reset',variant:'for oily skin',price:55,url:'complexion-reset.html'},
- 'souffle':{name:'The Body Soufflé',variant:'250 ml',price:65,url:'body-souffle.html'}};
+ 'souffle-dry':{name:'The Body Soufflé',variant:'for dry to normal skin',price:65,url:'body-souffle.html'},
+ 'souffle-oily':{name:'The Body Soufflé',variant:'for oily to normal skin',price:65,url:'body-souffle.html'}};
 const KEY='dear-sunday-bag-v3';
 const items=()=>{let o={};
  try{o=JSON.parse(localStorage.getItem(KEY)||'null');
