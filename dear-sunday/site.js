@@ -7,7 +7,7 @@ const plaid=(id)=>`<pattern id="${id}" width="24" height="24" patternUnits="user
 <rect x="9" y="9" width="4" height="4" fill="#fbf7ee"/></pattern>`;
 
 const OBJ={
-jar:()=>`<svg viewBox="0 0 260 240" role="img" aria-label="Dear Sunday cream jar with a plaid lid">
+jar:()=>`<svg viewBox="0 0 260 240" role="img" aria-label="Dear Sunday The Complexion Reset jar with a plaid lid and DS monogram">
 <defs>${plaid('pl-jar')}
 <linearGradient id="jar-b" x1="0" x2="1"><stop offset="0" stop-color="#ebe3d3"/><stop offset=".35" stop-color="#faf6ee"/><stop offset="1" stop-color="#ddd3c0"/></linearGradient>
 <linearGradient id="jar-g" x1="0" x2="1"><stop offset="0" stop-color="#9c7638"/><stop offset=".4" stop-color="#e8cf95"/><stop offset="1" stop-color="#94702f"/></linearGradient></defs>
@@ -17,9 +17,10 @@ jar:()=>`<svg viewBox="0 0 260 240" role="img" aria-label="Dear Sunday cream jar
 <path d="M30 82V42c0-12 10-20 24-20h152c14 0 24 8 24 20v40z" fill="url(#pl-jar)"/>
 <ellipse cx="130" cy="24" rx="98" ry="5" fill="#fff" opacity=".18"/>
 <path d="M30 42c0-12 10-20 24-20h40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+<g><ellipse cx="130" cy="50" rx="25" ry="21" fill="#24376b" stroke="url(#jar-g)" stroke-width="2.2"/><ellipse cx="130" cy="50" rx="20" ry="16.5" fill="none" stroke="url(#jar-g)" stroke-width=".8"/><text x="130" y="57" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="600" font-size="19" fill="#e2c486">DS</text></g>
 <text x="130" y="148" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="600" font-size="28" fill="${NAVY}">Dear Sunday.</text>
-<text x="130" y="172" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11" letter-spacing="2.4" fill="${NAVY}">BRIGHTENING</text>
-<text x="130" y="186" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11" letter-spacing="2.4" fill="${NAVY}">CREAM MASK</text>
+<text x="130" y="172" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11" letter-spacing="2.4" fill="${NAVY}">THE COMPLEXION</text>
+<text x="130" y="186" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-size="11" letter-spacing="2.4" fill="${NAVY}">RESET</text>
 <line x1="112" y1="196" x2="148" y2="196" stroke="${NAVY}"/>
 <path d="M42 106v88" stroke="#fff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round"/>
 </svg>`,
