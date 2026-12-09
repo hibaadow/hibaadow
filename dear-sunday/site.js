@@ -65,6 +65,29 @@ pearls:()=>{let b='';const n=26;for(let i=0;i<n;i++){const t=i/(n-1),x=24+t*190,
  return `<svg viewBox="0 0 240 160" role="img" aria-label="A strand of pearls"><defs><radialGradient id="pe" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe8db"/><stop offset="1" stop-color="#cfc4b0"/></radialGradient></defs>
 <path d="M20 34c-10-6-6-18 6-14" fill="none" stroke="#b8924a" stroke-width="2"/>${b}<circle cx="22" cy="32" r="5" fill="#d9bd7f" stroke="#b8924a"/></svg>`}
 };
+/* delicate ink illustrations: thin navy line, soft blue wash */
+const INK='#1c2a52';
+OBJ.dpearls=()=>{let b='';const n=46;for(let i=0;i<n;i++){const t=i/n*Math.PI*2*1.0,rx=70,ry=46;let x=110+rx*Math.cos(t)+ (i>34?(i-34)*5.5:0),y=78+ry*Math.sin(t)*(1+0.15*Math.cos(t))+(i>34?(i-34)*4:0);
+ b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" fill="url(#dpe)" stroke="#bfb5a2" stroke-width=".6"/>`}
+ return `<svg viewBox="0 0 230 190" role="img" aria-label="A strand of pearls"><defs><radialGradient id="dpe" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#f1ebe0"/><stop offset="1" stop-color="#d6ccba"/></radialGradient></defs>${b}
+<path d="M182 140l10 8" stroke="#b8924a" stroke-width="1.4"/><circle cx="195" cy="150" r="3.6" fill="none" stroke="#b8924a" stroke-width="1.4"/></svg>`};
+OBJ.dflowers=()=>{let s=77,f='';const R=()=>(s=s*16807%2147483647)/2147483647;
+ const fl=(x,y,r,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(R()*90).toFixed(0)})">${[0,90,180,270].map(a=>`<ellipse rx="${(r*.55).toFixed(1)}" ry="${(r*.38).toFixed(1)}" cx="${(r*.5).toFixed(1)}" transform="rotate(${a})" fill="${c}" fill-opacity=".55" stroke="${INK}" stroke-width=".7"/>`).join('')}<circle r="1.3" fill="${INK}"/></g>`;
+ for(const [cx,cy,rad,k] of [[78,62,34,22],[132,82,26,14]]){for(let i=0;i<k;i++){const a=R()*6.283,d=Math.sqrt(R())*rad;f+=fl(cx+d*Math.cos(a),cy+d*Math.sin(a)*.8,9+R()*3,['#8fa9d6','#a9bfe6','#7896cc','#c3d3ef'][i%4])}}
+ return `<svg viewBox="0 0 210 230" role="img" aria-label="A sprig of blue hydrangea">
+<path d="M80 92C86 140 96 180 112 222M132 104c-4 40-10 80-18 116" fill="none" stroke="${INK}" stroke-width="1"/>
+<path d="M98 160c-26-18-48-14-58-2 20 10 40 10 58 2z" fill="#9fb48e" fill-opacity=".45" stroke="${INK}" stroke-width=".8"/><path d="M98 160c-18-4-34-4-50 0" fill="none" stroke="${INK}" stroke-width=".5"/>
+<path d="M118 176c22-20 44-18 54-6-18 10-36 12-54 6z" fill="#9fb48e" fill-opacity=".45" stroke="${INK}" stroke-width=".8"/><path d="M118 176c16-6 32-8 48-6" fill="none" stroke="${INK}" stroke-width=".5"/>
+${f}</svg>`};
+OBJ.dcoffee=()=>`<svg viewBox="0 0 220 200" role="img" aria-label="A flat white seen from above">
+<ellipse cx="104" cy="104" rx="88" ry="84" fill="#fbf7ee" stroke="${INK}" stroke-width="1"/>
+<ellipse cx="104" cy="104" rx="64" ry="61" fill="none" stroke="${INK}" stroke-width=".6" stroke-dasharray="2 3"/>
+<path d="M160 86c30-6 40 30 8 34" fill="none" stroke="${INK}" stroke-width="1"/>
+<circle cx="104" cy="102" r="52" fill="#fff" stroke="${INK}" stroke-width="1"/>
+<circle cx="104" cy="102" r="44" fill="#b07f57" fill-opacity=".8" stroke="${INK}" stroke-width=".7"/>
+<path d="M104 124c-20-14-26-26-18-34 6-6 14-4 18 4 4-8 12-10 18-4 8 8 2 20-18 34z" fill="#f7ecd9" stroke="#f7ecd9"/>
+<path d="M40 40l14 10M30 70l14 4" stroke="#8fa9d6" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+<path d="M176 172c8 6 22 8 30 2" stroke="${INK}" stroke-width=".8" fill="none"/><rect x="170" y="150" width="26" height="6" rx="3" transform="rotate(-24 183 153)" fill="#c8b38a" stroke="${INK}" stroke-width=".6"/></svg>`;
 document.querySelectorAll('[data-obj]').forEach(el=>{const f=OBJ[el.dataset.obj];if(f)el.insertAdjacentHTML('afterbegin',f());});
 
 /* bag: one viewer's browser only; a convenience, never an order */

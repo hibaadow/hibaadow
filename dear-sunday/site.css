@@ -110,3 +110,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .letterband .btn:hover{background:#a9bfe3}
 .letterband .msg{color:var(--ink);flex-basis:100%;margin-top:4px}
 @media (max-width:760px){.letterband .in{grid-template-columns:minmax(0,1fr)}}
+
+/* cutout product, handwritten notes, thin arrows */
+.hand{font:500 21px/1.15 "Caveat","Segoe Print","Bradley Hand",cursive;color:var(--ink);margin:0}
+.hand .h{color:#9b6f8a}
+.cutout{position:relative}
+.cutout img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(28,42,82,.16)) drop-shadow(0 3px 3px rgba(28,42,82,.12))}
+.cutout::after{content:"";position:absolute;z-index:0;left:6%;right:4%;bottom:-3%;height:12%;background:radial-gradient(closest-side,rgba(28,42,82,.30),rgba(28,42,82,.10) 60%,rgba(28,42,82,0));filter:blur(2px)}
+.note{position:absolute}
+.note svg.arr{position:absolute;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
