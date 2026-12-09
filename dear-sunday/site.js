@@ -92,14 +92,36 @@ OBJ.dcoffee=()=>`<svg viewBox="0 0 220 200" role="img" aria-label="A flat white 
 document.querySelectorAll('[data-obj]').forEach(el=>{const f=OBJ[el.dataset.obj];if(f)el.insertAdjacentHTML('afterbegin',f());});
 
 /* bag: one viewer's browser only; a convenience, never an order */
-const KEY='dear-sunday-bag-v2';
-const items=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){o=window.__bag||{}}return {dry:Math.max(0,o.dry|0),oily:Math.max(0,o.oily|0)}};
+const PRODUCTS={
+ 'reset-dry':{name:'The Complexion Reset',variant:'for dry skin',price:55,url:'complexion-reset.html'},
+ 'reset-oily':{name:'The Complexion Reset',variant:'for oily skin',price:55,url:'complexion-reset.html'},
+ 'souffle':{name:'The Body Soufflé',variant:'250 ml',price:65,url:'body-souffle.html'}};
+const KEY='dear-sunday-bag-v3';
+const items=()=>{let o={};
+ try{o=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!o){const v2=JSON.parse(localStorage.getItem('dear-sunday-bag-v2')||'{}')||{};o={'reset-dry':v2.dry|0,'reset-oily':v2.oily|0};}
+ }catch(e){o=window.__bag||{}}
+ const out={};for(const id in PRODUCTS){const n=Math.max(0,(o&&o[id])|0);if(n)out[id]=n;}return out};
 const save=(o)=>{window.__bag=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
-const read=()=>{const o=items();return o.dry+o.oily};
-const add=(type,n)=>{const o=items();o[type]=Math.min(20,o[type]+n);save(o)};
-const write=(n)=>{if(!n)save({dry:0,oily:0})};
-const paint=()=>{const n=read();document.querySelectorAll('.bagcount').forEach(el=>el.textContent=`Bag (${n})`);document.dispatchEvent(new CustomEvent('bag',{detail:items()}));};
-window.DSBag={read,write,paint,items,add};
+const read=()=>Object.values(items()).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(items()).reduce((a,[id,n])=>a+n*PRODUCTS[id].price,0);
+const add=(id,n)=>{const o=items();o[id]=Math.min(20,(o[id]||0)+n);save(o)};
+const write=(n)=>{if(!n)save({})};
+const eur=n=>'€'+n.toLocaleString('en-IE');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mount=()=>document.querySelectorAll('.bagbox').forEach(box=>{
+ const o=items(),ids=Object.keys(o);
+ const lines=ids.map(id=>`<div class="row"><span>${o[id]} × ${esc(PRODUCTS[id].name)} &middot; <span class="note">${esc(PRODUCTS[id].variant)}</span></span><span>${eur(o[id]*PRODUCTS[id].price)}</span></div>`).join('');
+ box.innerHTML=`<div class="row"><b>Your bag</b>${ids.length?'':'<span>Empty</span>'}</div>${lines}`+
+  (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span class="price">${eur(total())}</span></div>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-bag="checkout">Checkout</button><button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
+  <p class="msg" hidden>Checkout isn't open yet, so nothing has been ordered or charged. Your bag stays saved in this browser.</p>`:'');
+});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bag]');if(!t)return;
+ if(t.dataset.bag==='clear'){write(0);paint();}
+ else{const m=t.closest('.bagbox').querySelector('.msg');if(m)m.hidden=false;}});
+const paint=()=>{const n=read();document.querySelectorAll('.bagcount').forEach(el=>el.textContent=`Bag (${n})`);mount();document.dispatchEvent(new CustomEvent('bag',{detail:items()}));};
+window.DSBag={read,write,paint,items,add,total,PRODUCTS,eur};
 paint();
 }
 {

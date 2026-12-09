@@ -119,3 +119,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .cutout::after{content:"";position:absolute;z-index:0;left:6%;right:4%;bottom:-3%;height:12%;background:radial-gradient(closest-side,rgba(28,42,82,.30),rgba(28,42,82,.10) 60%,rgba(28,42,82,0));filter:blur(2px)}
 .note{position:absolute}
 .note svg.arr{position:absolute;overflow:visible;fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+
+.bagbox{border:1px solid var(--line);background:var(--paper);padding:16px 18px;margin-top:18px}
+.bagbox .row{display:flex;justify-content:space-between;gap:12px;margin:2px 0}
+.bagbox .note{font-size:15px}
