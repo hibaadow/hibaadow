@@ -75,3 +75,8 @@ const paint=()=>{const n=read();document.querySelectorAll('.bagcount').forEach(e
 window.DSBag={read,write,paint};
 paint();
 }
+{
+document.querySelectorAll('form.nl').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+ const v=f.querySelector('input').value.trim(),m=f.querySelector('.msg');
+ m.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Thank you. Sign-ups open when the shop launches, so nothing has been saved yet.':'Please enter a valid email address.';m.hidden=false;}));
+}

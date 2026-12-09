@@ -22,9 +22,9 @@ img{max-width:100%;height:auto;display:block}
 .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px 8px;font-size:15px;color:var(--soft);padding-top:calc(12px + env(safe-area-inset-top,0px))}
 .mast{text-align:center;padding-block:4px 10px}
 .mast a{text-decoration:none}
-.mast h1,.mast .name{font:italic 600 clamp(64px,13vw,168px)/.95 "Playfair Display",Georgia,serif;letter-spacing:-.03em;margin:0;color:var(--ink)}
+.mast h1,.mast .name{font:italic 600 clamp(44px,13vw,168px)/.95 "Playfair Display",Georgia,serif;letter-spacing:-.03em;margin:0;color:var(--ink)}
 .mast p{margin:6px 0 0;font-style:italic;font-size:clamp(16px,2vw,20px);color:var(--soft)}
-.mast.small .name{font-size:clamp(52px,9vw,104px)}
+.mast.small .name{font-size:clamp(44px,9vw,104px)}
 nav.main{display:flex;justify-content:center;gap:clamp(14px,4vw,44px);flex-wrap:wrap;padding-block:12px;font-size:17px}
 nav.main a{text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
 nav.main a:hover,nav.main a:focus-visible{border-bottom-color:var(--ink)}
@@ -98,3 +98,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
  .flame{transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite}
  @keyframes flick{0%,100%{transform:scale(1,1)}40%{transform:scale(.92,1.06)}70%{transform:scale(1.04,.96)}}
 }
+
+/* newsletter band */
+.letterband{background:var(--ink);color:var(--paper)}
+.letterband .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(32px,5vw,60px)}
+.letterband h2{color:var(--paper);margin-bottom:8px}
+.letterband p{margin:0;color:#d9e1f0}
+.letterband form{display:flex;gap:10px;flex-wrap:wrap}
+.letterband input{flex:1 1 220px;background:var(--paper);border-color:var(--paper)}
+.letterband .btn{background:var(--blue);border-color:var(--blue);color:var(--ink)}
+.letterband .btn:hover{background:#a9bfe3}
+.letterband .msg{color:var(--ink);flex-basis:100%;margin-top:4px}
+@media (max-width:760px){.letterband .in{grid-template-columns:minmax(0,1fr)}}
