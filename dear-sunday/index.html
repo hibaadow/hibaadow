@@ -1,0 +1,89 @@
+<meta charset="utf-8">
+<title>Dear Sunday</title>
+<meta name="claude:search" content="Home page of Dear Sunday, a skincare brand website laid out like a weekend magazine cover. A large italic masthead sits over a cream page where a plaid-lidded cream jar, a silk scrunchie, a candle, hydrangeas, a coffee cup and pearls are scattered with short heart captions. Navy, cream and soft blue, with links to the shop, the brand story and contact pages.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.spread{grid-template-areas:"scr scr scr jar jar jar jar jar jar flo flo flo" "can can can jar jar jar jar jar jar flo flo flo" "can can can cap cap cap cap cap cap pea pea pea" "cof cof cof cap cap cap cap cap cap pea pea pea"}
+.a-jar{grid-area:jar;align-self:end}.a-jar>svg{max-width:520px}
+.a-cap{grid-area:cap;align-self:start}
+.a-scr{grid-area:scr}.a-scr>svg{max-width:190px}
+.a-flo{grid-area:flo}.a-flo>svg{max-width:210px}
+.a-can{grid-area:can;align-self:center}.a-can>svg{max-width:150px}
+.a-cof{grid-area:cof}.a-cof>svg{max-width:190px}
+.a-pea{grid-area:pea;align-self:center}.a-pea>svg{max-width:220px}
+.hero-cap p{margin:6px 0 14px}
+@media (max-width:700px){
+ .spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"jar jar" "cap cap" "scr flo" "can cof" "pea pea"}
+ .a-pea>svg{max-width:200px}
+}
+</style>
+
+<header>
+ <div class="wrap top"><span>Issue No. 1</span><span>Winter 2026</span><span class="bagcount">Bag (0)</span></div>
+ <div class="wrap mast"><h1 class="name">Dear Sunday.</h1><p>Slow mornings, good skin and the Sunday edition.</p></div>
+ <div class="plaid" role="presentation"></div>
+ <div class="wrap"><nav class="main" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="shop.html">Shop</a><a href="story.html">Our Story</a><a href="contact.html">Contact</a></nav></div>
+ <div class="wrap"><hr class="rule double"></div>
+</header>
+
+<main>
+ <section class="wrap spread" aria-label="This week's still life">
+  <div class="obj a-scr tilt-l" data-obj="scrunchie"><p class="cap"><b>Silk scrunchie</b> <span class="h">♡</span> soft blue, kind to hair on lazy mornings.</p></div>
+  <div class="obj a-jar" data-obj="jar"></div>
+  <div class="obj a-flo tilt-r" data-obj="flowers"><p class="cap"><b>Hydrangeas</b> <span class="h">♡</span> from the market, in the good vase.</p></div>
+  <div class="obj a-can" data-obj="candle"><p class="cap"><b>The candle</b> <span class="h">♡</span> lit at nine, still going at noon.</p></div>
+  <div class="a-cap hero-cap cap" style="margin:0 auto">
+   <b>Brightening Cream Mask</b> <span class="h">♡</span>
+   <p>Evens tone · Targets the look of dark spots · Restores glow.</p>
+   <p><span class="price">€55</span> &nbsp;·&nbsp; 100 ml</p>
+   <a class="btn" href="shop.html">Shop the mask</a>
+  </div>
+  <div class="obj a-cof tilt-l" data-obj="coffee"><p class="cap"><b>Flat white</b> <span class="h">♡</span> the first one, taken slowly.</p></div>
+  <div class="obj a-pea tilt-r" data-obj="pearls"><p class="cap"><b>Pearls</b> <span class="h">♡</span> borrowed, never quite returned.</p></div>
+ </section>
+
+ <div class="wrap"><hr class="rule"></div>
+
+ <section class="wrap section feature">
+  <figure class="photo" style="margin:0">
+   <img src="brightening-cream-mask.jpg" alt="Dear Sunday Brightening Cream Mask jar and its plaid box on a marble table beside a candle and blue hydrangeas" width="1536" height="1024">
+   <figcaption>The Brightening Cream Mask, 100 ml, in its plaid box.</figcaption>
+  </figure>
+  <div>
+   <p class="kicker">The cover story</p>
+   <h2>Ten quiet minutes, once a week</h2>
+   <div class="cols" style="columns:1">
+    <p>Our first product is a rich cream mask made for the slowest morning of the week. Smooth it on, put the kettle on, and let it sit while the papers wait.</p>
+    <p>It is made to even the look of skin tone, target the look of dark spots and bring back a little glow. Rinse, pat dry, and carry on with your Sunday.</p>
+   </div>
+   <p style="margin-top:18px"><a class="btn" href="shop.html">€55 · See the mask</a> &nbsp; <a href="story.html">Read our story</a></p>
+  </div>
+ </section>
+
+ <div class="wrap"><hr class="rule"></div>
+
+ <section class="wrap section">
+  <p class="kicker">The Sunday ritual</p>
+  <h2>How to use it</h2>
+  <div class="three">
+   <div><span class="when">First</span><p>Cleanse and pat skin dry. Warm water opens the morning nicely.</p></div>
+   <div><span class="when">Then</span><p>Smooth an even layer over face and neck, avoiding the eyes. Leave for ten to fifteen minutes.</p></div>
+   <div><span class="when">After</span><p>Rinse with lukewarm water, then follow with moisturiser, and SPF if you are heading out.</p></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap"><hr class="rule double" style="margin-bottom:24px"></div>
+ <div class="wrap foot">
+  <div><p class="name">Dear Sunday.</p><p class="note">Skincare for slow mornings.</p></div>
+  <div><h4>Visit</h4><ul><li><a href="shop.html">Shop</a></li><li><a href="story.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Write to us</h4><ul><li>hello@dearsunday.example</li><li><a href="contact.html">Contact form</a></li></ul></div>
+  <div><h4>The small print</h4><ul><li>Prices in euro</li><li>© 2026 Dear Sunday</li></ul></div>
+ </div>
+ <div class="wrap"><p class="note" style="margin-top:18px">Preview site: contact details are placeholders and the shop doesn't take payments yet.</p></div>
+</footer>
+<script src="site.js"></script>

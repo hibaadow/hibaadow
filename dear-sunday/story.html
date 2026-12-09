@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dear Sunday Story</title>
+<meta name="claude:search" content="Our Story page of the Dear Sunday skincare site, written as a letter that begins Dear Sunday. A cream magazine page with a large italic headline, newspaper columns and scattered objects such as hydrangeas, pearls and a candle with short heart captions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>.letter{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding-block:clamp(28px,4vw,56px)}
+.letter h1{font:italic 600 clamp(44px,6vw,80px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0 0 20px}
+.letter .cols{column-count:2}
+.sign{font:italic 500 26px/1.2 "Playfair Display",Georgia,serif;margin-top:8px}
+.aside{display:flex;flex-direction:column;gap:30px;border-left:1px solid var(--line);padding-left:clamp(18px,3vw,36px)}
+.aside .obj>svg{max-width:180px}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.values>div{padding:4px 28px}.values>div+div{border-left:1px solid var(--line)}.values>div:first-child{padding-left:0}
+.values p{margin:0}
+@media (max-width:820px){.letter{grid-template-columns:minmax(0,1fr)}.aside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px;flex-direction:row;flex-wrap:wrap;justify-content:space-around}.aside .obj{flex:1 1 150px}}
+@media (max-width:640px){.letter .cols{column-count:1}.values{grid-template-columns:minmax(0,1fr)}.values>div{padding:14px 0}.values>div+div{border-left:0;border-top:1px solid var(--line)}}</style>
+</head>
+<body>
+<header>
+ <div class="wrap top"><span>Issue No. 1</span><span>Winter 2026</span><span class="bagcount">Bag (0)</span></div>
+ <div class="wrap mast small"><a href="index.html" class="name">Dear Sunday.</a><p>Slow mornings, good skin and the Sunday edition.</p></div>
+ <div class="plaid" role="presentation"></div>
+ <div class="wrap"><nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="story.html" aria-current="page">Our Story</a><a href="contact.html">Contact</a></nav></div>
+ <div class="wrap"><hr class="rule double"></div>
+</header>
+<main>
+<section class="wrap letter">
+  <article>
+   <p class="kicker">Our story</p>
+   <h1>Dear Sunday,</h1>
+   <div class="cols">
+    <p>You are the one morning that isn't in a hurry. The alarm stays off, the coffee is made properly, and nobody needs anything from us before eleven.</p>
+    <p>We started this brand to bottle a little of that feeling. Skincare that asks you to stop for ten minutes, sit down, and let something good happen while the house is quiet.</p>
+    <p>Our first product is a Brightening Cream Mask. It is made to even the look of skin tone, target the look of dark spots and bring back the glow that busy weeks take away.</p>
+    <p>We dress it the way we like our Sundays: cream, navy, a soft blue, and a little plaid, like a favourite blanket on the end of the bed.</p>
+    <p>Every product we make will have to earn its place in that ritual. Until next week,</p>
+    <p class="sign">with love, Dear Sunday.</p>
+   </div>
+   <p class="note">Placeholder story written for this preview. Replace it with your own words.</p>
+  </article>
+  <aside class="aside" aria-label="Sunday things">
+   <div class="obj tilt-r" data-obj="flowers"><p class="cap"><b>Hydrangeas</b> <span class="h">♡</span> the colour that started it.</p></div>
+   <div class="obj" data-obj="candle"><p class="cap"><b>Candlelight</b> <span class="h">♡</span> the only alarm we keep.</p></div>
+   <div class="obj tilt-l" data-obj="pearls"><p class="cap"><b>Pearls</b> <span class="h">♡</span> a little polish, on a day off.</p></div>
+  </aside>
+ </section>
+ <div class="wrap"><hr class="rule"></div>
+ <section class="wrap section">
+  <p class="kicker">What we care about</p>
+  <h2>Three promises</h2>
+  <div class="values">
+   <div><h3>Slow</h3><p>Rituals worth sitting down for, not ten-step routines.</p></div>
+   <div><h3>Honest</h3><p>We say what a product is made to do, and nothing it isn't.</p></div>
+   <div><h3>Few</h3><p>One product at a time, each made to last on your shelf.</p></div>
+  </div>
+ </section>
+</main>
+<footer>
+ <div class="wrap"><hr class="rule double" style="margin-bottom:24px"></div>
+ <div class="wrap foot">
+  <div><p class="name">Dear Sunday.</p><p class="note">Skincare for slow mornings.</p></div>
+  <div><h4>Visit</h4><ul><li><a href="shop.html">Shop</a></li><li><a href="story.html">Our Story</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  <div><h4>Write to us</h4><ul><li>hello@dearsunday.example</li><li><a href="contact.html">Contact form</a></li></ul></div>
+  <div><h4>The small print</h4><ul><li>Prices in euro</li><li>© 2026 Dear Sunday</li></ul></div>
+ </div>
+ <div class="wrap"><p class="note" style="margin-top:18px">Preview site: contact details are placeholders and the shop doesn't take payments yet.</p></div>
+</footer>
+<script src="site.js"></script>
+
+</body>
+</html>
