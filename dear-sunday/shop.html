@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dear Sunday Shop</title>
-<meta name="claude:search" content="Shop page of the Dear Sunday skincare site, styled like a magazine product page. It shows the Brightening Cream Mask at 55 euro with its photo, a quantity picker, a bag summary notes on how to use it and a short FAQ, on a cream page with navy type.">
+<meta name="claude:search" content="Shop page of the Dear Sunday skincare site, styled like a magazine product page. It shows the Brightening Cream Mask at 55 euro with its photo, a dry or oily skin choice, a quantity picker, a bag summary, notes on how to use it and a short FAQ, on a cream page with navy type.">
 <meta name="description" content="Shop the Dear Sunday Brightening Cream Mask, €55, 100 ml. Fades the look of hyperpigmentation and dark spots, restores glow and leaves skin soft.">
 <meta property="og:title" content="Dear Sunday.">
 <meta property="og:description" content="Shop the Dear Sunday Brightening Cream Mask, €55, 100 ml. Fades the look of hyperpigmentation and dark spots, restores glow and leaves skin soft.">
@@ -21,6 +21,14 @@
 .qty button{width:44px;background:var(--paper);border:0;font:20px/1 Georgia,serif;color:var(--ink);cursor:pointer}
 .qty button:hover{background:var(--blue-3)}
 .qty output{display:grid;place-items:center;width:44px;font-size:18px;border-inline:1px solid var(--line)}
+.skin{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.skin legend{font-style:italic;font-size:15px;padding:0;margin-bottom:6px}
+.skin label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--paper);padding:12px 14px;cursor:pointer;font-style:normal;margin:0;line-height:1.35}
+.skin label:has(input:checked){background:var(--blue-3);outline:2px solid var(--ink);outline-offset:-2px}
+.skin input{width:auto;margin-top:4px;accent-color:var(--ink)}
+.skin b{display:block;font:italic 600 18px/1.2 "Playfair Display",Georgia,serif}
+.skin span{font-size:15px}
+@media (max-width:420px){.skin{grid-template-columns:minmax(0,1fr)}}
 .bag{border:1px solid var(--line);background:var(--paper);padding:16px 18px;margin-top:18px}
 .bag .row{display:flex;justify-content:space-between;gap:12px}
 details{border-top:1px solid var(--line);padding:12px 0}
@@ -57,7 +65,11 @@ details p,details ul{margin:8px 0 0}
    <h1>Brightening Cream Mask</h1>
    <p class="lines">Fades the look of hyperpigmentation and dark spots · Restores glow · Leaves skin soft.</p>
    <p><span class="price" style="font-size:28px">€55</span> &nbsp;<span class="note" style="font-size:16px">100 ml / 3.4 fl. oz.</span></p>
-   <p>A rich cream mask for one slow morning a week. Leave it on while the coffee brews, then rinse to reveal skin that looks brighter, more even and feels soft, with the look of hyperpigmentation and dark spots fading over time.</p>
+   <p>A rich cream mask for a slow morning. Put it on after washing your face, leave it for three to four hours while you get on with your day, then rinse to reveal skin that looks brighter and more even and feels soft, with the look of hyperpigmentation and dark spots fading over time.</p>
+   <fieldset class="skin"><legend>Your skin type</legend>
+    <label><input type="radio" name="skin" value="dry" checked> <span><b>Dry skin</b> For skin that often feels tight or flaky</span></label>
+    <label><input type="radio" name="skin" value="oily"> <span><b>Oily skin</b> For skin that gets shiny during the day</span></label>
+   </fieldset>
    <div class="buy">
     <div><label for="qty-out" style="font-size:15px">Quantity</label>
      <div class="qty"><button type="button" id="minus" aria-label="One fewer">−</button><output id="qty-out" aria-live="polite">1</output><button type="button" id="plus" aria-label="One more">+</button></div></div>
@@ -70,7 +82,7 @@ details p,details ul{margin:8px 0 0}
     <p class="msg" id="checkout-msg" hidden>Checkout isn't open yet, so nothing has been ordered or charged. Your bag stays saved in this browser.</p>
    </div>
    <div style="margin-top:22px">
-    <details open><summary>How to use</summary><p>On clean, dry skin, smooth an even layer over face and neck, avoiding the eyes. Leave for 10 to 15 minutes, rinse with lukewarm water and follow with moisturiser. Once or twice a week.</p></details>
+    <details open><summary>How to use</summary><ul><li>Wash your face, and don't dry it.</li><li>While your skin is still wet, smooth on an even layer over your face and under your chin. Avoid the eyes, and keep it off your neck.</li><li>Leave it on for 3 to 4 hours (at least 180 minutes). The longer, the better.</li><li>Rinse off with lukewarm water.</li></ul></details>
     <details><summary>Good to know</summary><ul><li>Patch test on the inside of your arm 24 hours before first use.</li><li>Use SPF during the day, every day; it helps the look of dark spots stay faded.</li><li>Stop using it if your skin is irritated.</li></ul></details>
     <details><summary>Delivery and returns</summary><p>Details will be published here before the shop opens.</p></details>
    </div>
@@ -79,7 +91,7 @@ details p,details ul{margin:8px 0 0}
  <div class="wrap"><hr class="rule"></div>
  <section class="wrap side" aria-label="Goes well with">
   <div class="obj tilt-l" data-obj="candle"><p class="cap"><b>Light a candle</b> <span class="h">♡</span> mask on, phone off.</p></div>
-  <div class="obj" data-obj="coffee"><p class="cap"><b>Make a coffee</b> <span class="h">♡</span> ten minutes is one flat white.</p></div>
+  <div class="obj" data-obj="coffee"><p class="cap"><b>Make a coffee</b> <span class="h">♡</span> three hours is a few flat whites.</p></div>
   <div class="obj tilt-r" data-obj="scrunchie"><p class="cap"><b>Hair up</b> <span class="h">♡</span> silk, so no creases.</p></div>
  </section>
  <div class="wrap"><hr class="rule"></div>
@@ -87,7 +99,8 @@ details p,details ul{margin:8px 0 0}
   <p class="kicker">Questions, answered</p>
   <h2>Before you buy</h2>
   <div class="faq">
-   <details><summary>How often should I use it?</summary><p>Once or twice a week. It is made for a slow morning, not a daily rush.</p></details>
+   <details><summary>How long do I leave it on?</summary><p>At least 3 hours (180 minutes), and up to 4. The longer you leave it, the better.</p></details>
+   <details><summary>Dry or oily: which one is mine?</summary><p>If your skin often feels tight or flaky, choose dry skin. If it gets shiny during the day, choose oily skin.</p></details>
    <details><summary>How long does a jar last?</summary><p>That depends on how much you use. A thin, even layer goes further than a thick one.</p></details>
    <details><summary>Can I use it on sensitive skin?</summary><p>Patch test first, and if you have a skin condition or are unsure, check with a pharmacist or dermatologist before use.</p></details>
    <details><summary>When will I see a difference?</summary><p>Results vary from person to person. Daily SPF helps keep the look of dark spots from coming back.</p></details>
@@ -123,12 +136,14 @@ const $=id=>document.getElementById(id);
 const eur=n=>'€'+n.toLocaleString('en-IE');
 const setQ=n=>{q=Math.min(9,Math.max(1,n));$('qty-out').textContent=q;$('add-price').textContent=eur(q*PRICE);};
 $('minus').onclick=()=>setQ(q-1);$('plus').onclick=()=>setQ(q+1);
-const show=n=>{$('bag-items').textContent=n?`${n} × Brightening Cream Mask`:'Empty';$('bag-total').textContent=eur(n*PRICE);$('bag-total-row').hidden=!n;$('bag-actions').hidden=!n;if(!n)$('checkout-msg').hidden=true;};
+const skin=()=>document.querySelector('input[name=skin]:checked').value;
+const show=o=>{const n=o.dry+o.oily,parts=[];if(o.dry)parts.push(`${o.dry} × for dry skin`);if(o.oily)parts.push(`${o.oily} × for oily skin`);
+ $('bag-items').textContent=n?parts.join(', '):'Empty';$('bag-total').textContent=eur(n*PRICE);$('bag-total-row').hidden=!n;$('bag-actions').hidden=!n;if(!n)$('checkout-msg').hidden=true;};
 document.addEventListener('bag',e=>show(e.detail));
-$('add').onclick=()=>{DSBag.write(Math.min(20,DSBag.read()+q));DSBag.paint();setQ(1);};
+$('add').onclick=()=>{DSBag.add(skin(),q);DSBag.paint();setQ(1);};
 $('clear').onclick=()=>{DSBag.write(0);DSBag.paint();};
 $('checkout').onclick=()=>{$('checkout-msg').hidden=false;};
-show(DSBag.read());
+show(DSBag.items());
 }</script>
 </body>
 </html>

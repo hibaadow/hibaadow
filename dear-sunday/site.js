@@ -68,11 +68,14 @@ pearls:()=>{let b='';const n=26;for(let i=0;i<n;i++){const t=i/(n-1),x=24+t*190,
 document.querySelectorAll('[data-obj]').forEach(el=>{const f=OBJ[el.dataset.obj];if(f)el.insertAdjacentHTML('afterbegin',f());});
 
 /* bag: one viewer's browser only; a convenience, never an order */
-const KEY='dear-sunday-bag';
-const read=()=>{try{return Math.max(0,parseInt(localStorage.getItem(KEY)||'0',10)||0)}catch(e){return window.__bag||0}};
-const write=(n)=>{window.__bag=n;try{localStorage.setItem(KEY,String(n))}catch(e){}};
-const paint=()=>{const n=read();document.querySelectorAll('.bagcount').forEach(el=>el.textContent=`Bag (${n})`);document.dispatchEvent(new CustomEvent('bag',{detail:n}));};
-window.DSBag={read,write,paint};
+const KEY='dear-sunday-bag-v2';
+const items=()=>{let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){o=window.__bag||{}}return {dry:Math.max(0,o.dry|0),oily:Math.max(0,o.oily|0)}};
+const save=(o)=>{window.__bag=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+const read=()=>{const o=items();return o.dry+o.oily};
+const add=(type,n)=>{const o=items();o[type]=Math.min(20,o[type]+n);save(o)};
+const write=(n)=>{if(!n)save({dry:0,oily:0})};
+const paint=()=>{const n=read();document.querySelectorAll('.bagcount').forEach(el=>el.textContent=`Bag (${n})`);document.dispatchEvent(new CustomEvent('bag',{detail:items()}));};
+window.DSBag={read,write,paint,items,add};
 paint();
 }
 {
