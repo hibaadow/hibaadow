@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dear Sunday Shop</title>
-<meta name="claude:search" content="Shop page of the Dear Sunday skincare site, styled like a magazine spread. Two cut-out products sit side by side on cream paper: The Complexion Reset face mask at 55 euro and The Body Soufflé body cream at 65 euro, with handwritten notes, ink drawings and a bag summary.">
+<meta name="claude:search" content="Shop page of the Dear Sunday skincare site, styled like a magazine spread. Photos of the two products sit side by side on a blush page: The Complexion Reset face mask at 55 euro and The Body Soufflé body cream at 65 euro, with handwritten notes, ink drawings and a bag summary.">
 <meta name="description" content="Shop Dear Sunday: The Complexion Reset face mask, €55, and The Body Soufflé body cream, €65. Both target hyperpigmentation and dark spots.">
 <meta property="og:title" content="Dear Sunday.">
 <meta property="og:description" content="Shop Dear Sunday: The Complexion Reset face mask, €55, and The Body Soufflé body cream, €65. Both target hyperpigmentation and dark spots.">
@@ -22,9 +22,7 @@
 .pic{position:relative;height:clamp(260px,34vw,400px);width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:22px}
 .pic .cutout{height:100%;display:flex;align-items:flex-end;justify-content:center}
 .pic .cutout img{width:auto;height:100%;max-width:100%;object-fit:contain}
-.pic.jarpic .cutout{height:auto;width:100%}
-.pic.jarpic .cutout img{height:auto;width:100%}
-.pic .note{position:absolute}
+.pic{padding-top:34px}.pic .note{position:absolute;top:0!important}
 .card h2{font:italic 600 clamp(28px,3vw,38px)/1.1 "Playfair Display",Georgia,serif;margin:0 0 6px}
 .card .claims{margin:0 0 12px;color:var(--soft);max-width:34ch}
 .card .pr{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:auto}
@@ -51,7 +49,7 @@
  <section class="wrap grid" aria-label="Products">
   <div class="obj deco d1" data-obj="dflowers"></div>
   <article class="card">
-   <div class="pic jarpic"><div class="cutout"><img src="reset-pack.webp" alt="The Complexion Reset by Dear Sunday: a pink double-wall glass jar with a stone pebble lid engraved DS., beside its pink box" width="1303" height="853"></div>
+   <div class="pic jarpic"><div class="cutout shot"><img src="reset-pack.webp" alt="The Complexion Reset by Dear Sunday: a pink glass jar with a stone pebble lid engraved DS., styled with Dear Sunday stickers" width="690" height="710"></div>
     <div class="note" style="left:0;top:4%"><p class="hand">for the face <span class="h">♡</span></p></div></div>
    <p class="kicker">The face mask · 100 ml</p>
    <h2>The Complexion Reset</h2>
@@ -60,7 +58,7 @@
    <div class="pr"><span class="price">€55</span><a class="btn" href="complexion-reset.html">Shop the face mask</a></div>
   </article>
   <article class="card">
-   <div class="pic"><div class="cutout"><img src="souffle-pack.webp" alt="The Body Soufflé by Dear Sunday: a blush pink tube standing on a stone pebble cap engraved DS." width="384" height="780"></div>
+   <div class="pic"><div class="cutout shot"><img src="souffle-pack.webp" alt="The Body Soufflé by Dear Sunday: a pink tube standing on a stone pebble cap engraved DS., styled with Dear Sunday stickers" width="498" height="950"></div>
     <div class="note" style="right:0;top:4%"><p class="hand">for the body <span class="h">♡</span></p></div></div>
    <p class="kicker">The body cream · 250 ml</p>
    <h2>The Body Soufflé</h2>

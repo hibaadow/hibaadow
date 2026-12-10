@@ -127,3 +127,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .stickers{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .stickers .sheet{filter:drop-shadow(0 12px 18px rgba(74,40,48,.14))}
 .stickers .deco{max-width:420px;margin-top:18px}
+
+/* real product photos */
+.shot img{filter:none;border-radius:10px;box-shadow:0 18px 34px -16px rgba(74,40,48,.38),0 2px 6px rgba(74,40,48,.10)}
+.shot::after{display:none}
+.a-jar img.arch{width:100%;max-width:440px;margin:0 auto;border-radius:220px 220px 12px 12px;box-shadow:0 18px 34px -16px rgba(74,40,48,.38)}
+.note{z-index:2}
