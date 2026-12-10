@@ -111,7 +111,8 @@ const eur=n=>'€'+n.toLocaleString('en-IE');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mount=()=>document.querySelectorAll('.bagbox').forEach(box=>{
  const o=items(),ids=Object.keys(o);
- const lines=ids.map(id=>`<div class="row"><span>${o[id]} × ${esc(PRODUCTS[id].name)} &middot; <span class="note">${esc(PRODUCTS[id].variant)}</span></span><span>${eur(o[id]*PRODUCTS[id].price)}</span></div>`).join('');
+ const lines=ids.map(id=>`<div class="item"><div class="row"><span>${o[id]} × ${esc(PRODUCTS[id].name)} &middot; <span class="note">${esc(PRODUCTS[id].variant)}</span></span><span>${eur(o[id]*PRODUCTS[id].price)}</span></div>
+  <div class="gift"><img src="sticker-sheet.webp" alt="" width="64" height="44"><span>+ ${o[id]} × Dear Sunday sticker sheet <span class="h">♡</span><br><span class="note">Included with your ${PRODUCTS[id].name.replace('The ','')}</span></span><b>Free</b></div></div>`).join('');
  box.innerHTML=`<div class="row"><b>Your bag</b>${ids.length?'':'<span>Empty</span>'}</div>${lines}`+
   (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span class="price">${eur(total())}</span></div>
   <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-bag="checkout">Checkout</button><button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
