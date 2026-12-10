@@ -133,3 +133,4 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .shot::after{display:none}
 .a-jar img.arch{width:100%;max-width:440px;margin:0 auto;border-radius:220px 220px 12px 12px;box-shadow:0 18px 34px -16px rgba(74,40,48,.38)}
 .note{z-index:2}
+@media (max-width:600px){.tubestage{padding-top:64px!important;padding-bottom:64px!important}.tubestage .t-n1{top:0!important;right:0!important;left:auto!important;bottom:auto!important}.tubestage .t-n2{bottom:0!important;left:0!important;top:auto!important;right:auto!important}.tubestage .arr{display:none}}
