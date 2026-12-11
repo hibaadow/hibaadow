@@ -1,0 +1,4 @@
+name = "dear-sunday-checkout"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+# Secret, set with: npx wrangler secret put STRIPE_SECRET_KEY

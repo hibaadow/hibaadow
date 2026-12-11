@@ -96,20 +96,11 @@ const PRODUCTS={
  'reset-oily':{name:'The Complexion Reset',variant:'for oily to normal skin',price:55,url:'complexion-reset.html'},
  'souffle-dry':{name:'The Body Soufflé',variant:'for dry to normal skin',price:65,url:'body-souffle.html'},
  'souffle-oily':{name:'The Body Soufflé',variant:'for oily to normal skin',price:65,url:'body-souffle.html'}};
-/* Shopify checkout: fill these in from your Shopify admin (Products > product > variant, the number at the end of the URL).
-   While domain is empty, Checkout shows the "not open yet" message and nothing is charged. */
-const SHOPIFY={
- domain:'',            // e.g. 'dear-sunday.myshopify.com' (or 'shop.hellodearsunday.com' once connected)
- variants:{'reset-dry':'','reset-oily':'','souffle-dry':'','souffle-oily':''},
- stickers:''           // variant id of a free (€0) "Dear Sunday sticker sheet" product
-};
-const checkoutUrl=(o)=>{
- if(!SHOPIFY.domain)return '';
- const parts=[];let sheets=0;
- for(const id in o){const v=SHOPIFY.variants[id];if(!v)return '';parts.push(`${v}:${o[id]}`);sheets+=o[id];}
- if(SHOPIFY.stickers&&sheets)parts.push(`${SHOPIFY.stickers}:${sheets}`);
- return parts.length?`https://${SHOPIFY.domain}/cart/${parts.join(',')}`:'';
-};
+/* Set soldOut:true on a product above to stop it being added (also set it in dear-sunday-checkout/worker.js). */
+/* Checkout: the bag is sent to the Dear Sunday checkout service (dear-sunday-checkout/), which opens Stripe.
+   Leave CHECKOUT_URL empty until that service is live: Checkout then says it isn't open yet. */
+const CHECKOUT_URL='';   // e.g. 'https://dear-sunday-checkout.<your-name>.workers.dev/checkout'
+const SHIP={IE:{label:'Ireland',amount:4.95,freeOver:100},EU:{label:'Elsewhere in the EU',amount:12.95,freeOver:0}};
 const KEY='dear-sunday-bag-v3';
 const items=()=>{let o={};
  try{o=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -119,25 +110,44 @@ const items=()=>{let o={};
 const save=(o)=>{window.__bag=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
 const read=()=>Object.values(items()).reduce((a,b)=>a+b,0);
 const total=()=>Object.entries(items()).reduce((a,[id,n])=>a+n*PRODUCTS[id].price,0);
-const add=(id,n)=>{const o=items();o[id]=Math.min(20,(o[id]||0)+n);save(o)};
+const add=(id,n)=>{if(PRODUCTS[id].soldOut)return;const o=items();o[id]=Math.min(20,(o[id]||0)+n);save(o)};
 const write=(n)=>{if(!n)save({})};
+const region=()=>{try{return localStorage.getItem('dear-sunday-region')==='EU'?'EU':'IE'}catch(e){return window.__region||'IE'}};
+const setRegion=r=>{window.__region=r;try{localStorage.setItem('dear-sunday-region',r)}catch(e){}};
+const shipCost=()=>{const r=SHIP[region()];return r.freeOver&&total()>=r.freeOver?0:r.amount};
 const eur=n=>'€'+n.toLocaleString('en-IE');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const mount=()=>document.querySelectorAll('.bagbox').forEach(box=>{
+const mount=()=>document.querySelectorAll('.bagbox').forEach((box,n)=>{box.dataset.n=n;
  const o=items(),ids=Object.keys(o);
  const lines=ids.map(id=>`<div class="item"><div class="row"><span>${o[id]} × ${esc(PRODUCTS[id].name)} &middot; <span class="note">${esc(PRODUCTS[id].variant)}</span></span><span>${eur(o[id]*PRODUCTS[id].price)}</span></div>
   <div class="gift"><img src="sticker-sheet.webp" alt="" width="64" height="44"><span>+ ${o[id]} × Dear Sunday sticker sheet <span class="h">♡</span><br><span class="note">Included with your ${PRODUCTS[id].name.replace('The ','')}</span></span><b>Free</b></div></div>`).join('');
  box.innerHTML=`<div class="row"><b>Your bag</b>${ids.length?'':'<span>Empty</span>'}</div>${lines}`+
-  (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span class="price">${eur(total())}</span></div>
-  <p class="note" style="margin:6px 0 0">Shipping is worked out at checkout.</p>
-  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">${checkoutUrl(o)?`<a class="btn" href="${esc(checkoutUrl(o))}">Checkout</a>`:'<button class="btn" type="button" data-bag="checkout">Checkout</button>'}<button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
-  <p class="msg" hidden>Checkout isn't open yet, so nothing has been ordered or charged. Your bag stays saved in this browser.</p>`:'');
+  (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span>${eur(total())}</span></div>
+  <div class="ship"><label for="ship-${box.dataset.n}">Delivering to</label><select id="ship-${box.dataset.n}" data-bag="region">${Object.entries(SHIP).map(([k,r])=>`<option value="${k}"${k===region()?' selected':''}>${r.label}</option>`).join('')}</select></div>
+  <div class="row"><span>Shipping${SHIP[region()].freeOver&&!shipCost()?' <span class="note">(free over €'+SHIP[region()].freeOver+')</span>':''}</span><span>${shipCost()?eur(shipCost()):'Free'}</span></div>
+  ${SHIP[region()].freeOver&&shipCost()?`<p class="note" style="margin:2px 0 0">Free Irish shipping on orders of €${SHIP[region()].freeOver} or more: add ${eur(Math.round((SHIP[region()].freeOver-total())*100)/100)} more.</p>`:''}
+  <div class="row" style="margin-top:6px"><span>Total</span><span class="price">${eur(Math.round((total()+shipCost())*100)/100)}</span></div>
+  <p class="note" style="margin:4px 0 0">Discount codes can be entered at checkout.</p>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-bag="checkout">Checkout</button><button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
+  <p class="msg" hidden></p>`:'');
 });
-document.addEventListener('click',e=>{const t=e.target.closest('[data-bag]');if(!t)return;
- if(t.dataset.bag==='clear'){write(0);paint();}
- else{const m=t.closest('.bagbox').querySelector('.msg');if(m)m.hidden=false;}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-bag=region]')){setRegion(e.target.value);paint();}});
+document.addEventListener('click',async e=>{const t=e.target.closest('button[data-bag]');if(!t)return;
+ if(t.dataset.bag==='clear'){write(0);paint();return;}
+ const m=t.closest('.bagbox').querySelector('.msg');const say=x=>{if(m){m.textContent=x;m.hidden=false;}};
+ if(!CHECKOUT_URL){say("Checkout isn't open yet, so nothing has been ordered or charged. Your bag stays saved in this browser.");return;}
+ t.disabled=true;t.textContent='Opening checkout…';
+ try{const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bag:items(),region:region()})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.url&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return;}
+  say(d.error||'Checkout could not start. Please try again in a minute.');
+ }catch(err){say('Checkout could not start. Please check your connection and try again.');}
+ t.disabled=false;t.textContent='Checkout';});
 const paint=()=>{const n=read();document.querySelectorAll('.bagcount').forEach(el=>el.textContent=`Bag (${n})`);mount();document.dispatchEvent(new CustomEvent('bag',{detail:items()}));};
 window.DSBag={read,write,paint,items,add,total,PRODUCTS,eur};
+document.querySelectorAll('fieldset.skin[data-product]').forEach(fs=>{
+ fs.querySelectorAll('input[name=skin]').forEach(inp=>{const p=PRODUCTS[fs.dataset.product+'-'+inp.value];
+  if(p&&p.soldOut){inp.disabled=true;const b=inp.closest('label').querySelector('b');if(b)b.insertAdjacentHTML('beforeend',' <span class="note">· Sold out</span>');if(inp.checked){const ok=[...fs.querySelectorAll('input[name=skin]')].find(x=>!x.disabled);if(ok)ok.checked=true;}}});});
 paint();
 }
 {

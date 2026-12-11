@@ -145,3 +145,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 @media (max-width:900px){.stickers{grid-template-columns:minmax(0,1fr)}}
 .bagbox .note{position:static}.bagbox .row>span:first-child{flex:1}
 .bagbox .item .row{line-height:1.35}
+.bagbox .ship{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 2px}
+.bagbox .ship label{margin:0}
+.bagbox .ship select{width:auto;min-width:0;padding:6px 10px}
