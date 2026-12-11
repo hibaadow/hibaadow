@@ -55,8 +55,10 @@ export function readBag(bag) {
 }
 
 // Build the form fields Stripe's API expects for a Checkout Session.
-export function sessionParams({ lines, subtotal }, origin, region) {
-  const rate = SHIPPING.rates.find(r => r.region === region) || SHIPPING.rates[0];
+export const rateFor = (country) => SHIPPING.rates.find(r => r.countries.includes(country));
+
+export function sessionParams({ lines, subtotal }, origin, country) {
+  const rate = rateFor(country);
   const p = new URLSearchParams();
   p.set('mode', 'payment');
   p.set('locale', 'en');
@@ -80,8 +82,8 @@ export function sessionParams({ lines, subtotal }, origin, region) {
   });
   p.set('metadata[sticker_sheets]', String(sheets));
   p.set('metadata[bag]', lines.map(l => `${l.id}:${l.qty}`).join(','));
-  // Only the chosen region's countries can be entered, so the rate always matches the address.
-  rate.countries.forEach((c, i) => p.set(`shipping_address_collection[allowed_countries][${i}]`, c));
+  // The address form is locked to the country chosen in the bag, so the rate always matches the address.
+  p.set('shipping_address_collection[allowed_countries][0]', country);
   const free = SHIPPING.freeOver && subtotal >= SHIPPING.freeOver && rate.region === 'IE';
   const k = 'shipping_options[0][shipping_rate_data]';
   p.set(`${k}[type]`, 'fixed_amount');
@@ -121,6 +123,8 @@ export default {
     const bag = readBag(body && body.bag);
     if (bag.error) return json({ error: bag.error }, 400, origin);
 
+    const country = String((body && body.country) || '');
+    if (!rateFor(country)) return json({ error: 'Please choose the country we are delivering to.' }, 400, origin);
     const returnTo = SITE.origins.includes(origin) ? origin : SITE.home;
     const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
       method: 'POST',
@@ -128,7 +132,7 @@ export default {
         Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
         'Content-Type': 'application/x-www-form-urlencoded',
       },
-      body: sessionParams(bag, returnTo, body.region),
+      body: sessionParams(bag, returnTo, country),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.url) {

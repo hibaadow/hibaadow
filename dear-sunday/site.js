@@ -100,7 +100,12 @@ const PRODUCTS={
 /* Checkout: the bag is sent to the Dear Sunday checkout service (dear-sunday-checkout/), which opens Stripe.
    Leave CHECKOUT_URL empty until that service is live: Checkout then says it isn't open yet. */
 const CHECKOUT_URL='';   // e.g. 'https://dear-sunday-checkout.<your-name>.workers.dev/checkout'
-const SHIP={IE:{label:'Ireland',amount:3,freeOver:100},EU:{label:'Elsewhere in the EU',amount:6,freeOver:0},INT:{label:'Outside the EU',amount:10,freeOver:0}};
+const SHIP={IE:{label:'Ireland',amount:3,freeOver:100},EU:{label:'European Union',amount:6,freeOver:0},INT:{label:'Rest of the world',amount:10,freeOver:0}};
+/* Countries we deliver to; keep in step with SHIPPING in dear-sunday-checkout/worker.js */
+const COUNTRIES={IE:{IE:'Ireland'},
+ EU:{AT:'Austria',BE:'Belgium',BG:'Bulgaria',HR:'Croatia',CY:'Cyprus',CZ:'Czechia',DK:'Denmark',EE:'Estonia',FI:'Finland',FR:'France',DE:'Germany',GR:'Greece',HU:'Hungary',IT:'Italy',LV:'Latvia',LT:'Lithuania',LU:'Luxembourg',MT:'Malta',NL:'Netherlands',PL:'Poland',PT:'Portugal',RO:'Romania',SK:'Slovakia',SI:'Slovenia',ES:'Spain',SE:'Sweden'},
+ INT:{AU:'Australia',BH:'Bahrain',CA:'Canada',HK:'Hong Kong',IS:'Iceland',JP:'Japan',KW:'Kuwait',NZ:'New Zealand',NO:'Norway',OM:'Oman',QA:'Qatar',SA:'Saudi Arabia',SG:'Singapore',KR:'South Korea',CH:'Switzerland',AE:'United Arab Emirates',GB:'United Kingdom',US:'United States'}};
+const zoneOf=c=>Object.keys(COUNTRIES).find(z=>COUNTRIES[z][c]);
 const KEY='dear-sunday-bag-v3';
 const items=()=>{let o={};
  try{o=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -112,8 +117,9 @@ const read=()=>Object.values(items()).reduce((a,b)=>a+b,0);
 const total=()=>Object.entries(items()).reduce((a,[id,n])=>a+n*PRODUCTS[id].price,0);
 const add=(id,n)=>{if(PRODUCTS[id].soldOut)return;const o=items();o[id]=Math.min(20,(o[id]||0)+n);save(o)};
 const write=(n)=>{if(!n)save({})};
-const region=()=>{try{const r=localStorage.getItem('dear-sunday-region');return SHIP[r]?r:'IE'}catch(e){return window.__region||'IE'}};
-const setRegion=r=>{window.__region=r;try{localStorage.setItem('dear-sunday-region',r)}catch(e){}};
+const country=()=>{let c=window.__country;try{c=localStorage.getItem('dear-sunday-country')||c}catch(e){}return zoneOf(c)?c:'IE'};
+const setCountry=c=>{window.__country=c;try{localStorage.setItem('dear-sunday-country',c)}catch(e){}};
+const region=()=>zoneOf(country());
 const shipCost=()=>{const r=SHIP[region()];return r.freeOver&&total()>=r.freeOver?0:r.amount};
 const eur=n=>'€'+n.toLocaleString('en-IE');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -123,21 +129,21 @@ const mount=()=>document.querySelectorAll('.bagbox').forEach((box,n)=>{box.datas
   <div class="gift"><img src="sticker-sheet.webp" alt="" width="64" height="44"><span>+ ${o[id]} × Dear Sunday sticker sheet <span class="h">♡</span><br><span class="note">Included with your ${PRODUCTS[id].name.replace('The ','')}</span></span><b>Free</b></div></div>`).join('');
  box.innerHTML=`<div class="row"><b>Your bag</b>${ids.length?'':'<span>Empty</span>'}</div>${lines}`+
   (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span>${eur(total())}</span></div>
-  <div class="ship"><label for="ship-${box.dataset.n}">Delivering to</label><select id="ship-${box.dataset.n}" data-bag="region">${Object.entries(SHIP).map(([k,r])=>`<option value="${k}"${k===region()?' selected':''}>${r.label}</option>`).join('')}</select></div>
+  <div class="ship"><label for="ship-${box.dataset.n}">Delivering to</label><select id="ship-${box.dataset.n}" data-bag="country">${Object.entries(COUNTRIES).map(([z,cs])=>`<optgroup label="${SHIP[z].label} · ${eur(SHIP[z].amount)}">${Object.entries(cs).map(([c,n])=>`<option value="${c}"${c===country()?' selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}</select></div>
   <div class="row"><span>Shipping${SHIP[region()].freeOver&&!shipCost()?' <span class="note">(free over €'+SHIP[region()].freeOver+')</span>':''}</span><span>${shipCost()?eur(shipCost()):'Free'}</span></div>
   ${SHIP[region()].freeOver&&shipCost()?`<p class="note" style="margin:2px 0 0">Free Irish shipping on orders of €${SHIP[region()].freeOver} or more: add ${eur(Math.round((SHIP[region()].freeOver-total())*100)/100)} more.</p>`:''}
   <div class="row" style="margin-top:6px"><span>Total</span><span class="price">${eur(Math.round((total()+shipCost())*100)/100)}</span></div>
-  <p class="note" style="margin:4px 0 0">Discount codes can be entered at checkout.</p>
+  <p class="note" style="margin:4px 0 0">You'll add your name, street address, city and postcode on the secure checkout page, with ${esc(COUNTRIES[region()][country()])} already set. Discount codes go there too.</p>
   <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-bag="checkout">Checkout</button><button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
   <p class="msg" hidden></p>`:'');
 });
-document.addEventListener('change',e=>{if(e.target.matches('[data-bag=region]')){setRegion(e.target.value);paint();}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-bag=country]')){setCountry(e.target.value);paint();}});
 document.addEventListener('click',async e=>{const t=e.target.closest('button[data-bag]');if(!t)return;
  if(t.dataset.bag==='clear'){write(0);paint();return;}
  const m=t.closest('.bagbox').querySelector('.msg');const say=x=>{if(m){m.textContent=x;m.hidden=false;}};
  if(!CHECKOUT_URL){say("Checkout isn't open yet, so nothing has been ordered or charged. Your bag stays saved in this browser.");return;}
  t.disabled=true;t.textContent='Opening checkout…';
- try{const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bag:items(),region:region()})});
+ try{const r=await fetch(CHECKOUT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bag:items(),country:country()})});
   const d=await r.json().catch(()=>({}));
   if(r.ok&&d.url&&/^https:\/\/checkout\.stripe\.com\//.test(d.url)){location.href=d.url;return;}
   say(d.error||'Checkout could not start. Please try again in a minute.');
