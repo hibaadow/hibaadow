@@ -96,6 +96,20 @@ const PRODUCTS={
  'reset-oily':{name:'The Complexion Reset',variant:'for oily to normal skin',price:55,url:'complexion-reset.html'},
  'souffle-dry':{name:'The Body Soufflé',variant:'for dry to normal skin',price:65,url:'body-souffle.html'},
  'souffle-oily':{name:'The Body Soufflé',variant:'for oily to normal skin',price:65,url:'body-souffle.html'}};
+/* Shopify checkout: fill these in from your Shopify admin (Products > product > variant, the number at the end of the URL).
+   While domain is empty, Checkout shows the "not open yet" message and nothing is charged. */
+const SHOPIFY={
+ domain:'',            // e.g. 'dear-sunday.myshopify.com' (or 'shop.hellodearsunday.com' once connected)
+ variants:{'reset-dry':'','reset-oily':'','souffle-dry':'','souffle-oily':''},
+ stickers:''           // variant id of a free (€0) "Dear Sunday sticker sheet" product
+};
+const checkoutUrl=(o)=>{
+ if(!SHOPIFY.domain)return '';
+ const parts=[];let sheets=0;
+ for(const id in o){const v=SHOPIFY.variants[id];if(!v)return '';parts.push(`${v}:${o[id]}`);sheets+=o[id];}
+ if(SHOPIFY.stickers&&sheets)parts.push(`${SHOPIFY.stickers}:${sheets}`);
+ return parts.length?`https://${SHOPIFY.domain}/cart/${parts.join(',')}`:'';
+};
 const KEY='dear-sunday-bag-v3';
 const items=()=>{let o={};
  try{o=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -115,7 +129,8 @@ const mount=()=>document.querySelectorAll('.bagbox').forEach(box=>{
   <div class="gift"><img src="sticker-sheet.webp" alt="" width="64" height="44"><span>+ ${o[id]} × Dear Sunday sticker sheet <span class="h">♡</span><br><span class="note">Included with your ${PRODUCTS[id].name.replace('The ','')}</span></span><b>Free</b></div></div>`).join('');
  box.innerHTML=`<div class="row"><b>Your bag</b>${ids.length?'':'<span>Empty</span>'}</div>${lines}`+
   (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span class="price">${eur(total())}</span></div>
-  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-bag="checkout">Checkout</button><button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
+  <p class="note" style="margin:6px 0 0">Shipping is worked out at checkout.</p>
+  <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">${checkoutUrl(o)?`<a class="btn" href="${esc(checkoutUrl(o))}">Checkout</a>`:'<button class="btn" type="button" data-bag="checkout">Checkout</button>'}<button class="btn ghost" type="button" data-bag="clear">Empty bag</button></div>
   <p class="msg" hidden>Checkout isn't open yet, so nothing has been ordered or charged. Your bag stays saved in this browser.</p>`:'');
 });
 document.addEventListener('click',e=>{const t=e.target.closest('[data-bag]');if(!t)return;
