@@ -104,7 +104,7 @@ const SHIP={IE:{label:'Ireland',amount:3,freeOver:100},EU:{label:'European Union
 /* Countries we deliver to; keep in step with SHIPPING in dear-sunday-checkout/worker.js */
 const COUNTRIES={IE:{IE:'Ireland'},
  EU:{AT:'Austria',BE:'Belgium',BG:'Bulgaria',HR:'Croatia',CY:'Cyprus',CZ:'Czechia',DK:'Denmark',EE:'Estonia',FI:'Finland',FR:'France',DE:'Germany',GR:'Greece',HU:'Hungary',IT:'Italy',LV:'Latvia',LT:'Lithuania',LU:'Luxembourg',MT:'Malta',NL:'Netherlands',PL:'Poland',PT:'Portugal',RO:'Romania',SK:'Slovakia',SI:'Slovenia',ES:'Spain',SE:'Sweden'},
- INT:{AU:'Australia',BH:'Bahrain',CA:'Canada',HK:'Hong Kong',IS:'Iceland',JP:'Japan',KW:'Kuwait',NZ:'New Zealand',NO:'Norway',OM:'Oman',QA:'Qatar',SA:'Saudi Arabia',SG:'Singapore',KR:'South Korea',CH:'Switzerland',AE:'United Arab Emirates',GB:'United Kingdom',US:'United States'}};
+ INT:{AU:'Australia',BH:'Bahrain',CA:'Canada',HK:'Hong Kong',IS:'Iceland',JP:'Japan',KE:'Kenya',KW:'Kuwait',NZ:'New Zealand',NO:'Norway',OM:'Oman',QA:'Qatar',SA:'Saudi Arabia',SG:'Singapore',KR:'South Korea',CH:'Switzerland',AE:'United Arab Emirates',GB:'United Kingdom',US:'United States'}};
 const zoneOf=c=>Object.keys(COUNTRIES).find(z=>COUNTRIES[z][c]);
 const KEY='dear-sunday-bag-v3';
 const items=()=>{let o={};
