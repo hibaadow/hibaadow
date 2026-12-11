@@ -100,7 +100,7 @@ const PRODUCTS={
 /* Checkout: the bag is sent to the Dear Sunday checkout service (dear-sunday-checkout/), which opens Stripe.
    Leave CHECKOUT_URL empty until that service is live: Checkout then says it isn't open yet. */
 const CHECKOUT_URL='';   // e.g. 'https://dear-sunday-checkout.<your-name>.workers.dev/checkout'
-const SHIP={IE:{label:'Ireland',amount:4.95,freeOver:100},EU:{label:'Elsewhere in the EU',amount:12.95,freeOver:0}};
+const SHIP={IE:{label:'Ireland',amount:3,freeOver:100},EU:{label:'Elsewhere in the EU',amount:6,freeOver:0},INT:{label:'Outside the EU',amount:10,freeOver:0}};
 const KEY='dear-sunday-bag-v3';
 const items=()=>{let o={};
  try{o=JSON.parse(localStorage.getItem(KEY)||'null');
@@ -112,7 +112,7 @@ const read=()=>Object.values(items()).reduce((a,b)=>a+b,0);
 const total=()=>Object.entries(items()).reduce((a,[id,n])=>a+n*PRODUCTS[id].price,0);
 const add=(id,n)=>{if(PRODUCTS[id].soldOut)return;const o=items();o[id]=Math.min(20,(o[id]||0)+n);save(o)};
 const write=(n)=>{if(!n)save({})};
-const region=()=>{try{return localStorage.getItem('dear-sunday-region')==='EU'?'EU':'IE'}catch(e){return window.__region||'IE'}};
+const region=()=>{try{const r=localStorage.getItem('dear-sunday-region');return SHIP[r]?r:'IE'}catch(e){return window.__region||'IE'}};
 const setRegion=r=>{window.__region=r;try{localStorage.setItem('dear-sunday-region',r)}catch(e){}};
 const shipCost=()=>{const r=SHIP[region()];return r.freeOver&&total()>=r.freeOver?0:r.amount};
 const eur=n=>'€'+n.toLocaleString('en-IE');
