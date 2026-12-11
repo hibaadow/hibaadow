@@ -33,14 +33,21 @@ test('builds Stripe params: lines, stickers, Irish shipping, free over €100', 
 
 test('EU orders get the EU rate and EU countries only, never free', () => {
   const p = sessionParams(readBag({ 'reset-dry': 3 }), 'https://hellodearsunday.com', 'EU');
-  assert.equal(p.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '1295');
+  assert.equal(p.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '600');
   const countries = [...p.entries()].filter(([k]) => k.startsWith('shipping_address_collection')).map(([, v]) => v);
   assert.ok(countries.includes('FR') && !countries.includes('IE'));
 });
 
 test('small Irish order pays shipping', () => {
   const p = sessionParams(readBag({ 'reset-dry': 1 }), 'https://hellodearsunday.com', 'IE');
-  assert.equal(p.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '495');
+  assert.equal(p.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '300');
+});
+
+test('international orders get €10 and non-EU countries only', () => {
+  const p = sessionParams(readBag({ 'reset-dry': 3 }), 'https://hellodearsunday.com', 'INT');
+  assert.equal(p.get('shipping_options[0][shipping_rate_data][fixed_amount][amount]'), '1000');
+  const countries = [...p.entries()].filter(([k]) => k.startsWith('shipping_address_collection')).map(([, v]) => v);
+  assert.ok(countries.includes('GB') && countries.includes('US') && !countries.includes('FR') && !countries.includes('IE'));
 });
 
 test('worker: closed without a key, then calls Stripe and returns its url', async () => {

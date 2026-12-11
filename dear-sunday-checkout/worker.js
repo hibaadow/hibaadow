@@ -19,9 +19,11 @@ export const CATALOG = {
 export const SHIPPING = {
   freeOver: 10000, // free Irish shipping on orders of €100 or more (0 = never free)
   rates: [
-    { region: 'IE', name: 'Ireland, standard', amount: 495, min: 2, max: 4, countries: ['IE'] },
-    { region: 'EU', name: 'Europe, standard', amount: 1295, min: 5, max: 10,
+    { region: 'IE', name: 'Ireland, standard', amount: 300, min: 2, max: 4, countries: ['IE'] },
+    { region: 'EU', name: 'Europe, standard', amount: 600, min: 5, max: 10,
       countries: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'] },
+    { region: 'INT', name: 'International, standard', amount: 1000, min: 7, max: 14,
+      countries: ['GB','US','CA','AU','NZ','CH','NO','IS','AE','SA','QA','KW','BH','OM','SG','HK','JP','KR'] },
   ],
 };
 
