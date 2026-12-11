@@ -54,7 +54,6 @@ h2{font:600 clamp(32px,4.4vw,50px)/1.05 "Playfair Display",Georgia,serif;letter-
 h3{font:italic 600 24px/1.2 "Playfair Display",Georgia,serif;margin:0 0 8px}
 .cols{columns:2 300px;column-gap:40px;column-rule:1px solid rgba(74,40,48,.3)}
 .cols p{margin:0 0 14px}
-.cols p:first-child::first-letter{font:600 64px/.8 "Playfair Display",Georgia,serif;float:left;padding:6px 8px 0 0}
 .feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .photo{border:1px solid var(--line);padding:10px;background:var(--paper)}
 .photo figcaption{font-size:15px;color:var(--soft);padding-top:8px;font-style:italic}
@@ -63,7 +62,7 @@ h3{font:italic 600 24px/1.2 "Playfair Display",Georgia,serif;margin:0 0 8px}
 .three>div+div{border-left:1px solid var(--line)}
 .three>div:first-child{padding-left:0}
 .three p{margin:0}
-.three .when{font:italic 600 46px/1 "Playfair Display",Georgia,serif;color:var(--blue);display:block;margin-bottom:6px}
+.three .when{font:600 22px/1 "Playfair Display",Georgia,serif;color:var(--ink);display:block;margin-bottom:8px}
 .note{font-size:14px;color:var(--soft);font-style:italic}
 
 /* footer */

@@ -126,7 +126,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const mount=()=>document.querySelectorAll('.bagbox').forEach((box,n)=>{box.dataset.n=n;
  const o=items(),ids=Object.keys(o);
  const lines=ids.map(id=>`<div class="item"><div class="row"><span>${o[id]} × ${esc(PRODUCTS[id].name)} &middot; <span class="note">${esc(PRODUCTS[id].variant)}</span></span><span>${eur(o[id]*PRODUCTS[id].price)}</span></div>
-  <div class="gift"><img src="sticker-sheet.webp" alt="" width="64" height="44"><span>+ ${o[id]} × Dear Sunday sticker sheet <span class="h">♡</span><br><span class="note">Included with your ${PRODUCTS[id].name.replace('The ','')}</span></span><b>Free</b></div></div>`).join('');
+  <div class="gift"><img src="sticker-sheet.webp" alt="" width="64" height="44"><span>+ ${o[id]} × Dear Sunday sticker sheet<br><span class="note">Included with your ${PRODUCTS[id].name.replace('The ','')}</span></span><b>Free</b></div></div>`).join('');
  box.innerHTML=`<div class="row"><b>Your bag</b>${ids.length?'':'<span>Empty</span>'}</div>${lines}`+
   (ids.length?`<div class="row" style="border-top:1px solid var(--line);margin-top:8px;padding-top:8px"><span>Subtotal</span><span>${eur(total())}</span></div>
   <div class="ship"><label for="ship-${box.dataset.n}">Delivering to</label><select id="ship-${box.dataset.n}" data-bag="country">${Object.entries(COUNTRIES).map(([z,cs])=>`<optgroup label="${SHIP[z].label} · ${eur(SHIP[z].amount)}">${Object.entries(cs).map(([c,n])=>`<option value="${c}"${c===country()?' selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}</select></div>
