@@ -8,7 +8,7 @@ nobody can change a price by editing the website.
 
 - One checkout for the whole bag (any mix of products, skin types and quantities)
 - Delivery address, shipping rate and delivery estimate
-- Shipping: Ireland €3, rest of the EU €6, outside the EU €10 (UK, US, Canada, Australia and more). The customer picks their country in the bag; Stripe then asks for name, address, city and postcode, locked to that country. To add a country, add it to the list in `worker.js` AND to `COUNTRIES` in `../dear-sunday/site.js`
+- Shipping: Ireland €3, rest of the EU €6, outside the EU €10 (UK, US, Canada, Australia, Kenya and more). The customer picks their country in the bag; Stripe then asks for name, address, city and postcode, locked to that country. To add a country, add it to the list in `worker.js` AND to `COUNTRIES` in `../dear-sunday/site.js`
 - Free Irish shipping over €100 (change `freeOver` in `worker.js`)
 - Discount codes (create them in Stripe: Product catalogue → Coupons → add a promotion code)
 - A "free sticker sheet" note on every product and on the pay button

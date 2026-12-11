@@ -23,7 +23,7 @@ export const SHIPPING = {
     { region: 'EU', name: 'Europe, standard', amount: 600, min: 5, max: 10,
       countries: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'] },
     { region: 'INT', name: 'International, standard', amount: 1000, min: 7, max: 14,
-      countries: ['GB','US','CA','AU','NZ','CH','NO','IS','AE','SA','QA','KW','BH','OM','SG','HK','JP','KR'] },
+      countries: ['GB','US','CA','AU','KE','NZ','CH','NO','IS','AE','SA','QA','KW','BH','OM','SG','HK','JP','KR'] },
   ],
 };
 
