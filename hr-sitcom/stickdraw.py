@@ -137,6 +137,11 @@ def head(c, who, f):
         inner = (f.get("anger", 0) - f.get("sad", 0)) * 0.1 * r; by = ey - ry - 0.13 * r - rz * 0.12 * r
         c.move_to(ex - i * 0.1 * r, by + inner); c.curve_to(ex - i * 0.02 * r, by - 0.05 * r, ex + i * 0.1 * r, by - 0.05 * r, ex + i * 0.18 * r, by + 0.02 * r - 0.4 * inner)
         ink(c, 4)
+    if f.get("shades", 0) > 0.5:                                               # sunglasses
+        for i in (-1, 1):
+            ex = fx + i * 0.3 * r; c.new_sub_path(); c.arc(ex, -0.08 * r, 0.3 * r, 0, 2 * math.pi)
+            c.set_source_rgb(0.08, 0.08, 0.1); c.fill_preserve(); ink(c, 4)
+        c.move_to(fx - 0.05 * r, -0.12 * r); c.line_to(fx + 0.05 * r, -0.12 * r); ink(c, 5)
     o = f.get("open", 0); wd = f.get("wide", 0); rd = f.get("round", 0); sm = f.get("smile", 0); sk = f.get("smirk", 0)
     mx, my = fx * 1.05, 0.52 * r; w = 0.17 * r * (1 + 0.5 * wd - 0.45 * rd)
     if f.get("rage", 0) > 0.5:
