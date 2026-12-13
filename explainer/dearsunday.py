@@ -27,10 +27,10 @@ SCENES = [
     ("feelings", "But the founder understood something else about the beauty industry. People don't just buy products. They buy feelings, experiences, and identities."),
     ("aesthetic", "So instead of following the clinical aesthetic of traditional skincare brands, Dear Sunday took inspiration from Scandinavian interiors, vintage fashion magazines, and the feeling of a slow Sunday morning."),
     ("packaging", "The packaging was designed to be something you wouldn't hide inside your bathroom cabinet. Something you would proudly leave on your vanity. Something you would want to photograph."),
-    ("map", "In this imagined launch story, the product began going viral across Scandinavia, Ireland, and Southeast Asia. From Stockholm to Dublin, Singapore to Kuala Lumpur,"),
+    ("map", "In this imagined launch story, the product began going viral across Scandinavia, Ireland, and Asia. From Stockholm to Dublin, to Singapore, Seoul and Tokyo,"),
     ("social", "Dear Sunday started appearing in skincare routines, bathroom shelf tours, and aesthetic Sunday reset videos."),
     ("ritual", "The brand wasn't simply selling a cream. It was turning skincare into a ritual."),
-    ("body", "And the facial cream mask was only the beginning. Dear Sunday also envisioned a rich body cream, bringing the same approach to uneven skin tone beyond the face."),
+    ("body", "And the facial cream mask was only the beginning. Dear Sunday also envisioned a rich body cream, bringing the same approach to uneven skin tone beyond the face. Underarms. The neck. Even knuckles."),
     ("philosophy", "Two products. One philosophy. Skincare that feels as beautiful as it looks."),
     ("outro", "But could a small, independent skincare brand compete with some of the biggest names in the beauty industry? That is where the Dear Sunday story really begins."),
 ]
@@ -48,11 +48,11 @@ def build():
             if kk is None:
                 from kokoro_onnx import Kokoro
                 kk = Kokoro(f"{SCR}/kokoro/kokoro-v1.0.onnx", f"{SCR}/kokoro/voices-v1.0.bin")
-            a, _ = kk.create(text, voice="af_heart", speed=1.22, lang="en-us"); a = np.asarray(a, np.float32)
+            a, _ = kk.create(text, voice="am_michael", speed=1.27, lang="en-us"); a = np.asarray(a, np.float32)
         idx = np.where(np.abs(a) > 0.008)[0]; a = a[max(0, idx[0] - 240): idx[-1] + 2400]; a = a / np.abs(a).max() * 0.8
         d = len(a) / SR
         segs.append(dict(name=name, text=SUBS.get(name, text), a=a, t0=t, t1=t + d, s0=t - 0.35, s1=t + d + 0.55))
-        t += d + 0.22
+        t += d + 0.2
     return segs, t + 1.8
 
 SEGS, DUR = build()
@@ -118,16 +118,9 @@ def serif(c, x, y, s, size, col=None, italic=True, anchor="c", a=1.0):
     c.move_to(x + dx - e.x_bearing, y - e.height / 2 - e.y_bearing); c.set_source_rgba(*(col or IVORY), a); c.show_text(s); c.new_path()
 
 def tartan(c, x, y, w, h, a=1.0):
-    """subtle navy / powder-blue / ivory plaid band"""
-    c.save(); c.rectangle(x, y, w, h); c.clip()
-    c.rectangle(x, y, w, h); c.set_source_rgba(0.12, 0.2, 0.4, a); c.fill()
-    for k in range(int(w / 24) + 2):
-        c.rectangle(x + k * 24, y, 8, h); c.set_source_rgba(0.69, 0.82, 0.93, 0.35 * a); c.fill()
-        c.rectangle(x + k * 24 + 14, y, 2, h); c.set_source_rgba(0.97, 0.94, 0.88, 0.5 * a); c.fill()
-    for k in range(int(h / 24) + 2):
-        c.rectangle(x, y + k * 24, w, 8); c.set_source_rgba(0.69, 0.82, 0.93, 0.3 * a); c.fill()
-        c.rectangle(x, y + k * 24 + 14, w, 2); c.set_source_rgba(0.97, 0.94, 0.88, 0.45 * a); c.fill()
-    c.restore()
+    """accent band in the packaging's blush pink (replaces the earlier plaid)"""
+    c.rectangle(x, y, w, h); c.set_source_rgba(0.89, 0.8, 0.78, a); c.fill()
+    c.rectangle(x, y + h * 0.45, w, max(1.5, h * 0.06)); c.set_source_rgba(0.97, 0.94, 0.9, 0.8 * a); c.fill()
 
 BLUSH, BLUSH_D, EMBOSS = (0.89, 0.8, 0.78), (0.8, 0.69, 0.67), (0.66, 0.53, 0.52)
 def jar(c, x, y, s=1.0, a=1.0):
@@ -292,7 +285,7 @@ def sc_packaging(c, u, t):
             c.move_to(x, y + 34 * sy); c.line_to(x, y); c.line_to(x + 34 * sx, y); stroke(c, 5, IVORY, v)
         if u < 0.62: c.rectangle(0, 0, 1080, 608); c.set_source_rgba(1, 1, 1, 0.6 * (1 - (u - 0.55) / 0.07)); c.fill()
 
-CITIES = [("STOCKHOLM", 560, 150), ("DUBLIN", 470, 175), ("SINGAPORE", 830, 370), ("KUALA LUMPUR", 815, 345)]
+CITIES = [("STOCKHOLM", 560, 150), ("DUBLIN", 470, 175), ("SINGAPORE", 820, 380), ("SEOUL", 868, 228), ("TOKYO", 912, 248)]
 def worldmap(c, a=1.0):
     blobs = [(170, 200, 160, 110), (280, 380, 80, 120), (520, 200, 90, 70), (560, 330, 80, 110), (760, 230, 180, 110), (860, 430, 70, 40)]
     for x, y, w, h in blobs:
@@ -301,11 +294,11 @@ def worldmap(c, a=1.0):
 def sc_map(c, u, t):
     worldmap(c)
     for k, (n_, x, y) in enumerate(CITIES):
-        v = appear(u, 0.15 + k * 0.15)
+        v = appear(u, 0.1 + k * 0.12)
         if v <= 0: continue
         for r in (10, 22 + 8 * math.sin(t * 4 + k)): c.new_sub_path(); c.arc(x, y, r, 0, 2 * math.pi); stroke(c, 2.5, PB, v)
-        label(c, x + (30 if k != 3 else -30), y + (0 if k != 3 else 0), n_, 13, IVORY, True, "l" if k != 3 else "r")
-    if u > 0.7: poly(c, [(470, 175), (560, 150), (815, 345), (830, 370)], 2, PB, appear(u, 0.7), [6, 8])
+        label(c, x + (-28 if k in (1, 3) else 40), y + (-26 if k == 3 else 0), n_, 13, IVORY, True, "r" if k in (1, 3) else "l")
+    if u > 0.75: poly(c, [(470, 175), (560, 150), (868, 228), (912, 248), (820, 380)], 2, PB, appear(u, 0.75), [6, 8])
     rrect(c, 360, 520, 360, 40, 8); fill(c, PANEL, keep=True); stroke(c, 2, PB); label(c, 540, 540, "IMAGINED LAUNCH SCENARIO", 14, PB, True, "c")
 
 def phone(c, x, y, kind, v):
@@ -344,11 +337,23 @@ def sc_ritual(c, u, t):
     serif(c, 540, 110, "not a cream. a ritual.", 40, IVORY, a=appear(u, 0.6))
 
 def sc_body(c, u, t):
-    jar(c, 380, 340, 1.2)
-    v = appear(u, 0.35, 0.2)
-    if v > 0: body_cream(c, 700, 320, 1.1 * (0.8 + 0.2 * v), v); label(c, 700, 480, "ENVISIONED: RICH BODY CREAM", 13, PB, True, "c")
-    label(c, 380, 480, "FACIAL CREAM MASK", 13, IVORY, True, "c")
-    if u > 0.65: label(c, 540, 90, "UNEVEN TONE, BEYOND THE FACE", 18, PB, True, "c")
+    jar(c, 150, 300, 0.75); label(c, 150, 400, "FACE", 12, IVORY, True, "c")
+    v = appear(u, 0.15, 0.2)
+    if v > 0: body_cream(c, 330, 300, 0.75 * (0.8 + 0.2 * v), v); label(c, 330, 420, "ENVISIONED BODY CREAM", 11, PB, True, "c")
+    bx, by = 760, 300                                                          # simple line figure with the target areas
+    c.new_sub_path(); c.arc(bx, by - 170, 38, 0, 2 * math.pi); stroke(c, 3, IVORY)
+    c.move_to(bx - 15, by - 132); c.line_to(bx - 15, by - 110); c.move_to(bx + 15, by - 132); c.line_to(bx + 15, by - 110); stroke(c, 3, IVORY)
+    c.move_to(bx - 70, by - 105); c.line_to(bx + 70, by - 105); c.line_to(bx + 55, by + 90); c.line_to(bx - 55, by + 90); c.close_path(); stroke(c, 3, IVORY)
+    for sx in (-1, 1):
+        c.move_to(bx + sx * 70, by - 105); c.line_to(bx + sx * 120, by + 10); c.line_to(bx + sx * 135, by + 100); stroke(c, 3, IVORY)
+    spots = [("NECK", bx, by - 118, 0.3, (bx + 120, by - 190)), ("UNDERARMS", bx - 72, by - 85, 0.45, (bx - 260, by - 60)),
+             ("UNDERARMS", bx + 72, by - 85, 0.45, None), ("KNUCKLES", bx + 137, by + 108, 0.6, (bx + 120, by + 170)), ("KNUCKLES", bx - 137, by + 108, 0.6, None)]
+    for name, x, y, st, lab in spots:
+        w_ = appear(u, st, 0.1)
+        if w_ <= 0: continue
+        r = 16 + 3 * math.sin(t * 4); c.new_sub_path(); c.arc(x, y, r, 0, 2 * math.pi); c.set_source_rgba(0.89, 0.8, 0.78, 0.35 * w_); c.fill_preserve(); stroke(c, 2.5, PB, w_)
+        if lab: label(c, lab[0], lab[1], name, 16, PB, True, "c")
+    label(c, 540, 560, "UNEVEN TONE, BEYOND THE FACE", 16, IVORY, True, "c") if u > 0.75 else None
 
 def sc_philosophy(c, u, t):
     jar(c, 380, 330, 0.9); body_cream(c, 700, 310, 0.8)
