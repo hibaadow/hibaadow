@@ -129,21 +129,43 @@ def tartan(c, x, y, w, h, a=1.0):
         c.rectangle(x, y + k * 24 + 14, w, 2); c.set_source_rgba(0.97, 0.94, 0.88, 0.45 * a); c.fill()
     c.restore()
 
+BLUSH, BLUSH_D, EMBOSS = (0.89, 0.8, 0.78), (0.8, 0.69, 0.67), (0.66, 0.53, 0.52)
 def jar(c, x, y, s=1.0, a=1.0):
-    """placeholder Dear Sunday jar: ivory jar, navy lid, tartan band, serif wordmark (to be replaced with real packaging)"""
+    """the real Dear Sunday jar, redrawn: blush-pink matte jar and lid, embossed serif wordmark"""
     c.save(); c.translate(x, y); c.scale(s, s)
-    rrect(c, -95, -40, 190, 120, 22); fill(c, (0.97, 0.94, 0.88), a, keep=True); stroke(c, 3, (0.05, 0.08, 0.18), a)
-    tartan(c, -95, -10, 190, 18, a)
-    serif(c, 0, 40, "Dear Sunday", 26, (0.06, 0.1, 0.25), a=a); label(c, 0, 66, "CREAM MASK", 10, (0.3, 0.36, 0.5), True, "c")
-    rrect(c, -100, -82, 200, 46, 14); fill(c, (0.08, 0.13, 0.3), a, keep=True); stroke(c, 3, (0.05, 0.08, 0.18), a)
+    rrect(c, -95, -45, 190, 130, 20); fill(c, BLUSH, a, keep=True); stroke(c, 2.5, (0.05, 0.08, 0.18), a)
+    c.rectangle(-95, -45, 190, 18); c.set_source_rgba(*BLUSH_D, 0.35 * a); c.fill()
+    serif(c, 0, 25, "Dear Sunday.", 26, EMBOSS, italic=False, a=a)
+    rrect(c, -100, -78, 200, 36, 12); fill(c, BLUSH, a, keep=True); stroke(c, 2.5, (0.05, 0.08, 0.18), a)
     c.restore()
 
 def body_cream(c, x, y, s=1.0, a=1.0):
+    """envisioned body cream, drawn in the same blush-and-ivory family (concept)"""
     c.save(); c.translate(x, y); c.scale(s, s)
-    c.move_to(-55, 110); c.line_to(55, 110); c.line_to(48, -90); c.line_to(-48, -90); c.close_path(); fill(c, (0.97, 0.94, 0.88), a, keep=True); stroke(c, 3, (0.05, 0.08, 0.18), a)
-    rrect(c, -40, -130, 80, 42, 10); fill(c, (0.08, 0.13, 0.3), a, keep=True); stroke(c, 3, (0.05, 0.08, 0.18), a)
-    tartan(c, -50, 60, 100, 14, a); serif(c, 0, -20, "Dear", 22, (0.06, 0.1, 0.25), a=a); serif(c, 0, 8, "Sunday", 22, (0.06, 0.1, 0.25), a=a)
-    label(c, 0, 38, "BODY CREAM", 9, (0.3, 0.36, 0.5), True, "c"); c.restore()
+    c.move_to(-55, 110); c.line_to(55, 110); c.line_to(48, -90); c.line_to(-48, -90); c.close_path(); fill(c, (0.97, 0.94, 0.9), a, keep=True); stroke(c, 2.5, (0.05, 0.08, 0.18), a)
+    rrect(c, -40, -128, 80, 40, 10); fill(c, BLUSH, a, keep=True); stroke(c, 2.5, (0.05, 0.08, 0.18), a)
+    c.rectangle(-55, 92, 110, 18); c.set_source_rgba(*BLUSH, a); c.fill()
+    serif(c, 0, -15, "Dear", 22, EMBOSS, italic=False, a=a); serif(c, 0, 12, "Sunday.", 22, EMBOSS, italic=False, a=a)
+    label(c, 0, 45, "BODY CREAM", 9, EMBOSS, True, "c"); c.restore()
+
+def box(c, x, y, s=1.0, a=1.0):
+    c.save(); c.translate(x, y); c.scale(s, s)
+    c.rectangle(-80, -90, 160, 180); fill(c, (0.97, 0.94, 0.9), a, keep=True); stroke(c, 2.5, (0.05, 0.08, 0.18), a)
+    c.rectangle(-80, 70, 160, 20); c.set_source_rgba(*BLUSH, a); c.fill()
+    serif(c, 0, -40, "Dear Sunday.", 22, EMBOSS, italic=False, a=a); label(c, 0, 5, "FACE CREAM MASK", 10, EMBOSS, True, "c")
+    label(c, 0, 25, "HYPERPIGMENTATION CARE", 7, EMBOSS, True, "c"); c.restore()
+
+_PHOTO = {}
+def photo(c, x, y, w, h, a=1.0, zoom=1.0, cx=0.5, cy=0.5):
+    """paint the founder's packaging photo, cropped to cover (x, y, w, h), with rounded corners"""
+    if "s" not in _PHOTO:
+        im = cv2.imread(os.path.join(HERE, "assets", "dearsunday_packaging.png"))
+        bgra = np.ascontiguousarray(np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]))
+        _PHOTO["arr"] = bgra; _PHOTO["s"] = cairo.ImageSurface.create_for_data(bgra, cairo.FORMAT_ARGB32, im.shape[1], im.shape[0]); _PHOTO["wh"] = (im.shape[1], im.shape[0])
+    iw, ih = _PHOTO["wh"]; sc = max(w / iw, h / ih) * zoom
+    c.save(); rrect(c, x, y, w, h, 14); c.clip()
+    c.translate(x + w / 2 - iw * sc * cx, y + h / 2 - ih * sc * cy); c.scale(sc, sc); c.set_source_surface(_PHOTO["s"], 0, 0); c.paint_with_alpha(a); c.restore()
+    rrect(c, x, y, w, h, 14); stroke(c, 2.5, IVORY, a)
 
 def bottle(c, x, y, h, col, a=1.0):
     rrect(c, x - 18, y - h, 36, h, 6); fill(c, col, a, keep=True); stroke(c, 2, (0.05, 0.08, 0.18), a)
@@ -207,20 +229,20 @@ def sc_inspiration(c, u, t):
     v = appear(u, 0.4, 0.2)
     if v > 0:
         jar(c, 540, 330, 1.3 * (0.8 + 0.2 * v), v)
-        serif(c, 540, 110, "Dear Sunday", 64, IVORY, a=v)
+        serif(c, 540, 110, "Dear Sunday.", 64, IVORY, italic=False, a=v)
     if u > 0.75:
         c.save(); c.translate(860, 470)
         c.move_to(-22, -40); c.line_to(-22, 0); c.line_to(-40, 40); c.line_to(40, 40); c.line_to(22, 0); c.line_to(22, -40); stroke(c, 3, IVORY, 0.8)
         c.move_to(-50, -50); c.line_to(50, 50); stroke(c, 5, RED); c.restore(); label(c, 860, 540, "NOT A CHEMISTRY EXPERIMENT", 12, DIM, True, "c")
 
 def sc_product(c, u, t):
-    jar(c, 330, 330, 1.6)
-    calls = [("LEAVE-ON", 150), ("RICH FACIAL CREAM MASK", 230), ("TARGETS THE APPEARANCE", 310), ("OF DARK SPOTS", 340), ("SUPPORTS THE MOISTURE BARRIER", 420)]
+    v = appear(u, 0.0, 0.2); photo(c, 40, 70, 600, 470, v, 1.0 + 0.05 * u, 0.36, 0.55)
+    calls = [("LEAVE-ON", 140), ("RICH FACIAL CREAM MASK", 215), ("TARGETS THE APPEARANCE", 290), ("OF DARK SPOTS", 318), ("SUPPORTS THE", 395), ("MOISTURE BARRIER", 423)]
     for k, (txt, y) in enumerate(calls):
-        v = appear(u, 0.1 + k * 0.13)
-        if v > 0:
-            if txt != "OF DARK SPOTS": poly(c, [(500, 330), (600, y)], 2, PB, v, [5, 6])
-            label(c, 610, y, txt, 18, IVORY if k != 2 else PB, True)
+        w_ = appear(u, 0.12 + k * 0.1)
+        if w_ > 0:
+            if txt not in ("OF DARK SPOTS", "MOISTURE BARRIER"): poly(c, [(560, 330), (670, y)], 2, PB, w_, [5, 6])
+            label(c, 680, y, txt, 17, IVORY if k not in (2, 3) else PB, True)
 
 def sc_formula(c, u, t):
     v = ease(u / 0.6); off = 150 * (1 - v)
@@ -256,21 +278,20 @@ def sc_aesthetic(c, u, t):
             for j in range(3): c.move_to(x + 105 + j * 20, 290); c.curve_to(x + 95 + j * 20, 270, x + 115 + j * 20, 255, x + 105 + j * 20, 235); stroke(c, 2, IVORY, 0.5 * v)
 
 def sc_packaging(c, u, t):
-    if u < 0.3:                                                             # sketch phase: dashed outlines drawing in
-        v = ease(u / 0.3); c.set_dash([6, 6]); rrect(c, 380, 260, 320 * v, 200, 30); stroke(c, 2, PB); c.set_dash([])
-        label(c, 540, 500, "PACKAGING SKETCH", 14, DIM, True, "c")
-    else:
-        c.rectangle(240, 430, 600, 14); fill(c, (0.55, 0.45, 0.38)); c.new_sub_path(); c.arc(540, 220, 150, math.pi, 2 * math.pi); stroke(c, 3, IVORY, 0.6)   # vanity + mirror
-        jar(c, 540, 360, 1.1)
+    if u < 0.28:                                                            # sketch phase: dashed jar outline drawing in
+        v = ease(u / 0.28); c.set_dash([6, 6]); rrect(c, 420, 240, 240 * v, 150, 24); stroke(c, 2, PB); rrect(c, 410, 205, 260 * v, 40, 14); stroke(c, 2, PB); c.set_dash([])
+        serif(c, 540, 320, "Dear Sunday.", 30, PB, italic=False, a=v); label(c, 540, 470, "PACKAGING SKETCH", 14, DIM, True, "c")
+    elif u < 0.55:
+        c.rectangle(240, 440, 600, 14); fill(c, (0.55, 0.45, 0.38)); c.new_sub_path(); c.arc(540, 230, 150, math.pi, 2 * math.pi); stroke(c, 3, IVORY, 0.6)
+        jar(c, 470, 360, 1.0); box(c, 680, 350, 0.95)
         for k, txt in enumerate(("NOT FOR THE CABINET", "MADE FOR THE VANITY")):
-            if u > 0.35 + k * 0.15: label(c, 140 + k * 600, 120, txt, 15, PB, True)
-        if u > 0.7:
-            v = appear(u, 0.7); c.rectangle(370, 170, 340, 320); stroke(c, 4, IVORY, v)
-            for (x, y, sx, sy) in ((370, 170, 1, 1), (710, 170, -1, 1), (370, 490, 1, -1), (710, 490, -1, -1)):
-                c.move_to(x, y + 30 * sy); c.line_to(x, y); c.line_to(x + 30 * sx, y); stroke(c, 6, PB, v)
-            if u < 0.76: c.rectangle(0, 0, 1080, 608); c.set_source_rgba(1, 1, 1, 0.5 * (1 - (u - 0.7) / 0.06)); c.fill()
+            if u > 0.3 + k * 0.1: label(c, 140 + k * 600, 110, txt, 15, PB, True)
+    else:                                                                    # the real product photo, framed like a camera shot
+        v = appear(u, 0.55, 0.1); photo(c, 120, 60, 840, 500, v, 1.0 + 0.04 * (u - 0.55), 0.5, 0.5)
+        for (x, y, sx, sy) in ((150, 90, 1, 1), (930, 90, -1, 1), (150, 530, 1, -1), (930, 530, -1, -1)):
+            c.move_to(x, y + 34 * sy); c.line_to(x, y); c.line_to(x + 34 * sx, y); stroke(c, 5, IVORY, v)
+        if u < 0.62: c.rectangle(0, 0, 1080, 608); c.set_source_rgba(1, 1, 1, 0.6 * (1 - (u - 0.55) / 0.07)); c.fill()
 
-CITIES = [("STOCKHOLM", 560, 150), ("DUBLIN", 470, 175), ("SINGAPORE", 830, 370), ("KUALA LUMPUR", 815, 345)]
 def worldmap(c, a=1.0):
     blobs = [(170, 200, 160, 110), (280, 380, 80, 120), (520, 200, 90, 70), (560, 330, 80, 110), (760, 230, 180, 110), (860, 430, 70, 40)]
     for x, y, w, h in blobs:
@@ -329,10 +350,10 @@ def sc_body(c, u, t):
     if u > 0.65: label(c, 540, 90, "UNEVEN TONE, BEYOND THE FACE", 18, PB, True, "c")
 
 def sc_philosophy(c, u, t):
-    jar(c, 380, 380, 0.9); body_cream(c, 700, 360, 0.8)
+    jar(c, 380, 330, 0.9); body_cream(c, 700, 310, 0.8)
     for k, (txt, y) in enumerate((("TWO PRODUCTS.", 100), ("ONE PHILOSOPHY.", 170))):
         if u > 0.05 + k * 0.2: label(c, 540, y, txt, 40, IVORY if k == 0 else PB, True, "c", mono=False)
-    if u > 0.55: serif(c, 540, 540, "skincare that feels as beautiful as it looks", 28, IVORY, a=appear(u, 0.55))
+    if u > 0.55: serif(c, 540, 470, "skincare that feels as beautiful as it looks", 28, IVORY, a=appear(u, 0.55))
 
 def sc_outro(c, u, t):
     for k, (x, h) in enumerate(((150, 400), (300, 470), (790, 430), (940, 380))):     # giant industry towers
