@@ -229,7 +229,7 @@ def sc_inspiration(c, u, t):
         c.move_to(-50, -50); c.line_to(50, 50); stroke(c, 5, RED); c.restore(); label(c, 860, 540, "NOT A CHEMISTRY EXPERIMENT", 12, DIM, True, "c")
 
 def sc_product(c, u, t):
-    v = appear(u, 0.0, 0.2); photo(c, 40, 70, 600, 470, v, 1.0 + 0.05 * u, 0.36, 0.55)
+    v = appear(u, 0.0, 0.2); c.save(); c.translate(0, 20 * (1 - v)); jar(c, 205, 340, 1.4, v); box(c, 460, 330, 1.0, v); c.restore()
     calls = [("LEAVE-ON", 140), ("RICH FACIAL CREAM MASK", 215), ("TARGETS THE APPEARANCE", 290), ("OF DARK SPOTS", 318), ("SUPPORTS THE", 395), ("MOISTURE BARRIER", 423)]
     for k, (txt, y) in enumerate(calls):
         w_ = appear(u, 0.12 + k * 0.1)
@@ -280,7 +280,9 @@ def sc_packaging(c, u, t):
         for k, txt in enumerate(("NOT FOR THE CABINET", "MADE FOR THE VANITY")):
             if u > 0.3 + k * 0.1: label(c, 140 + k * 600, 110, txt, 15, PB, True)
     else:                                                                    # the real product photo, framed like a camera shot
-        v = appear(u, 0.55, 0.1); photo(c, 120, 60, 840, 500, v, 1.0 + 0.04 * (u - 0.55), 0.5, 0.5)
+        v = appear(u, 0.55, 0.1); z = 1.0 + 0.08 * ease((u - 0.55) / 0.45)
+        c.rectangle(150, 478, 780, 12); fill(c, (0.55, 0.45, 0.38), v)
+        c.save(); c.translate(540, 330); c.scale(z, z); c.translate(-540, -330); jar(c, 400, 350, 1.45, v); box(c, 700, 365, 1.25, v); c.restore()
         for (x, y, sx, sy) in ((150, 90, 1, 1), (930, 90, -1, 1), (150, 530, 1, -1), (930, 530, -1, -1)):
             c.move_to(x, y + 34 * sy); c.line_to(x, y); c.line_to(x + 34 * sx, y); stroke(c, 5, IVORY, v)
         if u < 0.62: c.rectangle(0, 0, 1080, 608); c.set_source_rgba(1, 1, 1, 0.6 * (1 - (u - 0.55) / 0.07)); c.fill()
