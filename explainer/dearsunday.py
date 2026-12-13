@@ -292,6 +292,7 @@ def sc_packaging(c, u, t):
             c.move_to(x, y + 34 * sy); c.line_to(x, y); c.line_to(x + 34 * sx, y); stroke(c, 5, IVORY, v)
         if u < 0.62: c.rectangle(0, 0, 1080, 608); c.set_source_rgba(1, 1, 1, 0.6 * (1 - (u - 0.55) / 0.07)); c.fill()
 
+CITIES = [("STOCKHOLM", 560, 150), ("DUBLIN", 470, 175), ("SINGAPORE", 830, 370), ("KUALA LUMPUR", 815, 345)]
 def worldmap(c, a=1.0):
     blobs = [(170, 200, 160, 110), (280, 380, 80, 120), (520, 200, 90, 70), (560, 330, 80, 110), (760, 230, 180, 110), (860, 430, 70, 40)]
     for x, y, w, h in blobs:
