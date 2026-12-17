@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sway · Find your people.</title>
-  <meta name="description" content="A friendship app just for girls. Always a group of 4, never one-on-one. Join the Sway waitlist.">
+  <title>Build a Bestie · Find your people in Dublin.</title>
+  <meta name="description" content="Build your bestie group in Dublin. A friendship app just for girls. Always a group of 4, never one-on-one. Join the waitlist.">
   <meta name="theme-color" content="#F4857C">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sway · Find your people.">
-  <meta property="og:description" content="A friendship app just for girls. Always a group of 4, never one-on-one. Join the waitlist.">
-  <meta property="og:image" content="/sway_girl_profile_picture.png">
+  <meta property="og:title" content="Build a Bestie · Find your people in Dublin.">
+  <meta property="og:description" content="A friendship app just for girls in Dublin. Always a group of 4, never one-on-one. Join the waitlist.">
+  <meta property="og:image" content="/bestie_logo.png">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="/sway_girl_profile_picture.png">
-  <link rel="apple-touch-icon" href="/sway_girl_profile_picture.png">
+  <link rel="icon" href="/bestie_logo.png">
+  <link rel="apple-touch-icon" href="/bestie_logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,10 +26,11 @@
   <!-- 1. Hero -->
   <header class="hero gradient">
     <div class="hero-inner">
-      <img class="hero-logo" src="/sway_girl_profile_picture.png" alt="Sway" width="132" height="132"
-           onerror="this.outerHTML='<span class=&quot;wordmark&quot;>sway</span>'">
+      <img class="hero-logo" src="/bestie_logo.png" alt="Build a Bestie" width="132" height="132"
+           onerror="this.outerHTML='<span class=&quot;wordmark&quot;>build a bestie</span>'">
+      <p class="badge">📍 Launching in Dublin first</p>
       <h1>Find your people.</h1>
-      <p class="sub">A friendship app just for girls. Always a group of 4, never one-on-one.</p>
+      <p class="sub">Build your bestie group. A friendship app just for girls in Dublin. Always a group of 4, never one-on-one.</p>
       <a class="btn btn-white" href="#join">Join the waitlist</a>
     </div>
   </header>
@@ -42,8 +43,8 @@
         <li>
           <span class="step-num">1</span>
           <div>
-            <h3>Tell us your vibe</h3>
-            <p>What you love doing, where you are, and what kind of plans you're into.</p>
+            <h3>Build your bestie</h3>
+            <p>Pick your age range, your part of Dublin, the plans you love, the languages you speak and your vibe.</p>
           </div>
         </li>
         <li>
@@ -57,7 +58,7 @@
           <span class="step-num">3</span>
           <div>
             <h3>Make plans together</h3>
-            <p>Sway suggests the plan: coffee, pilates, a walk, brunch. You just show up.</p>
+            <p>We suggest the plan: coffee, pilates, a walk on the pier, brunch. You just show up.</p>
           </div>
         </li>
       </ol>
@@ -67,8 +68,8 @@
     <section class="join" id="join" aria-labelledby="join-title">
       <div class="card">
         <div id="form-wrap">
-          <h2 id="join-title">Join the waitlist</h2>
-          <p class="card-intro">Be the first to know when Sway opens in your city.</p>
+          <h2 id="join-title">Build your bestie</h2>
+          <p class="card-intro">Tell us about you and the girls you'd love to meet. We'll let you know as soon as we open in Dublin.</p>
 
           <form id="waitlist-form" novalidate>
             <div class="field">
@@ -83,15 +84,22 @@
               <p class="err" id="email-err"></p>
             </div>
 
-            <div class="field">
-              <label for="city">City</label>
-              <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80"
-                     placeholder="e.g. Dublin, London, NYC" required>
-              <p class="err" id="city-err"></p>
-            </div>
+            <fieldset class="field" id="area" tabindex="-1">
+              <legend>Where in Dublin are you?</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="area" value="City centre"><span>City centre</span></label>
+                <label class="pill"><input type="radio" name="area" value="Northside"><span>Northside</span></label>
+                <label class="pill"><input type="radio" name="area" value="Southside"><span>Southside</span></label>
+                <label class="pill"><input type="radio" name="area" value="West Dublin"><span>West Dublin</span></label>
+                <label class="pill"><input type="radio" name="area" value="North County Dublin"><span>North County</span></label>
+                <label class="pill"><input type="radio" name="area" value="South County Dublin"><span>South County</span></label>
+                <label class="pill"><input type="radio" name="area" value="Moving to Dublin soon"><span>✈️ Moving here soon</span></label>
+              </div>
+              <p class="err" id="area-err"></p>
+            </fieldset>
 
             <fieldset class="field">
-              <legend>Age range</legend>
+              <legend>Your age range</legend>
               <div class="pills">
                 <label class="pill"><input type="radio" name="ageRange" value="18–21"><span>18–21</span></label>
                 <label class="pill"><input type="radio" name="ageRange" value="22–25"><span>22–25</span></label>
@@ -101,16 +109,67 @@
             </fieldset>
 
             <fieldset class="field">
-              <legend>What would you want to do with your Sway girls?</legend>
+              <legend>How long have you been in Dublin?</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="newToDublin" value="Just moved here"><span>🧳 Just moved here</span></label>
+                <label class="pill"><input type="radio" name="newToDublin" value="A year or two"><span>A year or two</span></label>
+                <label class="pill"><input type="radio" name="newToDublin" value="Ages"><span>Ages</span></label>
+                <label class="pill"><input type="radio" name="newToDublin" value="Born and raised"><span>☘️ Born and raised</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Right now you're…</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="lifeStage" value="Studying"><span>📚 Studying</span></label>
+                <label class="pill"><input type="radio" name="lifeStage" value="Working"><span>💼 Working</span></label>
+                <label class="pill"><input type="radio" name="lifeStage" value="Both"><span>Both</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>What would you want to do with your besties?</legend>
               <div class="pills">
                 <label class="pill"><input type="checkbox" name="activities" value="Coffee"><span>☕ Coffee</span></label>
                 <label class="pill"><input type="checkbox" name="activities" value="Brunch"><span>🥞 Brunch</span></label>
                 <label class="pill"><input type="checkbox" name="activities" value="Pilates/gym"><span>🧘‍♀️ Pilates/gym</span></label>
                 <label class="pill"><input type="checkbox" name="activities" value="Walks"><span>🌿 Walks</span></label>
+                <label class="pill"><input type="checkbox" name="activities" value="Sea swims"><span>🌊 Sea swims</span></label>
+                <label class="pill"><input type="checkbox" name="activities" value="Book club"><span>📖 Book club</span></label>
                 <label class="pill"><input type="checkbox" name="activities" value="Shopping"><span>🛍️ Shopping</span></label>
+                <label class="pill"><input type="checkbox" name="activities" value="Gigs"><span>🎤 Gigs</span></label>
                 <label class="pill"><input type="checkbox" name="activities" value="Nights out"><span>🍸 Nights out</span></label>
                 <label class="pill"><input type="checkbox" name="activities" value="Other"><span>✨ Other</span></label>
               </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Your vibe</legend>
+              <div class="pills">
+                <label class="pill"><input type="checkbox" name="vibe" value="Chill nights in"><span>🕯️ Chill nights in</span></label>
+                <label class="pill"><input type="checkbox" name="vibe" value="Out and about"><span>🌆 Out and about</span></label>
+                <label class="pill"><input type="checkbox" name="vibe" value="Sporty"><span>🏃‍♀️ Sporty</span></label>
+                <label class="pill"><input type="checkbox" name="vibe" value="Creative"><span>🎨 Creative</span></label>
+                <label class="pill"><input type="checkbox" name="vibe" value="Alcohol-free plans"><span>🧃 Alcohol-free plans</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Languages you speak</legend>
+              <div class="pills">
+                <label class="pill"><input type="checkbox" name="languages" value="English"><span>English</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Irish"><span>Irish</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Arabic"><span>Arabic</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Spanish"><span>Spanish</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Portuguese"><span>Portuguese</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="French"><span>French</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Italian"><span>Italian</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Polish"><span>Polish</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Somali"><span>Somali</span></label>
+                <label class="pill"><input type="checkbox" name="languages" value="Hindi/Urdu"><span>Hindi/Urdu</span></label>
+              </div>
+              <label for="otherLanguages" class="sub-label">Any others? <span class="optional">(optional)</span></label>
+              <input id="otherLanguages" name="otherLanguages" type="text" autocomplete="off" maxlength="80" placeholder="e.g. Turkish, Romanian">
             </fieldset>
 
             <div class="field">
@@ -128,7 +187,7 @@
             <div class="field">
               <label class="consent">
                 <input id="consent" name="consent" type="checkbox" required>
-                <span>I agree to Sway emailing me about the launch.</span>
+                <span>I agree to Build a Bestie emailing me about the launch.</span>
               </label>
               <p class="err" id="consent-err"></p>
             </div>
@@ -138,8 +197,8 @@
             <button class="btn btn-gradient" type="submit" id="submit-btn">Join the waitlist</button>
 
             <p class="privacy-note">
-              We'll only use your details to tell you about Sway's launch. No spam, never sold or shared.
-              Unsubscribe any time. Read our <a href="/privacy">privacy policy</a>.
+              We'll only use your details to tell you about our launch and to plan the best groups.
+              No spam, never sold or shared. Unsubscribe any time. Read our <a href="/privacy">privacy policy</a>.
             </p>
           </form>
         </div>
@@ -147,8 +206,8 @@
         <!-- 4. Thank-you (shown after sign-up) -->
         <div id="thanks" class="thanks" hidden tabindex="-1">
           <p class="thanks-emoji" aria-hidden="true">💌</p>
-          <h2>You're on the list, Sway girl ✨</h2>
-          <p>We'll let you know when Sway opens in your city.</p>
+          <h2>You're on the list, bestie ✨</h2>
+          <p>We'll let you know as soon as Build a Bestie opens in Dublin.</p>
           <button class="btn btn-gradient" type="button" id="share-btn">Share with your girls</button>
           <p class="share-msg" id="share-msg" role="status"></p>
         </div>
@@ -158,8 +217,8 @@
 
   <!-- 5. Footer -->
   <footer class="footer gradient">
-    <a href="https://www.tiktok.com/@swaygirls" target="_blank" rel="noopener">Follow @swaygirls on TikTok</a>
-    <p><a href="/privacy">Privacy policy</a> · © Sway</p>
+    <a href="https://www.tiktok.com/@swaygirlss0" target="_blank" rel="noopener">Follow us on TikTok @swaygirlss0</a>
+    <p><a href="/privacy">Privacy policy</a> · © Build a Bestie</p>
   </footer>
 
   <script src="/script.js" defer></script>
