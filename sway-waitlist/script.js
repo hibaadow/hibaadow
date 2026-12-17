@@ -7,21 +7,35 @@
   var shareBtn = document.getElementById('share-btn');
   var shareMsg = document.getElementById('share-msg');
 
-  var DRAFT_KEY = 'sway-waitlist-draft';
+  var DRAFT_KEY = 'bestie-waitlist-draft';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var loadedAt = Date.now();
+
+  function picked(name) {
+    return (form.querySelector('input[name="' + name + '"]:checked') || {}).value || '';
+  }
+  function pickedAll(name) {
+    return Array.prototype.map.call(
+      form.querySelectorAll('input[name="' + name + '"]:checked'),
+      function (el) { return el.value; }
+    );
+  }
+  var RADIOS = ['area', 'ageRange', 'newToDublin', 'lifeStage'];
+  var CHECKS = ['activities', 'vibe', 'languages'];
 
   // ---------- Keep what people typed (even if they close the tab) ----------
   function readForm() {
     return {
       firstName: form.firstName.value.trim(),
       email: form.email.value.trim(),
-      city: form.city.value.trim(),
-      ageRange: (form.querySelector('input[name="ageRange"]:checked') || {}).value || '',
-      activities: Array.prototype.map.call(
-        form.querySelectorAll('input[name="activities"]:checked'),
-        function (el) { return el.value; }
-      ),
+      area: picked('area'),
+      ageRange: picked('ageRange'),
+      newToDublin: picked('newToDublin'),
+      lifeStage: picked('lifeStage'),
+      activities: pickedAll('activities'),
+      vibe: pickedAll('vibe'),
+      languages: pickedAll('languages'),
+      otherLanguages: form.otherLanguages.value.trim(),
       handle: form.handle.value.trim(),
       consent: form.consent.checked,
       website: form.website.value
@@ -42,14 +56,18 @@
     if (!d) return;
     form.firstName.value = d.firstName || '';
     form.email.value = d.email || '';
-    form.city.value = d.city || '';
     form.handle.value = d.handle || '';
     form.consent.checked = !!d.consent;
-    form.querySelectorAll('input[name="ageRange"]').forEach(function (el) {
-      el.checked = el.value === d.ageRange;
+    form.otherLanguages.value = d.otherLanguages || '';
+    RADIOS.forEach(function (name) {
+      form.querySelectorAll('input[name="' + name + '"]').forEach(function (el) {
+        el.checked = el.value === d[name];
+      });
     });
-    form.querySelectorAll('input[name="activities"]').forEach(function (el) {
-      el.checked = (d.activities || []).indexOf(el.value) !== -1;
+    CHECKS.forEach(function (name) {
+      form.querySelectorAll('input[name="' + name + '"]').forEach(function (el) {
+        el.checked = (d[name] || []).indexOf(el.value) !== -1;
+      });
     });
   }
 
@@ -74,15 +92,15 @@
     if (!d.firstName) errors.firstName = 'Please add your first name.';
     if (!d.email) errors.email = 'Please add your email.';
     else if (!EMAIL_RE.test(d.email)) errors.email = "That email doesn't look quite right. Can you check it?";
-    if (!d.city) errors.city = 'Which city are you in?';
-    if (!d.consent) errors.consent = 'Please tick this so we can email you when Sway launches.';
+    if (!d.area) errors.area = 'Which part of Dublin are you in?';
+    if (!d.consent) errors.consent = 'Please tick this so we can email you when we launch.';
 
-    ['firstName', 'email', 'city', 'consent'].forEach(function (k) { setError(k, errors[k]); });
+    ['firstName', 'email', 'area', 'consent'].forEach(function (k) { setError(k, errors[k]); });
     return errors;
   }
 
   // Clear a field's error as soon as they fix it
-  ['firstName', 'email', 'city', 'consent'].forEach(function (id) {
+  ['firstName', 'email', 'area', 'consent'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', function () { setError(id, ''); });
     document.getElementById(id).addEventListener('change', function () { setError(id, ''); });
   });

@@ -1,4 +1,6 @@
-# Sway waitlist: setup guide
+# Build a Bestie waitlist: setup guide
+
+(The app was first called Sway. The folder and the Vercel link still say `sway-waitlist`, and that's fine.)
 
 You'll do 4 things, about 20 minutes in total:
 
@@ -36,7 +38,7 @@ The site was built on a separate branch called `claude/sway-waitlist-site-cqre21
 
 ## Step 1: Add your logo ✅ (done)
 
-Your logo is `sway-waitlist/sway_girl_profile_picture.png`. To change it later, upload a new square image with exactly that name into the `sway-waitlist` folder.
+Your logo is `sway-waitlist/bestie_logo.png`. To change it later, upload a new square image with exactly that name into the `sway-waitlist` folder.
 
 ## Step 2: Create the database (Supabase)
 
@@ -89,8 +91,8 @@ If you see "sign-ups aren't working right now", the environment variables are mi
 
 - **See everyone:** Supabase → **Table Editor** → **waitlist**. Each row has the time they signed up (`created_at`, in UTC time, which is the same as Irish winter time).
 - **Download as a spreadsheet (CSV):** in that same table, click **Export** (top right), then **Export table as CSV**. It opens in Excel, Google Sheets or Numbers.
-- **Sign-ups per city:** Table Editor → **signups_per_city**. It shows each city with its number of sign-ups, biggest first. It groups "dublin", "Dublin" and "DUBLIN " together automatically. You can export this as CSV too.
-  (People may still type "NYC" and "New York" differently. Those show as separate rows.)
+- **Sign-ups per part of Dublin:** Table Editor → **signups_per_area**. It shows each area (City centre, Northside…) with its number of sign-ups, biggest first. You can export this as CSV too.
+- **Older sign-ups by city:** Table Editor → **signups_per_city** (from before the switch to Dublin only).
 - **Total count:** shown at the bottom of the waitlist table ("X records").
 
 ## Connecting your own domain later (e.g. joinsway.com)
@@ -111,3 +113,15 @@ On GitHub, open `sway-waitlist/index.html`, click the ✏️ pencil icon, change
 
 - **Supabase free projects pause after 7 days with no activity.** Sign-ups count as activity, so this only matters if nobody signs up for a week. If it pauses, log in to Supabase and click **Restore project**. No data is lost.
 - **Vercel's free Hobby plan is meant for personal and non-commercial projects.** It's fine for a pre-launch waitlist. Once Sway is a business making money, move to the Pro plan.
+
+---
+
+## Switching to Build a Bestie (one-time database update)
+
+The form now asks extra questions (part of Dublin, how long in Dublin, studying/working, vibe, languages). Supabase needs new columns to store them:
+
+1. Open `sway-waitlist/supabase-update-build-a-bestie.sql` on GitHub, click the **copy** icon (two squares) at the top right of the file.
+2. In Supabase, open your project → **SQL Editor** → **New query**, paste, then click the green **Run** button.
+3. You should see **"Success. No rows returned"**. Done.
+
+If you forget, sign-ups still save, just without the new answers.
