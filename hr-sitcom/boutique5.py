@@ -36,7 +36,7 @@ LINES = [
     (G, "I heard that.", "I *HEARD THAT.", "wide", "snob", "smug", 0.3, "peek"),
     (S, "You were meant to.", "YOU WERE *MEANT TO.", "closeS", "snob", "smug", 1.3, ""),
 ]
-VOICE = {G: ("af_nicole", 0.95), S: ("af_bella", 1.0)}
+VOICE = {G: ("af_bella", 1.0), S: ("af_nicole", 0.9)}
 
 # ------------------------------------------------------------------ audio
 def build_audio():
