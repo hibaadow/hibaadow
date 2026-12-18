@@ -34,7 +34,6 @@ export const SITE = {
 };
 
 const MAX_EACH = 20;
-const STICKER_NOTE = 'Every product comes with a free Dear Sunday sticker sheet ♡';
 
 // Check the bag the browser sent. Returns { lines, subtotal } or { error }.
 export function readBag(bag) {
@@ -68,19 +67,14 @@ export function sessionParams({ lines, subtotal }, origin, country) {
   p.set('billing_address_collection', 'auto');
   p.set('phone_number_collection[enabled]', 'true');
   p.set('customer_creation', 'always');
-  p.set('custom_text[submit][message]', STICKER_NOTE);
-  let sheets = 0;
   lines.forEach(({ id, item, qty }, i) => {
     const k = `line_items[${i}]`;
     p.set(`${k}[quantity]`, String(qty));
     p.set(`${k}[price_data][currency]`, 'eur');
     p.set(`${k}[price_data][unit_amount]`, String(item.price));
     p.set(`${k}[price_data][product_data][name]`, `${item.name}, ${item.variant.toLowerCase()}`);
-    p.set(`${k}[price_data][product_data][description]`, 'Includes a free Dear Sunday sticker sheet');
     p.set(`${k}[price_data][product_data][metadata][sku]`, id);
-    sheets += qty;
   });
-  p.set('metadata[sticker_sheets]', String(sheets));
   p.set('metadata[bag]', lines.map(l => `${l.id}:${l.qty}`).join(','));
   // The address form is locked to the country chosen in the bag, so the rate always matches the address.
   p.set('shipping_address_collection[allowed_countries][0]', country);
