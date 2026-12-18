@@ -1,50 +1,7 @@
 {
 const NAVY='#1d2d5c',BLUE='#9fb3e0',CREAM='#f6f0e4';
-const plaid=(id)=>`<pattern id="${id}" width="24" height="24" patternUnits="userSpaceOnUse">
-<rect width="24" height="24" fill="#24376b"/>
-<rect x="0" y="9" width="24" height="4" fill="#f1e9d8" opacity=".8"/><rect x="9" y="0" width="4" height="24" fill="#f1e9d8" opacity=".8"/>
-<rect x="0" y="18" width="24" height="1.4" fill="${BLUE}"/><rect x="18" y="0" width="1.4" height="24" fill="${BLUE}"/>
-<rect x="9" y="9" width="4" height="4" fill="#fbf7ee"/></pattern>`;
 
-const OBJ={
-scrunchie:()=>`<svg viewBox="0 0 600 500" role="img" aria-label="Cream silk scrunchie with a DS. tag"><defs><radialGradient id="sh-scr"><stop offset="0" stop-color="#1c2a52" stop-opacity=".22"/><stop offset="1" stop-color="#1c2a52" stop-opacity="0"/></radialGradient></defs><ellipse cx="300" cy="452" rx="270" ry="34" fill="url(#sh-scr)"/><image href="scrunchie.webp" x="0" y="0" width="600" height="456"/></svg>`,
-candle:()=>`<svg viewBox="0 0 170 230" role="img" aria-label="Lit candle in a glass tumbler">
-<defs><radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#f0a23c"/></radialGradient>
-<radialGradient id="glow" r=".5"><stop offset="0" stop-color="#ffe6a6" stop-opacity=".55"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient>
-<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e6ecf7"/><stop offset=".4" stop-color="#fdfaf4"/><stop offset="1" stop-color="#d7e0f2"/></linearGradient></defs>
-<circle cx="85" cy="60" r="62" fill="url(#glow)"/>
-<ellipse cx="85" cy="218" rx="66" ry="8" fill="${NAVY}" opacity=".12"/>
-<path d="M30 90h110v112c0 10-8 16-18 16H48c-10 0-18-6-18-16z" fill="url(#gl)" stroke="#c9d3ea"/>
-<path d="M36 112h98v88c0 8-6 12-14 12H50c-8 0-14-4-14-12z" fill="#f7f0e1"/>
-<ellipse cx="85" cy="112" rx="49" ry="6" fill="#efe5d0"/>
-<rect x="46" y="146" width="78" height="40" fill="${NAVY}"/>
-<text x="85" y="171" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="15" fill="${CREAM}">Sunday</text>
-<line x1="85" y1="112" x2="85" y2="96" stroke="#3a2e22" stroke-width="2"/>
-<path class="flame" d="M85 52c10 14 14 24 14 32 0 8-6 14-14 14s-14-6-14-14c0-8 4-18 14-32z" fill="url(#fl)"/>
-<path d="M40 98v100" stroke="#fff" stroke-width="5" stroke-opacity=".7" stroke-linecap="round"/></svg>`,
-flowers:()=>{let s=1234,f='';const R=()=>(s=s*16807%2147483647)/2147483647;const heads=[[70,70,38],[128,58,40],[100,104,34]];
- for(const [cx,cy,rad] of heads){for(let i=0;i<26;i++){const a=R()*6.283,d=Math.sqrt(R())*rad,x=cx+d*Math.cos(a),y=cy+d*Math.sin(a)*.85,c=['#8ea6dc','#a9bde6','#c7d3ee','#7b95cf'][i%4],t=(R()*90).toFixed(0);
- f+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${t})"><path d="M0 0c-4-8 4-8 0 0c8-4 8 4 0 0c4 8-4 8 0 0c-8 4-8-4 0 0z" fill="${c}" transform="scale(1.6)"/><circle r="1.4" fill="#f6f0e4"/></g>`}}
- return `<svg viewBox="0 0 200 250" role="img" aria-label="Blue hydrangeas in a glass vase"><ellipse cx="100" cy="240" rx="54" ry="7" fill="${NAVY}" opacity=".12"/>
-<path d="M70 104l22 70M128 96l-20 78M100 130v46" stroke="#6f8a5a" stroke-width="3" fill="none"/>
-<path d="M120 120c18-8 30-4 36 4-14 6-26 6-36-4z" fill="#7d9a66"/><path d="M80 126c-18-8-30-2-34 6 14 4 26 2 34-6z" fill="#8aa772"/>
-${f}
-<path d="M76 168h48l6 10c8 14 6 52-8 62H78c-14-10-16-48-8-62z" fill="#e8eef9" fill-opacity=".75" stroke="#c9d3ea"/>
-<path d="M78 200h44" stroke="#d7e0f2" stroke-width="10" opacity=".7"/><path d="M84 182v48" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`},
-coffee:()=>`<svg viewBox="0 0 220 180" role="img" aria-label="Flat white in a cup and saucer">
-<path class="steam" d="M96 40c-8-10 8-16 0-28M120 44c-8-10 8-16 0-28" fill="none" stroke="${BLUE}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-<ellipse cx="110" cy="146" rx="96" ry="22" fill="${NAVY}" opacity=".1"/>
-<ellipse cx="110" cy="136" rx="94" ry="24" fill="#fbf7ee" stroke="#d7e0f2" stroke-width="2"/>
-<ellipse cx="110" cy="134" rx="62" ry="13" fill="none" stroke="#e6ecf7" stroke-width="2"/>
-<path d="M162 82c26-4 30 28 4 34" fill="none" stroke="#fbf7ee" stroke-width="10"/><path d="M162 82c26-4 30 28 4 34" fill="none" stroke="#d7e0f2" stroke-width="1.5"/>
-<path d="M50 68h120c0 40-20 66-60 66S50 108 50 68z" fill="#fbf7ee" stroke="#d7e0f2" stroke-width="2"/>
-<path d="M50 74h120" stroke="${BLUE}" stroke-width="5" opacity=".6"/>
-<ellipse cx="110" cy="68" rx="60" ry="13" fill="#9a6b45"/><ellipse cx="110" cy="68" rx="60" ry="13" fill="none" stroke="#fbf7ee" stroke-width="2"/>
-<path d="M98 66c6-8 18-8 24 0-6 4-18 4-24 0z" fill="#f3e3c8"/><path d="M104 66c4-4 8-4 12 0" stroke="#9a6b45" fill="none"/></svg>`,
-pearls:()=>{let b='';const n=26;for(let i=0;i<n;i++){const t=i/(n-1),x=24+t*190,y=40+Math.sin(t*Math.PI)*92+Math.sin(t*9)*4;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7.4" fill="url(#pe)"/>`}
- return `<svg viewBox="0 0 240 160" role="img" aria-label="A strand of pearls"><defs><radialGradient id="pe" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe8db"/><stop offset="1" stop-color="#cfc4b0"/></radialGradient></defs>
-<path d="M20 34c-10-6-6-18 6-14" fill="none" stroke="#b8924a" stroke-width="2"/>${b}<circle cx="22" cy="32" r="5" fill="#d9bd7f" stroke="#b8924a"/></svg>`}
-};
+const OBJ={};
 /* delicate ink illustrations: thin navy line, soft blue wash */
 const INK='#1d2d5c';
 OBJ.dpearls=()=>{let b='';const n=46;for(let i=0;i<n;i++){const t=i/n*Math.PI*2*1.0,rx=70,ry=46;let x=110+rx*Math.cos(t)+ (i>34?(i-34)*5.5:0),y=78+ry*Math.sin(t)*(1+0.15*Math.cos(t))+(i>34?(i-34)*4:0);
@@ -68,6 +25,37 @@ OBJ.dcoffee=()=>`<svg viewBox="0 0 220 200" role="img" aria-label="A flat white 
 <path d="M104 124c-20-14-26-26-18-34 6-6 14-4 18 4 4-8 12-10 18-4 8 8 2 20-18 34z" fill="#f7ecd9" stroke="#f7ecd9"/>
 <path d="M40 40l14 10M30 70l14 4" stroke="#8ea6dc" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
 <path d="M176 172c8 6 22 8 30 2" stroke="${INK}" stroke-width=".8" fill="none"/><rect x="170" y="150" width="26" height="6" rx="3" transform="rotate(-24 183 153)" fill="#c8b38a" stroke="${INK}" stroke-width=".6"/></svg>`;
+OBJ.dscrunchie=()=>{const cx=110,cy=94,P=(rx,ry,k,amp,ph)=>{let d='';for(let i=0;i<=120;i++){const t=i/120*6.2832,f=1+amp*Math.cos(k*t+ph);d+=(i?'L':'M')+(cx+rx*f*Math.cos(t)).toFixed(1)+' '+(cy+ry*f*Math.sin(t)).toFixed(1)}return d+'Z'};
+ let folds='';for(let i=0;i<18;i++){const t=i/18*6.2832+.1,c=Math.cos(t),s=Math.sin(t),bend=(i%2?6:-6);
+  const x1=cx+36*c,y1=cy+22*s,x2=cx+70*c,y2=cy+47*s,mx=(x1+x2)/2-s*bend,my=(y1+y2)/2+c*bend*.6;
+  folds+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${INK}" stroke-width=".5" opacity=".75"/>`}
+ return `<svg viewBox="0 0 220 190" role="img" aria-label="A cream silk scrunchie with a DS. tag">
+<ellipse cx="110" cy="104" rx="90" ry="58" fill="#c7d3ee" fill-opacity=".28"/>
+<path d="${P(80,54,9,.09,0)}${P(30,17,7,.1,1)}" fill="#fbf7ee" fill-rule="evenodd" stroke="${INK}" stroke-width=".9"/>
+${folds}
+<path d="M62 60c14-12 34-18 56-18M150 52c10 4 18 10 22 18M58 128c18 12 48 16 76 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<g transform="rotate(-16 176 136)"><rect x="163" y="128" width="27" height="16" rx="2" fill="#fdf9f2" stroke="${INK}" stroke-width=".8"/><text x="176.5" y="140" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="9" fill="${INK}">DS.</text></g></svg>`};
+OBJ.dcandle=()=>`<svg viewBox="0 0 170 230" role="img" aria-label="A lit candle in a glass tumbler">
+<ellipse cx="85" cy="62" rx="40" ry="44" fill="#ffe6a6" fill-opacity=".35"/>
+<path class="flame" d="M85 46c9 13 12 22 12 29 0 7-5 12-12 12s-12-5-12-12c0-7 3-16 12-29z" fill="#ffd27a" fill-opacity=".55" stroke="${INK}" stroke-width=".8"/>
+<path d="M85 72c3 5 3 9 0 12" fill="none" stroke="${INK}" stroke-width=".6"/>
+<line x1="85" y1="88" x2="85" y2="100" stroke="${INK}" stroke-width="1"/>
+<path d="M34 96h102v106c0 9-7 14-16 14H50c-9 0-16-5-16-14z" fill="#e8eef9" fill-opacity=".5" stroke="${INK}" stroke-width=".9"/>
+<ellipse cx="85" cy="100" rx="47" ry="6" fill="#fbf7ee" stroke="${INK}" stroke-width=".7"/>
+<path d="M40 104v92" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<rect x="50" y="144" width="70" height="34" fill="#fdf9f2" stroke="${INK}" stroke-width=".8"/>
+<text x="85" y="166" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-size="14" fill="${INK}">Sunday</text>
+<path d="M30 222c30 4 80 4 110 0" fill="none" stroke="${INK}" stroke-width=".6"/></svg>`;
+OBJ.dswirl=()=>`<svg viewBox="0 0 320 260" role="img" aria-label="Ink drawing of a soft swirl of thick cream on a small dish">
+<ellipse cx="160" cy="214" rx="138" ry="30" fill="#c7d3ee" fill-opacity=".35" stroke="${INK}" stroke-width=".9"/>
+<ellipse cx="160" cy="208" rx="112" ry="20" fill="#fdf9f2" stroke="${INK}" stroke-width=".7"/>
+<path d="M66 204c-4-30 22-48 52-52 4-26 30-40 54-34 20-24 52-16 58 8 4 18-10 30-26 32 22 6 46 18 50 40 2 10-6 16-20 18-50 8-110 8-150 0-10-2-17-6-18-12z" fill="#fffdf8" stroke="${INK}" stroke-width="1"/>
+<path d="M90 196c30-18 90-22 140-6M104 176c26-14 70-16 104-2M132 154c18-8 42-8 58 2M150 132c10-6 24-6 34 2" fill="none" stroke="${INK}" stroke-width=".6"/>
+<path d="M228 114c10-14 4-30-12-30-12 0-18 10-14 20" fill="none" stroke="${INK}" stroke-width=".9"/>
+<path d="M98 186c6-4 12-6 20-6M196 170c8 0 16 2 22 6" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+<path d="M60 80l10 8M48 108l12 2M262 60l-8 10M276 92l-12 4" stroke="#8ea6dc" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+/* every object is drawn in the same thin navy ink */
+OBJ.scrunchie=OBJ.dscrunchie;OBJ.candle=OBJ.dcandle;OBJ.flowers=OBJ.dflowers;OBJ.coffee=OBJ.dcoffee;OBJ.pearls=OBJ.dpearls;
 document.querySelectorAll('[data-obj]').forEach(el=>{const f=OBJ[el.dataset.obj];if(f)el.insertAdjacentHTML('afterbegin',f());});
 
 /* bag: one viewer's browser only; a convenience, never an order */
