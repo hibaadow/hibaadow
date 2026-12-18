@@ -19,11 +19,11 @@ test('rejects unknown items, bad quantities and empty bags', () => {
   assert.ok(readBag([1]).error);
 });
 
-test('builds Stripe params: lines, stickers, Irish shipping, free over €100', () => {
+test('builds Stripe params: lines, Irish shipping, free over €100', () => {
   const p = sessionParams(readBag({ 'reset-dry': 1, 'souffle-oily': 2 }), 'https://hellodearsunday.com', 'IE');
   assert.equal(p.get('line_items[0][price_data][unit_amount]'), '5500');
   assert.equal(p.get('line_items[1][quantity]'), '2');
-  assert.equal(p.get('metadata[sticker_sheets]'), '3');
+  assert.equal(p.get('metadata[sticker_sheets]'), null);
   assert.equal(p.get('allow_promotion_codes'), 'true');
   assert.equal(p.get('shipping_address_collection[allowed_countries][0]'), 'IE');
   assert.equal(p.get('shipping_address_collection[allowed_countries][1]'), null);
