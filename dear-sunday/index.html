@@ -11,22 +11,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,400;1,500;1,600&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-.spread{grid-template-areas:"scr scr scr jar jar jar jar jar jar flo flo flo" "can can can jar jar jar jar jar jar flo flo flo" "can can can cap cap cap cap cap cap pea pea pea" "cof cof cof cap cap cap cap cap cap pea pea pea"}
+.spread{grid-template-areas:"jar jar jar jar jar jar jar cap cap cap cap cap";align-items:center}
 .a-jar{grid-area:jar;align-self:end}.a-jar>svg{max-width:520px}
-.a-cap{grid-area:cap;align-self:start}
+.a-cap{grid-area:cap;align-self:center}
 .a-scr{grid-area:scr}.a-scr>svg{max-width:190px}
 .a-flo{grid-area:flo}.a-flo>svg{max-width:210px}
 .a-can{grid-area:can;align-self:center}.a-can>svg{max-width:150px}
 .a-cof{grid-area:cof}.a-cof>svg{max-width:190px}
 .a-pea{grid-area:pea;align-self:center}.a-pea>svg{max-width:220px}
 .hero-cap p{margin:6px 0 14px}
+@media (min-width:701px){.hero-cap{max-width:420px;font-size:19px}.hero-cap>b{font-size:clamp(32px,3.2vw,44px);line-height:1.1}.a-jar img{max-width:460px;margin-inline:auto;display:block}}
 @media (max-width:700px){
- .spread{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"jar jar" "cap cap" "scr flo" "can cof" "pea pea"}
+ .spread{grid-template-columns:minmax(0,1fr);grid-template-areas:"jar" "cap"}
  .a-pea>svg{max-width:200px}
 }
 
 .feature .cutwrap{position:relative;padding:44px 0 56px}
-.cutwrap .swirl{max-width:460px;margin:0 auto}
+.cutwrap .swirl{max-width:300px;margin:0 auto}
 .cutwrap .s-n1{position:absolute;left:0;top:0}
 .cutwrap .s-n2{position:absolute;right:0;bottom:0;text-align:right}
 .cutwrap .n-lid{position:absolute;right:0;top:0;text-align:right}
@@ -65,10 +66,7 @@
 
 <main>
  <section class="wrap spread" aria-label="This week's still life">
-  <div class="obj a-scr tilt-l" data-obj="scrunchie"><p class="cap"><b>Silk scrunchie</b> <span class="h">♡</span> keeps your hair off the mask.</p></div>
   <div class="obj a-jar"><img class="arch" src="hero-tubes.webp" alt="The Complexion Reset by Dear Sunday: two cream tubes with a blue gingham band and navy caps, one for dry to normal skin and one for oily to normal skin" width="690" height="880"></div>
-  <div class="obj a-flo tilt-r" data-obj="flowers"><p class="cap"><b>Hydrangeas</b> <span class="h">♡</span></p></div>
-  <div class="obj a-can" data-obj="candle"><p class="cap"><b>The candle</b> <span class="h">♡</span></p></div>
   <div class="a-cap hero-cap cap" style="margin:0 auto">
    <b>The Complexion Reset</b> <span class="h">♡</span>
    <p>Targets hyperpigmentation and dark spots · Restores glow · Leaves skin soft.</p>
@@ -76,15 +74,13 @@
    <p><span class="price">€55</span> &nbsp;·&nbsp; 100 ml</p>
    <a class="btn" href="complexion-reset.html">Shop the mask</a>
   </div>
-  <div class="obj a-cof tilt-l" data-obj="coffee"><p class="cap"><b>Flat white</b> <span class="h">♡</span> for the three hours.</p></div>
-  <div class="obj a-pea tilt-r" data-obj="pearls"><p class="cap"><b>Pearls</b> <span class="h">♡</span></p></div>
  </section>
 
  <div class="wrap"><hr class="rule"></div>
 
  <section class="wrap section feature">
   <figure class="cutwrap" style="margin:0">
-   <div class="obj swirl" data-obj="dswirl"></div>
+   <div class="cutout shot swirl"><img src="reset-oily.webp" alt="The Complexion Reset by Dear Sunday for oily to normal skin: a cream tube with a blue gingham band and a navy cap" width="600" height="900" loading="lazy"></div>
    <div class="note s-n1"><p class="hand">rich &amp; silky <span class="h">♡</span><br>melts into damp skin</p></div>
    <div class="note s-n2"><p class="hand">a thin, even layer <span class="h">♡</span><br>is all you need</p></div>
   </figure>
@@ -113,8 +109,6 @@
   </div>
   <figure class="tubewrap" style="margin:0">
    <div class="cutout shot"><img src="souffle-dry.webp" alt="The Body Soufflé by Dear Sunday: a soft blue striped tube with a cream cap" width="600" height="900" loading="lazy"></div>
-   <div class="obj tw-flo" data-obj="dflowers"></div>
-   <div class="obj tw-pea" data-obj="dpearls"></div>
    <div class="note tw-n1"><p class="hand">rich &amp; thick <span class="h">♡</span><br>whipped like a soufflé</p><svg class="arr" width="60" height="40" style="position:absolute;right:-56px;top:10px"><path d="M4 8C20 8 38 14 54 30M55 19l-1 11-10-2"/></svg></div>
    <div class="note tw-n2"><p class="hand">for dark spots <span class="h">♡</span><br>head to toe</p></div>
   </figure>
