@@ -16,7 +16,7 @@
 <style>.lead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:clamp(24px,3vw,40px) 8px}
 .lead h1{font:italic 600 clamp(40px,5vw,64px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0}
 .lead p{margin:0;color:var(--soft);font-style:italic}
-.grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:clamp(20px,3vw,40px)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding-block:clamp(20px,3vw,40px)}
 .card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(16px,3vw,40px)}
 .card+.card{border-left:1px solid var(--line)}
 .pic{position:relative;height:clamp(260px,34vw,400px);width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:22px}
@@ -28,8 +28,9 @@
 .card .pr{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:auto}
 .card .pr .price{font-size:30px}
 .deco{position:absolute;pointer-events:none}
-.d1{left:47%;top:-10px;width:7%;transform:translateX(-50%) rotate(-8deg)}
+.d1{left:33.3%;top:-10px;width:7%;transform:translateX(-50%) rotate(-8deg)}
 .bagrow{max-width:520px;margin:0 auto;padding-bottom:clamp(28px,4vw,48px)}
+@media (max-width:1000px) and (min-width:761px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-of-type(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}}
 @media (max-width:760px){.pic{padding-top:34px}.pic .note{top:0!important}.grid{grid-template-columns:minmax(0,1fr)}.card+.card{border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}.d1{display:none}}.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-block:clamp(28px,4vw,48px)}
 .side .obj>svg{max-width:160px}
 .side .hand{text-align:center}
@@ -44,7 +45,7 @@
  <div class="wrap"><hr class="rule double"></div>
 </header>
 <main>
- <section class="wrap lead"><h1>Shop</h1><p>Two products for now: one for your face, one for your body.</p></section>
+ <section class="wrap lead"><h1>Shop</h1><p>One for your face, one for your body, and a sunscreen on the way.</p></section>
  <div class="wrap"><hr class="rule"></div>
  <section class="wrap grid" aria-label="Products">
   <div class="obj deco d1" data-obj="dflowers"></div>
@@ -63,6 +64,14 @@
    <h2>The Body Soufflé</h2>
    <p class="claims">Targets hyperpigmentation and dark spots on the body · Deeply hydrates, softens and nourishes from head to toe. For dry to normal or oily to normal skin.</p>
    <div class="pr"><span class="price">€65</span><a class="btn" href="body-souffle.html">Shop the body cream</a></div>
+  </article>
+  <article class="card">
+   <div class="pic"><div class="cutout shot"><img src="shield-tube.webp" alt="The Daily Shield by Dear Sunday: a cream tube with navy lettering and a pale blue cap" width="480" height="1126" loading="lazy"></div>
+    <div class="note" style="right:0;top:4%"><p class="hand">coming soon <span class="h">♡</span></p></div></div>
+   <p class="kicker">The face sunscreen · 50 ml</p>
+   <h2>The Daily Shield</h2>
+   <p class="claims">SPF 50+ for every day, to go with The Complexion Reset. Coming soon.</p>
+   <div class="pr"><span class="price">€16</span><a class="btn" href="daily-shield.html">Get notified</a></div>
   </article>
  </section>
  <div class="wrap"><hr class="rule"></div>
