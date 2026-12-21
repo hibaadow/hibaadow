@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Sunday Serum · Dear Sunday</title>
-<meta name="claude:search" content="Product page of the Dear Sunday skincare site for The Sunday Serum, The face serum · 30 ml, shown as a pencil-style concept sketch, marked coming soon with a sign-up to hear when it is ready.">
-<meta name="description" content="The Sunday Serum by Dear Sunday: a face serum, 30 ml, €27. Coming soon.">
+<meta name="claude:search" content="Product page of the Dear Sunday skincare site for The Sunday Serum, The face serum · 30 ml, shown as a pencil-style concept sketch, with a price, add to bag button and bag summary.">
+<meta name="description" content="The Sunday Serum by Dear Sunday: a face serum, 30 ml, €27.">
 <meta property="og:title" content="The Sunday Serum · Dear Sunday.">
-<meta property="og:description" content="The Sunday Serum by Dear Sunday: a face serum, 30 ml, €27. Coming soon.">
+<meta property="og:description" content="The Sunday Serum by Dear Sunday: a face serum, 30 ml, €27.">
 <meta property="og:image" content="serum-board.webp">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,18 @@
 .pp details{border-bottom:1px solid rgba(29,45,92,.25);padding:10px 0}
 .pp summary{cursor:pointer;font-weight:500}
 @media (max-width:900px){.pp{grid-template-columns:minmax(0,1fr)}}
+.buy{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:20px 0 10px}
+.qty{display:flex;border:1px solid var(--line);height:46px}
+.qty button{width:44px;background:var(--paper);border:0;font:20px/1 Georgia,serif;color:var(--ink);cursor:pointer}
+.qty button:hover{background:var(--blue-3)}
+.qty output{display:grid;place-items:center;width:44px;font-size:18px;border-inline:1px solid var(--line)}
+.skin{border:0;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.skin legend{font-style:italic;font-size:15px;padding:0;margin-bottom:6px}
+.skin label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--paper);padding:12px 14px;cursor:pointer;margin:0;line-height:1.35}
+.skin label:has(input:checked){background:var(--blue-3);outline:2px solid var(--ink);outline-offset:-2px}
+.skin input{width:auto;margin:0;accent-color:var(--ink)}
+.skin b{font:italic 600 17px/1.2 "Playfair Display",Georgia,serif}
+.skin .sw{width:16px;height:16px;border-radius:50%;border:1px solid rgba(29,45,92,.4);flex:none}
 </style>
 </head>
 <body>
@@ -39,8 +51,7 @@
  <section class="wrap pp">
   <figure style="margin:0"><div class="shot"><img src="serum-board.webp" alt="Sketch of The Sunday Serum by Dear Sunday: a cream dropper bottle with a pale blue DS. cap, beside its gingham box" width="1200" height="800"></div></figure>
   <div>
-   <p class="soon">Coming soon</p>
-   <p class="kicker">The face serum · 30 ml</p>
+      <p class="kicker">The face serum · 30 ml</p>
    <h1>The Sunday Serum</h1>
    <p><span class="price">€27</span></p>
    <p>A lightweight serum made for hyperpigmentation and dark spots, for every day. It's the one to use on the mornings you're not wearing The Complexion Reset.</p>
@@ -49,10 +60,18 @@
     <li>Lightweight and fast-absorbing</li>
     <li>30 ml dropper bottle with a pale blue cap</li>
    </ul>
-   <p>It isn't on sale yet. Leave your email and we'll tell you when it's ready.</p>
-   <form class="nl" novalidate><label for="nl-email" style="position:absolute;left:-9999px">Email</label><input id="nl-email" type="email" autocomplete="email" placeholder="you@example.com"><button class="btn" type="submit">Tell me when it's ready</button><p class="msg" hidden></p></form>
+   <div class="buy">
+    <div><label for="qty-out" style="font-size:15px">Quantity</label>
+     <div class="qty"><button type="button" id="minus" aria-label="One fewer">−</button><output id="qty-out" aria-live="polite">1</output><button type="button" id="plus" aria-label="One more">+</button></div></div>
+    <button class="btn" id="add" type="button">Add to bag · <span id="add-price">€27</span></button>
+   </div>
+   <div class="bagbox" aria-live="polite"></div>
+   <div style="margin-top:22px">
+    <details open><summary>How to use</summary><ul><li>After washing your face, press a few drops into your skin.</li><li>Use it on the days you're not wearing The Complexion Reset.</li><li>Finish with SPF in the morning.</li></ul></details>
+    <details><summary>Good to know</summary><ul><li>For external use only. Avoid contact with the eyes.</li><li>Patch test on the inside of your arm 24 hours before first use.</li><li>Stop using it if your skin is irritated.</li></ul></details>
+    <details><summary>Delivery</summary><p>Ireland €3, free on orders of €100 or more (2 to 4 working days). Rest of the EU €6 (5 to 10 working days). UK, US, Canada, Australia, Kenya and the other countries listed at checkout €10 (7 to 14 working days).</p></details>
    <details><summary>How does it fit with the mask?</summary><p>Use the mask on slow mornings when you have a few hours, and the serum on busy days. Finish with SPF either way.</p></details>
-   <details><summary>When will it be ready?</summary><p>We're still working on it. Sign up above or <a href="contact.html">write to us</a> and we'll let you know.</p></details>
+   </div>
    <p style="margin-top:18px"><a href="shop.html">See all products</a></p>
   </div>
  </section>
@@ -75,5 +94,11 @@
 </footer>
 <script src="site.js"></script>
 
+<script>{
+let q=1;const $=id=>document.getElementById(id);
+const setQ=n=>{q=Math.min(9,Math.max(1,n));$('qty-out').textContent=q;$('add-price').textContent=DSBag.eur(q*27);};
+$('minus').onclick=()=>setQ(q-1);$('plus').onclick=()=>setQ(q+1);
+$('add').onclick=()=>{DSBag.add('serum',q);DSBag.paint();setQ(1);};
+}</script>
 </body>
 </html>

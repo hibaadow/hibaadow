@@ -13,6 +13,13 @@ export const CATALOG = {
   'reset-oily':   { name: 'The Complexion Reset', variant: 'Oily to normal skin', price: 5500, soldOut: false },
   'souffle-dry':  { name: 'The Body Soufflé',     variant: 'Dry to normal skin',  price: 6500, soldOut: false },
   'souffle-oily': { name: 'The Body Soufflé',     variant: 'Oily to normal skin', price: 6500, soldOut: false },
+  'shield':       { name: 'The Daily Shield',     variant: 'SPF 50+, 50 ml',      price: 1600, soldOut: false },
+  'serum':        { name: 'The Sunday Serum',     variant: '30 ml',               price: 2700, soldOut: false },
+  'dew':          { name: 'The Morning Dew',      variant: '150 ml',              price: 2500, soldOut: false },
+  'lip-vanilla':    { name: 'The Lip Soufflé',    variant: 'Vanilla Cream',       price: 1100, soldOut: false },
+  'lip-strawberry': { name: 'The Lip Soufflé',    variant: 'Strawberry Milk',     price: 1100, soldOut: false },
+  'lip-rose':       { name: 'The Lip Soufflé',    variant: 'Rose Tea',            price: 1100, soldOut: false },
+  'lip-brown':      { name: 'The Lip Soufflé',    variant: 'Brown Sugar',         price: 1100, soldOut: false },
 };
 
 // Shipping. Amounts in cents. CONFIRM THESE before going live.
