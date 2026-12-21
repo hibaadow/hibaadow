@@ -30,8 +30,12 @@
 .deco{position:absolute;pointer-events:none}
 .d1{left:33.3%;top:-10px;width:7%;transform:translateX(-50%) rotate(-8deg)}
 .bagrow{max-width:520px;margin:0 auto;padding-bottom:clamp(28px,4vw,48px)}
-@media (max-width:1000px) and (min-width:761px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-of-type(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}}
-@media (max-width:760px){.pic{padding-top:34px}.pic .note{top:0!important}.grid{grid-template-columns:minmax(0,1fr)}.card+.card{border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}.d1{display:none}}.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-block:clamp(28px,4vw,48px)}
+.card+.card{border-left:1px solid var(--line)}
+.grid .card:nth-of-type(3n+1){border-left:0}
+.grid .card:nth-of-type(n+4){border-top:1px solid var(--line);padding-top:32px;margin-top:32px}
+.card .pr .soon-price{font-size:18px;font-style:italic;color:var(--soft)}
+@media (max-width:1000px) and (min-width:761px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-of-type(n){border-left:1px solid var(--line);border-top:0;padding-top:0;margin-top:0}.grid .card:nth-of-type(2n+1){border-left:0}.grid .card:nth-of-type(n+3){border-top:1px solid var(--line);padding-top:32px;margin-top:32px}}
+@media (max-width:760px){.pic{padding-top:34px}.pic .note{top:0!important}.grid{grid-template-columns:minmax(0,1fr)}.grid .card+.card{border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}.d1{display:none}}.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-block:clamp(28px,4vw,48px)}
 .side .obj>svg{max-width:160px}
 .side .hand{text-align:center}
 @media (max-width:560px){.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .obj:last-child{grid-column:1/-1}}</style>
@@ -45,7 +49,7 @@
  <div class="wrap"><hr class="rule double"></div>
 </header>
 <main>
- <section class="wrap lead"><h1>Shop</h1><p>One for your face, one for your body, and a sunscreen on the way.</p></section>
+ <section class="wrap lead"><h1>Shop</h1><p>Two to shop now, and four more on the way.</p></section>
  <div class="wrap"><hr class="rule"></div>
  <section class="wrap grid" aria-label="Products">
   <div class="obj deco d1" data-obj="dflowers"></div>
@@ -72,6 +76,30 @@
    <h2>The Daily Shield</h2>
    <p class="claims">SPF 50+ for every day, to go with The Complexion Reset. Coming soon.</p>
    <div class="pr"><span class="price">€16</span><a class="btn" href="daily-shield.html">Get notified</a></div>
+  </article>
+  <article class="card">
+   <div class="pic"><div class="cutout shot"><img src="serum-bottle.webp" alt="The Sunday Serum by Dear Sunday: a cream dropper bottle with a pale blue cap" width="560" height="1365" loading="lazy"></div>
+    <div class="note" style="right:0;top:4%"><p class="hand">coming soon <span class="h">♡</span></p></div></div>
+   <p class="kicker">The face serum · 30 ml</p>
+   <h2>The Sunday Serum</h2>
+   <p class="claims">A lightweight serum for hyperpigmentation and dark spots. Coming soon.</p>
+   <div class="pr"><span class="price soon-price">Price to come</span><a class="btn" href="sunday-serum.html">Get notified</a></div>
+  </article>
+  <article class="card">
+   <div class="pic"><div class="cutout shot"><img src="dew-bottle.webp" alt="The Morning Dew by Dear Sunday: a cream bottle with a pale blue pebble cap" width="560" height="1471" loading="lazy"></div>
+    <div class="note" style="right:0;top:4%"><p class="hand">coming soon <span class="h">♡</span></p></div></div>
+   <p class="kicker">The milky toner · 150 ml</p>
+   <h2>The Morning Dew</h2>
+   <p class="claims">A milky toner that hydrates and softens, for after you wash your face. Coming soon.</p>
+   <div class="pr"><span class="price soon-price">Price to come</span><a class="btn" href="morning-dew.html">Get notified</a></div>
+  </article>
+  <article class="card">
+   <div class="pic"><div class="cutout shot"><img src="lip-tube.webp" alt="The Lip Soufflé by Dear Sunday: a cream tube with a pink cap" width="560" height="1532" loading="lazy"></div>
+    <div class="note" style="right:0;top:4%"><p class="hand">coming soon <span class="h">♡</span></p></div></div>
+   <p class="kicker">The lip treatment · 15 ml</p>
+   <h2>The Lip Soufflé</h2>
+   <p class="claims">Hydrates and smooths, with a subtle shine. In four shades. Coming soon.</p>
+   <div class="pr"><span class="price soon-price">Price to come</span><a class="btn" href="lip-souffle.html">Get notified</a></div>
   </article>
  </section>
  <div class="wrap"><hr class="rule"></div>
