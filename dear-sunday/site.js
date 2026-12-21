@@ -63,7 +63,14 @@ const PRODUCTS={
  'reset-dry':{name:'The Complexion Reset',variant:'for dry to normal skin',price:55,url:'complexion-reset.html'},
  'reset-oily':{name:'The Complexion Reset',variant:'for oily to normal skin',price:55,url:'complexion-reset.html'},
  'souffle-dry':{name:'The Body Soufflé',variant:'for dry to normal skin',price:65,url:'body-souffle.html'},
- 'souffle-oily':{name:'The Body Soufflé',variant:'for oily to normal skin',price:65,url:'body-souffle.html'}};
+ 'souffle-oily':{name:'The Body Soufflé',variant:'for oily to normal skin',price:65,url:'body-souffle.html'},
+ 'shield':{name:'The Daily Shield',variant:'SPF 50+, 50 ml',price:16,url:'daily-shield.html'},
+ 'serum':{name:'The Sunday Serum',variant:'30 ml',price:27,url:'sunday-serum.html'},
+ 'dew':{name:'The Morning Dew',variant:'150 ml',price:25,url:'morning-dew.html'},
+ 'lip-vanilla':{name:'The Lip Soufflé',variant:'Vanilla Cream',price:11,url:'lip-souffle.html'},
+ 'lip-strawberry':{name:'The Lip Soufflé',variant:'Strawberry Milk',price:11,url:'lip-souffle.html'},
+ 'lip-rose':{name:'The Lip Soufflé',variant:'Rose Tea',price:11,url:'lip-souffle.html'},
+ 'lip-brown':{name:'The Lip Soufflé',variant:'Brown Sugar',price:11,url:'lip-souffle.html'}};
 /* Set soldOut:true on a product above to stop it being added (also set it in dear-sunday-checkout/worker.js). */
 /* Checkout: the bag is sent to the Dear Sunday checkout service (dear-sunday-checkout/), which opens Stripe.
    Leave CHECKOUT_URL empty until that service is live: Checkout then says it isn't open yet. */
