@@ -131,7 +131,20 @@ document.querySelectorAll('fieldset.skin[data-product]').forEach(fs=>{
 paint();
 }
 {
-document.querySelectorAll('form.nl').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
- const v=f.querySelector('input').value.trim(),m=f.querySelector('.msg');
- m.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'Thank you. Sign-ups open when the shop launches, so nothing has been saved yet.':'Please enter a valid email address.';m.hidden=false;}));
+const FORM_TO='https://formsubmit.co/ajax/support@hellodearsunday.com';
+window.DSSend=(data)=>fetch(FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({_template:'table',_captcha:'false'},data))}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');return j;}));
+document.querySelectorAll('form.nl').forEach(f=>{
+ if(!f.querySelector('.consent'))f.insertAdjacentHTML('beforeend','<p class="consent" style="font-size:13px;opacity:.85;margin:8px 0 0;grid-column:1/-1;flex-basis:100%">We\'ll only email you about Dear Sunday. Unsubscribe any time by replying to any email.</p>');
+ if(!f.querySelector('input[name=_honey]'))f.insertAdjacentHTML('beforeend','<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">');
+ f.addEventListener('submit',e=>{e.preventDefault();
+ const inp=f.querySelector('input[type=email]'),v=inp.value.trim(),m=f.querySelector('.msg'),b=f.querySelector('button');
+ if(f.querySelector('input[name=_honey]').value)return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent='Please enter a valid email address.';m.hidden=false;return;}
+ b.disabled=true;m.textContent='Signing you up…';m.hidden=false;
+ const page=document.title.replace(/ · Dear Sunday$/,'');
+ DSSend({email:v,_subject:'New Sunday letter sign-up',signed_up_on:page,consent:'Agreed to emails about Dear Sunday'})
+  .then(()=>{m.textContent="Thank you, you're on the list. We'll be in touch.";inp.value='';})
+  .catch(()=>{m.textContent='Sorry, that didn\'t go through. Please try again, or email support@hellodearsunday.com.';})
+  .finally(()=>{b.disabled=false;});
+ });});
 }
