@@ -12,47 +12,47 @@ SCR = os.environ.get("SCR", "/tmp"); WORK = os.path.join(SCR, "lamps2_work"); os
 
 # ------------------------------------------------------------------ script: (scene, sentence)
 SCRIPT = [
-    ("aerial_dusk", "In my town, every house has a magic lamp on the roof."),
-    ("street", "If someone inside loves somebody, it glows."),
-    ("rich", "The more love, the brighter it gets."),
+    ("aerial_dusk", "Okay so, in my town, every single house has a magic lamp on the roof!"),
+    ("street", "If someone inside loves somebody, boom, it glows!"),
+    ("rich", "The more love, the brighter it gets!"),
     ("rich", "The mayor's house is so bright you can see it from space. Probably."),
-    ("myhouse", "And then there's my house."),
-    ("roofup", "Dark. Zero. Nothing. My whole entire life."),
-    ("kids", "Kids at school call me Blackout Boy."),
-    ("kids", "Even the lunch lady looks at me weird."),
-    ("window", "Every night, I count the lights from my window."),
-    ("window", "Three hundred and eleven glowing."),
-    ("topdown", "And one dark one. Mine."),
-    ("truck_in", "Then one day, a moving truck pulls up next door."),
-    ("june_in", "And out jumps this girl. June."),
+    ("myhouse", "And then there's my house. Yeah."),
+    ("roofup", "Dark! Zero! Nothing! My whole entire life!"),
+    ("kids", "Kids at school literally call me Blackout Boy!"),
+    ("kids", "Even the lunch lady looks at me weird!"),
+    ("window", "Every night, I count the lights from my window!"),
+    ("window", "Three hundred and eleven glowing!"),
+    ("topdown", "And one dark one. Mine!"),
+    ("truck_in", "Then one day, a moving truck pulls up right next door!"),
+    ("june_in", "And out jumps this girl. June!"),
     ("june_roof", "And guess what? Her lamp was almost dark too!"),
     ("bench", "At lunch, she sat right next to me. On purpose!"),
     ("bench_close", "Nobody ever sits next to me!"),
     ("bench_close", "She didn't ask about my roof. She asked if I liked pancakes."),
-    ("bench_close", "Who even asks that?"),
-    ("walk", "After that, we walked home together every single day."),
+    ("bench_close", "Who even asks that?!"),
+    ("walk", "After that, we walked home together every single day!"),
     ("flick1", "Then one night, I looked up, and my lamp flickered!"),
     ("flick1", "I almost fell out of bed!"),
     ("flick2", "The next night, it flickered again. Way longer!"),
     ("june_bright", "And next door, June's lamp was getting brighter too."),
-    ("aerial_night", "That's when I figured it out."),
-    ("aerial_night", "The lamp doesn't care how many people love you."),
-    ("two_glow", "It counts how many people you love."),
+    ("aerial_night", "And that's when I figured it out!"),
+    ("aerial_night", "The lamp doesn't care how many people love you!"),
+    ("two_glow", "It counts how many people YOU love!"),
     ("two_glow", "And I loved someone. For the first time ever."),
     ("truck_load", "But then, June's dad got a new job. In another city."),
     ("truck_out", "The truck came back on Sunday."),
     ("alone", "I didn't even say goodbye."),
     ("roof_wait", "That night, I just stared at my roof, waiting for it to go dark again."),
     ("roof_wait", "But it didn't."),
-    ("aerial_end", "It stayed on."),
-    ("porch", "A week later, a box showed up on my porch."),
+    ("aerial_end", "It stayed on!"),
+    ("porch", "A week later, a box shows up on my porch!"),
     ("porch_close", "Inside was a tiny lamp, and a note."),
     ("porch_close", "So you can see mine too."),
-    ("outro", "But here's the weird part. June's old house is empty."),
-    ("outro", "And last night, its lamp turned back on."),
+    ("outro", "But here's the craziest part. June's old house is totally empty."),
+    ("outro", "And last night, its lamp turned back on!"),
     ("outro2", "Follow for part two!"),
 ]
-VOICE, SPEED, GAP = "am_puck", 1.18, 0.12
+VOICE, SPEED, GAP = "am_puck", 1.42, 0.08
 PITCH = 1.3
 
 def build_audio():
@@ -80,7 +80,7 @@ def build_audio():
             for j, fq in enumerate((1568, 2093, 2637)):
                 L = int(0.5 * SR); tt = np.arange(L) / SR; ss = s0 + int(j * 0.06 * SR)
                 sfx[ss:ss + L] += 0.06 * np.exp(-tt * 7) * np.sin(2 * np.pi * fq * tt)
-    mix = voice / max(1e-6, np.abs(voice).max()) * 0.9 + mus + sfx
+    mix = voice / max(1e-6, np.abs(voice).max()) * 0.95 + mus * 0.7 + sfx
     mix = mix / max(1, np.abs(mix).max() / 0.95)
     sf.write(os.path.join(WORK, "audio.wav"), mix, SR)
     json.dump(dict(total=total, tl=tl), open(os.path.join(WORK, "timeline.json"), "w"), indent=1)
@@ -88,7 +88,7 @@ def build_audio():
 
 def kidify(a):
     p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                        "-af", f"rubberband=pitch={PITCH}:formant=shifted,highpass=f=120,equalizer=f=3500:t=q:w=1:g=3", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+                        "-af", f"rubberband=pitch={PITCH}:formant=shifted,highpass=f=130,equalizer=f=3000:t=q:w=1.2:g=5,acompressor=threshold=0.08:ratio=6:attack=3:release=60:makeup=3,alimiter=limit=0.95", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
                        input=a.astype(np.float32).tobytes(), capture_output=True)
     return np.frombuffer(p.stdout, np.float32).copy()
 
