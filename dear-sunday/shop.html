@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,600;1,400;1,500;1,600&display=swap">
-<link rel="stylesheet" href="site.css?v=1797868784">
+<link rel="stylesheet" href="site.css?v=1797956618">
 <style>.lead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding-block:clamp(24px,3vw,40px) 8px}
 .lead h1{font:italic 600 clamp(40px,5vw,64px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.02em;margin:0}
 .lead p{margin:0;color:var(--soft);font-style:italic}
@@ -33,6 +33,7 @@
 .card+.card{border-left:1px solid var(--line)}
 .grid .card:nth-of-type(3n+1){border-left:0}
 .grid .card:nth-of-type(n+4){border-top:1px solid var(--line);padding-top:32px;margin-top:32px}
+@media (min-width:1001px){.grid .card:nth-of-type(7):last-of-type{grid-column:2;border-left:0}}
 .card .pr .soon-price{font-size:18px;font-style:italic;color:var(--soft)}
 @media (max-width:1000px) and (min-width:761px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .card:nth-of-type(n){border-left:1px solid var(--line);border-top:0;padding-top:0;margin-top:0}.grid .card:nth-of-type(2n+1){border-left:0}.grid .card:nth-of-type(n+3){border-top:1px solid var(--line);padding-top:32px;margin-top:32px}}
 @media (max-width:760px){.pic{padding-top:34px}.pic .note{top:0!important}.grid{grid-template-columns:minmax(0,1fr)}.grid .card+.card{border-left:0;border-top:1px solid var(--line);padding-top:32px;margin-top:32px}.d1{display:none}}.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-block:clamp(28px,4vw,48px)}
@@ -49,7 +50,7 @@
  <div class="wrap"><hr class="rule double"></div>
 </header>
 <main>
- <section class="wrap lead"><h1>Shop</h1><p>Six favourites for your face, body and lips.</p></section>
+ <section class="wrap lead"><h1>Shop</h1><p>Seven favourites for your face, body and lips.</p></section>
  <div class="wrap"><hr class="rule"></div>
  <section class="wrap grid" aria-label="Products">
   <article class="card">
@@ -100,6 +101,13 @@
    <p class="claims">Hydrates and smooths, with a subtle shine. In four shades.</p>
    <div class="pr"><span class="price">€11</span><a class="btn" href="lip-souffle.html">Shop now</a></div>
   </article>
+  <article class="card">
+   <div class="pic"><div class="cutout shot"><img src="nila-jar.webp" alt="The Nila Mask by Dear Sunday: a cream jar with a glossy blue cap" width="560" height="711" loading="lazy"></div></div>
+   <p class="kicker">The nila powder mask · 50 ml</p>
+   <h2>The Nila Mask</h2>
+   <p class="claims">A ready-to-use face mask made with blue nila powder. For a more even-looking tone and soft skin.</p>
+   <div class="pr"><span class="price">€16</span><a class="btn" href="nila-mask.html">Shop now</a></div>
+  </article>
  </section>
  <div class="wrap bagrow"><div class="bagbox" aria-live="polite"></div></div>
 </main>
@@ -119,7 +127,7 @@
  </div>
  <div class="wrap"><p class="note" style="margin-top:18px">Preview site: the shop doesn't take payments yet.</p></div>
 </footer>
-<script src="site.js?v=1797868784"></script>
+<script src="site.js?v=1797956618"></script>
 
 </body>
 </html>

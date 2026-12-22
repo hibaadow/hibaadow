@@ -70,7 +70,8 @@ const PRODUCTS={
  'lip-vanilla':{name:'The Lip Soufflé',variant:'Vanilla Cream',price:11,url:'lip-souffle.html'},
  'lip-strawberry':{name:'The Lip Soufflé',variant:'Strawberry Milk',price:11,url:'lip-souffle.html'},
  'lip-rose':{name:'The Lip Soufflé',variant:'Rose Tea',price:11,url:'lip-souffle.html'},
- 'lip-brown':{name:'The Lip Soufflé',variant:'Brown Sugar',price:11,url:'lip-souffle.html'}};
+ 'lip-brown':{name:'The Lip Soufflé',variant:'Brown Sugar',price:11,url:'lip-souffle.html'},
+ 'nila':{name:'The Nila Mask',variant:'50 ml',price:16,url:'nila-mask.html'}};
 /* Set soldOut:true on a product above to stop it being added (also set it in dear-sunday-checkout/worker.js). */
 /* Checkout: the bag is sent to the Dear Sunday checkout service (dear-sunday-checkout/), which opens Stripe.
    Leave CHECKOUT_URL empty until that service is live: Checkout then says it isn't open yet. */

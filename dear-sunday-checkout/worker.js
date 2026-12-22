@@ -20,6 +20,7 @@ export const CATALOG = {
   'lip-strawberry': { name: 'The Lip Soufflé',    variant: 'Strawberry Milk',     price: 1100, soldOut: false },
   'lip-rose':       { name: 'The Lip Soufflé',    variant: 'Rose Tea',            price: 1100, soldOut: false },
   'lip-brown':      { name: 'The Lip Soufflé',    variant: 'Brown Sugar',         price: 1100, soldOut: false },
+  'nila':         { name: 'The Nila Mask',        variant: '50 ml',               price: 1600, soldOut: false },
 };
 
 // Shipping. Amounts in cents. CONFIRM THESE before going live.
