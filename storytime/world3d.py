@@ -8,17 +8,18 @@ W, H = 1080, 1920
 class Mesh:
     def __init__(self):
         self.V = []; self.F = []   # F: (vidx tuple, normal, centre, colour, etype, ekey, obj, order, sortmode, flat)
-        self.objc = {}; self._obj = 0
+        self.objc = {}; self._obj = 0; self.FX = []
     def new_obj(self):
         self._obj += 1; return self._obj
-    def solid(self, verts, faces, colour, obj, order=0, etype=0, ekey=0, sortmode=0):
+    def solid(self, verts, faces, colour, obj, order=0, etype=0, ekey=0, sortmode=0, etypes=None):
         verts = [np.asarray(v, float) for v in verts]; base = len(self.V); self.V.extend(verts)
         cen = np.mean(verts, 0)
         self.objc.setdefault(obj, []).append(cen)
-        for f in faces:
+        for fi_, f in enumerate(faces):
+            et_ = etypes[fi_] if etypes else etype
             fc = np.mean([verts[i] for i in f], 0); n = fc - cen; ln = np.linalg.norm(n)
             n = n / ln if ln > 1e-9 else np.array([0, 1, 0.0])
-            self.F.append((tuple(base + i for i in f), n, fc, colour, etype, ekey, obj, order, sortmode, False))
+            self.F.append((tuple(base + i for i in f), n, fc, colour, et_, ekey, obj, order, sortmode, False))
     def flat(self, verts, colour, obj=0):
         verts = [np.asarray(v, float) for v in verts]; base = len(self.V); self.V.extend(verts)
         fc = np.mean(verts, 0)
@@ -31,7 +32,7 @@ class Mesh:
         for i, (vi, nn, fc, col, et, ek, ob, od, sm, fl) in enumerate(self.F):
             FI[i, :len(vi)] = vi; FN[i] = nn; FC[i] = fc; COL[i] = col; ET[i] = et; EK[i] = ek
             OC[i] = oc.get(ob, fc); ORD[i] = od; SM[i] = sm; FL[i] = fl
-        return dict(V=np.array(self.V) if self.V else np.zeros((0, 3)), FI=FI, FN=FN, FC=FC, COL=COL, ET=ET, EK=EK, OC=OC, ORD=ORD, SM=SM, FL=FL)
+        return dict(FX=list(self.FX), V=np.array(self.V) if self.V else np.zeros((0, 3)), FI=FI, FN=FN, FC=FC, COL=COL, ET=ET, EK=EK, OC=OC, ORD=ORD, SM=SM, FL=FL)
 
 BOXF = [(0, 4, 6, 2), (1, 3, 7, 5), (0, 1, 5, 4), (2, 6, 7, 3), (0, 2, 3, 1), (4, 5, 7, 6)]
 def box_corners(c, s):
@@ -58,7 +59,7 @@ def add_gable(m, tf, w, d, h, rh, col, obj, order):
     m.solid([tf(p) for p in v], [(0, 1, 2, 3), (3, 2, 5, 4), (0, 4, 5, 1), (0, 3, 4), (1, 5, 2)], col, obj, order)
 
 # ------------------------------------------------------------------ characters
-def add_char(m, pos, yaw, sty, pose="stand", phase=0.0, sit_h=0.55):
+def add_char(m, pos, yaw, sty, pose="stand", phase=0.0, sit_h=0.55, expr="neutral", t=0.0, look=(0.0, 0.0)):
     """blocky figure, feet at pos, facing +z rotated by yaw. sty: dict(skin, hair, shirt, pants, long)"""
     ob = m.new_obj(); y0 = 0.0; legs_a = (0, 0); arms_a = (0, 0)
     if pose == "walk":
@@ -77,14 +78,14 @@ def add_char(m, pos, yaw, sty, pose="stand", phase=0.0, sit_h=0.55):
         hand = rot_x(np.array([sx * 0.74, 0.95, 0]), np.array([0, 1.95, 0]), arms_a[i])
         add_box(m, tf, hand, (0.4, 0.22, 0.4), sty["skin"], ob, sortmode=S)
     add_box(m, tf, (0, 1.5, 0), (1.02, 1.0, 0.52), sty["shirt"], ob, sortmode=S)
-    add_box(m, tf, (0, 2.42, 0), (0.84, 0.84, 0.84), sty["skin"], ob, sortmode=S)
+    fx = len(m.FX); m.FX.append(dict(expr=expr, blink=1.0 if ((t + fx * 1.3) % 3.4) < 0.12 else 0.0, look=look))
+    hc = box_corners((0, 2.42, 0), (0.84, 0.84, 0.84))
+    m.solid([tf(p) for p in hc], BOXF, sty["skin"], ob, 0, ekey=fx, sortmode=S, etypes=[0, 0, 0, 0, 0, 4])
     add_box(m, tf, (0, 2.9, -0.02), (0.9, 0.2, 0.9), sty["hair"], ob, sortmode=S)
     add_box(m, tf, (0, 2.55 - (0.35 if sty.get("long") else 0), -0.44), (0.9, 0.72 + (0.7 if sty.get("long") else 0), 0.14), sty["hair"], ob, sortmode=S)
     if sty.get("long"):
         for sx in (-1, 1): add_box(m, tf, (sx * 0.46, 2.3, -0.1), (0.1, 0.9, 0.62), sty["hair"], ob, sortmode=S)
-    dark = (0.08, 0.06, 0.06)
-    for sx in (-1, 1): add_box(m, tf, (sx * 0.18, 2.48, 0.43), (0.11, 0.17, 0.03), dark, ob, sortmode=S)
-    add_box(m, tf, (0, 2.22, 0.43), (0.22, 0.05, 0.03), (0.45, 0.15, 0.15), ob, sortmode=S)
+
 
 def add_truck(m, pos, yaw, lights=0.0):
     ob = m.new_obj(); tf = yaw_tf(yaw, pos)
@@ -124,6 +125,59 @@ class Camera:
         self.B = np.stack([r, u, f]); self.foc = (H / 2) / math.tan(math.radians(fov) / 2)
     def to_cam(self, P): return (np.asarray(P, float) - self.pos) @ self.B.T
     def proj(self, Pc): return np.stack([W / 2 + Pc[..., 0] / Pc[..., 2] * self.foc, H / 2 - Pc[..., 1] / Pc[..., 2] * self.foc], -1)
+
+def draw_face(c, q, fx):
+    """q: 4 projected corners of the head front (p4,p5,p7,p6 = bl, br, tr, tl in head-local). fx: expr dict"""
+    p4, p5, p7, p6 = [np.asarray(v) for v in q]
+    def P(s, t): return (1 - s) * (1 - t) * p4 + s * (1 - t) * p5 + s * t * p7 + (1 - s) * t * p6
+    size = np.linalg.norm(p5 - p4)
+    if size < 6: return
+    ex = fx["expr"]; bl = fx["blink"]; lx, ly = fx["look"]
+    def ell(sc, tc, rs, rt, n=20):
+        c.new_path()
+        for k in range(n):
+            a = 2 * math.pi * k / n; x, y = P(sc + rs * math.cos(a), tc + rt * math.sin(a))
+            (c.move_to if k == 0 else c.line_to)(x, y)
+        c.close_path()
+    def line(pts, w, col):
+        c.new_path(); x, y = P(*pts[0]); c.move_to(x, y)
+        for pt in pts[1:]: x, y = P(*pt); c.line_to(x, y)
+        c.set_source_rgb(*col); c.set_line_width(max(1, w * size)); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke()
+    ink = (0.06, 0.05, 0.05)
+    big = {"shock": 1.25, "scared": 1.2}.get(ex, 1.0)
+    for sx in (0.31, 0.69):
+        if ex in ("happy", "smile") and ex == "happy":
+            line([(sx - 0.1, 0.52), (sx, 0.62), (sx + 0.1, 0.52)], 0.05, ink); continue
+        ry = 0.13 * big * (1 - 0.9 * bl); rx = 0.1 * big
+        if ex == "sad": ry *= 0.85
+        ell(sx, 0.55, rx, max(0.01, ry)); c.set_source_rgb(1, 1, 1); c.fill_preserve(); c.set_source_rgb(*ink); c.set_line_width(max(1, 0.022 * size)); c.stroke()
+        if bl < 0.5:
+            pr = 0.055 * (0.8 if ex == "shock" else 1.0)
+            ell(sx + lx * 0.035, 0.53 + ly * 0.035, pr, pr * 1.15); c.set_source_rgb(*ink); c.fill()
+            ell(sx + lx * 0.035 - 0.02, 0.56 + ly * 0.035, 0.018, 0.02); c.set_source_rgb(1, 1, 1); c.fill()
+    # brows
+    bt = 0.76
+    for sx, d in ((0.31, -1), (0.69, 1)):
+        if ex == "shock": pts = [(sx - 0.11, bt + 0.06), (sx, bt + 0.1), (sx + 0.11, bt + 0.06)]
+        elif ex in ("sad", "scared"): pts = [(sx - 0.11 * d, bt + 0.06), (sx + 0.11 * d, bt - 0.03)]
+        elif ex == "angry": pts = [(sx - 0.11 * d, bt - 0.04), (sx + 0.11 * d, bt + 0.05)]
+        elif ex == "confused": pts = [(sx - 0.11, bt + (0.08 if d > 0 else 0)), (sx + 0.11, bt + (0.1 if d > 0 else -0.01))]
+        elif ex in ("happy", "smile", "excited"): pts = [(sx - 0.11, bt), (sx, bt + 0.05), (sx + 0.11, bt)]
+        else: pts = [(sx - 0.11, bt + 0.01), (sx + 0.11, bt + 0.01)]
+        line(pts, 0.06, ink)
+    # mouth
+    mt = 0.27
+    if ex in ("shock", "scared"):
+        ell(0.5, mt, 0.07, 0.09); c.set_source_rgb(0.3, 0.06, 0.08); c.fill_preserve(); c.set_source_rgb(*ink); c.set_line_width(max(1, 0.02 * size)); c.stroke()
+    elif ex in ("happy", "excited"):
+        c.new_path(); pts = [(0.32, mt + 0.05)] + [(0.5 + 0.18 * math.cos(a), mt + 0.05 - 0.13 * math.sin(a)) for a in np.linspace(0, math.pi, 12)][::-1]
+        x, y = P(*pts[0]); c.move_to(x, y)
+        for pt in pts[1:]: x, y = P(*pt); c.line_to(x, y)
+        c.close_path(); c.set_source_rgb(0.35, 0.07, 0.09); c.fill_preserve(); c.set_source_rgb(*ink); c.set_line_width(max(1, 0.02 * size)); c.stroke()
+    elif ex == "smile": line([(0.36, mt + 0.04), (0.5, mt - 0.03), (0.64, mt + 0.04)], 0.045, ink)
+    elif ex == "sad": line([(0.37, mt - 0.03), (0.5, mt + 0.03), (0.63, mt - 0.03)], 0.045, ink)
+    elif ex == "confused": line([(0.38, mt), (0.5, mt + 0.02), (0.62, mt - 0.03)], 0.045, ink)
+    else: line([(0.4, mt), (0.6, mt)], 0.045, ink)
 
 def clip_near(pc, near=0.08):
     out = []; n = len(pc)
@@ -181,7 +235,7 @@ def render(static, dyn, cam, N, lampI, lamp_pos, extra_glows=(), fog_d=220.0, fa
     if dyn is not None and len(dyn["FI"]):
         off = len(static["V"]); FId = dyn["FI"].copy(); FId[FId >= 0] += off
         A = {k: np.concatenate([static[k], dyn[k]]) for k in ("FN", "FC", "COL", "ET", "EK", "OC", "ORD", "SM", "FL")}
-        A["V"] = np.concatenate([static["V"], dyn["V"]]); A["FI"] = np.concatenate([static["FI"], FId])
+        A["V"] = np.concatenate([static["V"], dyn["V"]]); A["FI"] = np.concatenate([static["FI"], FId]); A["FX"] = dyn["FX"]
     else: A = static
     Vc = cam.to_cam(A["V"]); P2 = cam.proj(np.where(Vc[:, 2:3] > 0.08, Vc, 1))
     FI = A["FI"]; valid = FI >= 0; zs = np.where(valid, Vc[np.maximum(FI, 0), 2], -1e9)
@@ -213,6 +267,7 @@ def render(static, dyn, cam, N, lampI, lamp_pos, extra_glows=(), fog_d=220.0, fa
         c.move_to(*pts[0])
         for p in pts[1:]: c.line_to(*p)
         c.close_path(); c.set_source_rgb(*col[i]); c.fill_preserve(); c.stroke()
+        if ET[i] == 4 and len(pts) == 4 and A.get("FX"): draw_face(c, pts, A["FX"][A["EK"][i]])
     # lamp glows
     c.set_operator(cairo.OPERATOR_ADD)
     gl = [(lamp_pos[k], lampI[k], 2.6) for k in range(len(lamp_pos)) if lampI[k] > 0.02] + list(extra_glows)
