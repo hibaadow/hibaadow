@@ -78,11 +78,23 @@ def add_char(m, pos, yaw, sty, pose="stand", phase=0.0, sit_h=0.55, expr="neutra
         hand = rot_x(np.array([sx * 0.74, 0.95, 0]), np.array([0, 1.95, 0]), arms_a[i])
         add_box(m, tf, hand, (0.4, 0.22, 0.4), sty["skin"], ob, sortmode=S)
     add_box(m, tf, (0, 1.5, 0), (1.02, 1.0, 0.52), sty["shirt"], ob, sortmode=S)
+    sh = tuple(min(1, v * 0.78) for v in sty["shirt"])
+    if sty.get("hoodie", True):
+        add_box(m, tf, (0, 1.22, 0.27), (0.6, 0.28, 0.04), sh, ob, sortmode=S)
+        add_box(m, tf, (0, 1.97, -0.12), (0.9, 0.16, 0.36), sh, ob, sortmode=S)
+    shoe = sty.get("shoes", (0.95, 0.95, 0.95))
+    for i, sx in enumerate((-1, 1)):
+        add_box(m, tf, rot_x(np.array([sx * 0.25, 0.1, 0.05]), np.array([0, 1.0, 0]), legs_a[i]), (0.52, 0.22, 0.6), shoe, ob, sortmode=S)
     fx = len(m.FX); m.FX.append(dict(expr=expr, blink=1.0 if ((t + fx * 1.3) % 3.4) < 0.12 else 0.0, look=look))
     hc = box_corners((0, 2.42, 0), (0.84, 0.84, 0.84))
     m.solid([tf(p) for p in hc], BOXF, sty["skin"], ob, 0, ekey=fx, sortmode=S, etypes=[0, 0, 0, 0, 0, 4])
     add_box(m, tf, (0, 2.9, -0.02), (0.9, 0.2, 0.9), sty["hair"], ob, sortmode=S)
     add_box(m, tf, (0, 2.55 - (0.35 if sty.get("long") else 0), -0.44), (0.9, 0.72 + (0.7 if sty.get("long") else 0), 0.14), sty["hair"], ob, sortmode=S)
+    if not sty.get("bald"):
+        add_box(m, tf, (0.12, 2.78, 0.4), (0.62, 0.16, 0.1), sty["hair"], ob, sortmode=S)
+    if sty.get("cap"):
+        add_box(m, tf, (0, 2.98, -0.02), (0.94, 0.24, 0.94), sty["cap"], ob, sortmode=S)
+        add_box(m, tf, (0, 2.9, 0.62), (0.8, 0.06, 0.45), sty["cap"], ob, sortmode=S)
     if sty.get("long"):
         for sx in (-1, 1): add_box(m, tf, (sx * 0.46, 2.3, -0.1), (0.1, 0.9, 0.62), sty["hair"], ob, sortmode=S)
 
@@ -133,6 +145,13 @@ def draw_face(c, q, fx):
     size = np.linalg.norm(p5 - p4)
     if size < 6: return
     ex = fx["expr"]; bl = fx["blink"]; lx, ly = fx["look"]
+    if ex == "void":
+        for sx in (0.31, 0.69):
+            q_ = [P(sx + 0.09 * math.cos(a), 0.56 + 0.06 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 16)]
+            c.new_path(); c.move_to(*q_[0])
+            for v in q_[1:]: c.line_to(*v)
+            c.close_path(); c.set_source_rgb(1, 1, 1); c.fill()
+        return
     def ell(sc, tc, rs, rt, n=20):
         c.new_path()
         for k in range(n):
